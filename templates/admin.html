@@ -58,7 +58,7 @@
     {% if show_roster %}
     <div style="display:flex;gap:10px;">
       <button class="im-btn-outline" disabled title="CSV export isn't wired up yet.">EXPORT</button>
-      <a class="im-btn-primary" href="/students/new" style="text-decoration:none;display:inline-block;">+ ADD PERFORMER</a>
+      <button id="addPerformerBtn" class="im-btn-primary" onclick="openModal('modal-add-person')">+ ADD PERFORMER</button>
     </div>
     {% endif %}
   </div>
@@ -86,6 +86,142 @@
     </tbody>
   </table>
 
+  {# ══ Add Performer slide-over (2026-11-07) ══ #}
+  <div id="modal-add-person" class="im-slideover hidden">
+    <div class="im-slideover-overlay" onclick="closeModal('modal-add-person')"></div>
+    <div class="im-slideover-inner">
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Add Performer</h3>
+        <button onclick="closeModal('modal-add-person')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:20px;">
+
+        <!-- 2026-11-08 — each field wrapped in its own div: the ND wizard
+             (nd-wizard.js) treats each DIRECT child of this scrollable body
+             as one step. Flat label/input siblings meant the label and its
+             input landed on separate steps (Alex: "title is disjointed from
+             input field") -- wrapping each field-group fixes that without
+             touching the wizard's generic, content-agnostic logic. -->
+        <div class="im-field">
+          <label class="im-form-label" for="new-person-name">Full Name <span style="color:var(--im-red-600);">*</span></label>
+          <input type="text" id="new-person-name" class="im-input" placeholder="Taro Yamada" required>
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="new-person-email">Email <span style="color:var(--im-red-600);">*</span></label>
+          <input type="email" id="new-person-email" class="im-input" placeholder="taro@example.com" required>
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="new-person-password">Password <span style="color:var(--im-ink-300);font-weight:400;">(optional)</span></label>
+          <input type="password" id="new-person-password" class="im-input" placeholder="Initial passphrase">
+          <p style="margin:-8px 0 14px;font-size:12px;color:var(--im-ink-500);">Leave blank to use the vessel's default initial passphrase.</p>
+        </div>
+
+        <div>
+          <label class="im-form-label">Access Level</label>
+          <div style="display:flex;gap:8px;margin-bottom:4px;">
+            <button type="button" id="sys-role-btn-student" onclick="selectSystemRole('student')" class="im-btn-primary" style="flex:1;">Student</button>
+            <button type="button" id="sys-role-btn-teacher" onclick="selectSystemRole('teacher')" class="im-btn-outline" style="flex:1;">Teacher</button>
+          </div>
+          <input type="hidden" id="new-person-role" value="student">
+        </div>
+
+        {% if is_superadmin %}
+        <div id="fin-section" style="margin-top:16px;">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <input type="checkbox" id="new-person-fin" style="width:16px;height:16px;">
+            <span style="font-size:13px;color:var(--im-ink-900);">Can View Finances</span>
+          </label>
+        </div>
+        {% endif %}
+
+        <div id="add-person-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+        <button onclick="closeModal('modal-add-person')" class="im-btn-outline" style="flex:1;">Cancel</button>
+        <button onclick="createPerson()" class="im-btn-primary" style="flex:1;">Add Person</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    window.ND_WIZARD_BTN_CLASSES = { back: 'im-btn-outline h-10 px-4', next: 'im-btn-primary h-10 px-5' };
+
+    function selectSystemRole(role) {
+      document.getElementById('new-person-role').value = role;
+      const s = document.getElementById('sys-role-btn-student');
+      const t = document.getElementById('sys-role-btn-teacher');
+      s.className = role === 'student' ? 'im-btn-primary' : 'im-btn-outline';
+      t.className = role === 'teacher' ? 'im-btn-primary' : 'im-btn-outline';
+      s.style.flex = '1'; t.style.flex = '1';
+      if (typeof ndWizardRefresh === 'function') ndWizardRefresh();
+    }
+
+    // openModal/closeModal moved to base.html (2026-11-08) -- they're
+    // page-global now (static/js/im-slideover.js) so every CRUD entry
+    // point on this vessel can use the same .im-slideover pattern,
+    // not just whichever admin.html branch happened to define them.
+
+    async function createPerson() {
+      const name     = document.getElementById('new-person-name').value.trim();
+      const email    = document.getElementById('new-person-email').value.trim();
+      const identity = document.getElementById('new-person-role').value || 'student';
+      const finEl    = document.getElementById('new-person-fin');
+      const canViewFinances = finEl ? finEl.checked : false;
+      const password = (document.getElementById('new-person-password').value || '').trim() || undefined;
+      const status   = document.getElementById('add-person-status');
+
+      if (!name || !email) {
+        status.textContent = 'Name and email are both required.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+        return;
+      }
+
+      status.classList.add('hidden');
+      try {
+        const res = await fetch('/api/person/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, identity, password }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          status.textContent = data.error || 'Could not add performer.';
+          status.style.color = 'var(--im-red-600)';
+          status.classList.remove('hidden');
+          return;
+        }
+        if (canViewFinances) {
+          try {
+            await fetch('/api/person/set-financial-access', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user_id: data.user.id, can_view_finances: true }),
+            });
+          } catch (e) { /* non-fatal — roster save already succeeded */ }
+        }
+        // Server-rendered roster table — simplest correct refresh is a reload,
+        // same convention imShowCreate() already uses below for shows.
+        // ndCelebrateOnReload: queues the confetti/toast (nd-celebrate.js)
+        // to fire once the fresh page loads — a synchronous ndCelebrate()
+        // here would never paint, since reload() unloads the page first.
+        // No-op outside ND mode / when the vessel hasn't loaded that script.
+        if (typeof ndCelebrateOnReload === 'function') ndCelebrateOnReload('Performer added');
+        location.reload();
+      } catch (e) {
+        status.textContent = 'Network error — try again.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+      }
+    }
+  </script>
+
   {% elif show_section == 'shows_bookings' %}
   {# ── Shows & Bookings — real `shows` rows (id,title,day,time,date,cost,
        capacity,tickets_sold). No stored on-sale/sold-out/dark status column
@@ -93,19 +229,36 @@
        (tickets_sold vs capacity, date vs today) rather than fabricated. ── #}
   <div class="flex items-center justify-between flex-wrap" style="gap:12px;margin-bottom:4px;">
     <div></div>
-    <button class="im-btn-primary" onclick="imShowFormToggle()">+ ADD SHOW</button>
+    <button class="im-btn-primary" onclick="openModal('modal-add-show')">+ ADD SHOW</button>
   </div>
-  <div id="im-show-form" class="im-panel" style="display:none;max-width:480px;margin-bottom:16px;">
-    <label class="im-form-label" for="sh-title">TITLE</label>
-    <input id="sh-title" class="im-input" style="margin-bottom:10px;">
-    <label class="im-form-label" for="sh-date">DATE</label>
-    <input id="sh-date" type="date" class="im-input" style="margin-bottom:10px;">
-    <label class="im-form-label" for="sh-time">TIME</label>
-    <input id="sh-time" type="time" class="im-input" style="margin-bottom:10px;">
-    <label class="im-form-label" for="sh-cap">CAPACITY</label>
-    <input id="sh-cap" type="number" min="0" class="im-input" style="margin-bottom:14px;">
-    <button class="im-btn-primary" onclick="imShowCreate()">SAVE SHOW</button>
-    <p id="im-show-status" style="margin:8px 0 0;font-size:12px;"></p>
+
+  {# ══ Add Show slide-over (2026-11-08) — converted from the old inline
+       #im-show-form toggle-panel to the same .im-slideover pattern as
+       Add Performer, so there's one consistent CRUD-entry pattern
+       across this page instead of two different ones. ══ #}
+  <div id="modal-add-show" class="im-slideover hidden">
+    <div class="im-slideover-overlay" onclick="closeModal('modal-add-show')"></div>
+    <div class="im-slideover-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Add Show</h3>
+        <button onclick="closeModal('modal-add-show')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px;">
+        <label class="im-form-label" for="sh-title">Title</label>
+        <input id="sh-title" class="im-input" placeholder="Tuesday Night Improv Jam">
+        <label class="im-form-label" for="sh-date">Date</label>
+        <input id="sh-date" type="date" class="im-input">
+        <label class="im-form-label" for="sh-time">Time</label>
+        <input id="sh-time" type="time" class="im-input">
+        <label class="im-form-label" for="sh-cap">Capacity</label>
+        <input id="sh-cap" type="number" min="0" class="im-input" placeholder="0">
+        <div id="im-show-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+        <button onclick="closeModal('modal-add-show')" class="im-btn-outline" style="flex:1;">Cancel</button>
+        <button onclick="imShowCreate()" class="im-btn-primary" style="flex:1;">Save Show</button>
+      </div>
+    </div>
   </div>
 
   {% set _total_shows = shows | length %}
@@ -146,13 +299,10 @@
   {% endif %}
 
   <script>
-  function imShowFormToggle() {
-    const f = document.getElementById('im-show-form');
-    f.style.display = f.style.display === 'none' ? 'block' : 'none';
-  }
   async function imShowCreate() {
     const status = document.getElementById('im-show-status');
     const title = document.getElementById('sh-title').value.trim();
+    status.classList.remove('hidden');
     if (!title) { status.textContent = 'Title is required.'; status.style.color = 'var(--im-red-600)'; return; }
     status.textContent = 'Saving…'; status.style.color = 'var(--im-ink-500)';
     try {
@@ -174,6 +324,186 @@
   }
   </script>
 
+  {% else %}
+  {% if nd_declutter %}
+  {# ══ ND Mode: Guided Action Box (2026-11-08) — ported from BigYes's
+       #nd-action-box ("What do you want to do today?"); Alex: "The ND
+       flow has to be exactly as it is in BigYes, it's not just a
+       substitution for modals." Floats as a centered card over the
+       declutter-hidden sidebar/header (nd-mode.css + base.html's
+       #im-nd-chrome-controls handle the chrome); intents mapped onto
+       Improvazilla's own routes/modals rather than BigYes's. ══ #}
+  <div id="im-nd-action-box">
+    <div class="im-nd-modal-card" style="max-width:640px;">
+      <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">What do you want to do today?</div>
+      <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">Type it in, or pick one below.</div>
+
+      <form id="im-nd-action-form" onsubmit="return imNdActionSubmit(event)" style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+        <input id="im-nd-action-input" type="text" autocomplete="off"
+               placeholder="e.g. &quot;add a performer&quot;, &quot;check messages&quot;"
+               class="im-input" style="flex:1;min-width:220px;height:50px;margin-bottom:0;font-size:16px;">
+        <button type="submit" class="im-btn-primary" style="height:50px;padding:0 28px;">Go</button>
+      </form>
+
+      <div style="margin-bottom:20px;">
+        <p class="im-eyebrow" style="margin:0 0 10px;">Or try one of these</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;" id="im-nd-action-examples">
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_performer')">Add a performer</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('view_performers')">View performers</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('messages')">Check your messages</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_class')">Add a class</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_show')">Add a show</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('edit_profile')">Edit your profile</button>
+        </div>
+      </div>
+
+      <div id="im-nd-action-result" class="hidden" style="border:var(--im-bd-thick);background:var(--im-surface-100);padding:16px 18px;text-align:left;max-width:560px;margin:0 auto 18px;"></div>
+      <div id="im-nd-start-over-wrap">
+        <button type="button" onclick="imNdReset()" class="im-btn-outline" style="font-size:12px;">Start Over</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var CURRENT_ROLE = {{ (current_role or '') | lower | tojson }};
+    var SHIFTS_ON = {{ ((feature_enabled is not defined) or feature_enabled(g.tenant, 'shifts')) | tojson }};
+    var SHOWS_ON  = {{ ((feature_enabled is not defined) or feature_enabled(g.tenant, 'shows')) | tojson }};
+
+    var INTENTS = [
+      { id: 'add_performer',  label: 'Add a performer',  keywords: ['add a performer','add performer','add a user','add user','new performer','new user','new member','add member','add student'] },
+      { id: 'view_performers', label: 'View performers', keywords: ['view performers','view a performer','see performers','roster','performers','students','members'] },
+      { id: 'messages',       label: 'Check your messages', keywords: ['check your messages','check messages','messages','message','inbox','mail'] },
+      { id: 'add_class',      label: 'Add a class',      keywords: ['add a class','add class','new class'] },
+      { id: 'add_show',       label: 'Add a show',       keywords: ['add a show','add show','new show','performance','production'] },
+      { id: 'edit_profile',   label: 'Edit your profile', keywords: ['edit profile','edit my profile','my profile','account settings','change password','my account','profile settings','settings','my config'] },
+      { id: 'callboard',      label: 'Callboard',        keywords: ['callboard','call board','notice board','backstage board'] },
+      { id: 'shows_view',     label: 'View shows',       keywords: ['view shows','see shows','manage shows','shows list','show list','productions','upcoming shows','all shows'] },
+      { id: 'finances',       label: 'Finances',         keywords: ['finances','financials','money','revenue','payments','ledger','box office','income'] },
+      { id: 'scene_library',  label: 'Scene Library',    keywords: ['scene library','scenes','scene list','improv scenes','games list'] },
+      { id: 'ensemble_room',  label: 'Ensemble Room',    keywords: ['ensemble room','warm up','warm-up','activity box','live challenge'] },
+      { id: 'activity_log',   label: 'Activity Log',     keywords: ['activity log','audit log','activity','who did what','history log'], roles: ['owner','stage_manager'] },
+      { id: 'class_reports',  label: 'Class Reports',    keywords: ['class reports','class report'] },
+      { id: 'reports',        label: 'Reports',          keywords: ['reports','report','analytics','view reports','see reports'] }
+    ];
+    if (SHIFTS_ON) {
+      INTENTS.splice(10, 0, { id: 'volunteer_shifts', label: 'Volunteer Shifts', keywords: ['volunteer shifts','volunteer schedule','shifts','volunteers','backstage shifts'] });
+    }
+    if (!SHOWS_ON) {
+      INTENTS = INTENTS.filter(function (i) { return i.id !== 'add_show' && i.id !== 'shows_view'; });
+    }
+
+    function intentsForRole() {
+      return INTENTS.filter(function (i) { return !i.roles || i.roles.indexOf(CURRENT_ROLE) !== -1; });
+    }
+
+    function ndMatch(text) {
+      var t = (text || '').toLowerCase().trim();
+      if (!t) return null;
+      var best = null, bestScore = 0;
+      intentsForRole().forEach(function (intent) {
+        intent.keywords.forEach(function (kw) {
+          if (t.indexOf(kw) !== -1 && kw.length > bestScore) { best = intent; bestScore = kw.length; }
+        });
+      });
+      return best;
+    }
+
+    function ndExecute(id) {
+      if (id === 'add_performer') {
+        var btn = document.getElementById('addPerformerBtn');
+        if (btn) { btn.click(); return; }
+        window.location.href = '/performers';
+      } else if (id === 'view_performers') {
+        window.location.href = '/performers';
+      } else if (id === 'messages') {
+        if (typeof inboxOpen === 'function') inboxOpen();
+      } else if (id === 'add_class') {
+        window.location.href = '/classes';
+      } else if (id === 'add_show') {
+        window.location.href = '/backstage/shows';
+      } else if (id === 'edit_profile') {
+        if (typeof openModal === 'function') openModal('modal-my-config');
+      } else if (id === 'callboard') {
+        window.location.href = '/backstage/callboard';
+      } else if (id === 'shows_view') {
+        window.location.href = '/backstage/shows';
+      } else if (id === 'finances') {
+        window.location.href = '/financials';
+      } else if (id === 'scene_library') {
+        window.location.href = '/backstage/scene-library';
+      } else if (id === 'ensemble_room') {
+        window.location.href = '/ensemble-room';
+      } else if (id === 'activity_log') {
+        window.location.href = '/backstage/activity-log';
+      } else if (id === 'volunteer_shifts') {
+        window.location.href = '/backstage/volunteer-shifts';
+      } else if (id === 'class_reports') {
+        window.location.href = '/backstage/class-reports';
+      } else if (id === 'reports') {
+        window.location.href = '/backstage/reports';
+      }
+    }
+
+    function ndShowResult(html) {
+      var el = document.getElementById('im-nd-action-result');
+      if (!el) return;
+      el.innerHTML = html;
+      el.classList.remove('hidden');
+      var card = el.closest('.im-nd-modal-card');
+      if (card) {
+        Array.prototype.forEach.call(card.children, function (child) {
+          if (child !== el && child.id !== 'im-nd-start-over-wrap') child.classList.add('im-nd-backdrop');
+        });
+      }
+    }
+
+    window.imNdActionRun = function (id) {
+      var matches = INTENTS.filter(function (i) { return i.id === id; });
+      var intent = matches.length ? matches[0] : null;
+      if (!intent) return;
+      ndShowResult(
+        '<div style="font-size:14px;color:var(--im-ink-900);margin-bottom:10px;">Got it — ' + intent.label + '?</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        '<button type="button" class="im-btn-outline" onclick="imNdConfirm(\'' + id + '\')">Yes, do it</button>' +
+        '<button type="button" class="im-btn-outline" onclick="imNdReset()">No, something else</button>' +
+        '</div>'
+      );
+    };
+
+    window.imNdConfirm = function (id) { ndExecute(id); };
+
+    window.imNdReset = function () {
+      var el = document.getElementById('im-nd-action-result');
+      if (el) { el.classList.add('hidden'); el.innerHTML = ''; }
+      var card = document.querySelector('#im-nd-action-box .im-nd-modal-card');
+      if (card) {
+        Array.prototype.forEach.call(card.children, function (child) { child.classList.remove('im-nd-backdrop'); });
+      }
+      var input = document.getElementById('im-nd-action-input');
+      if (input) { input.value = ''; input.focus(); }
+    };
+
+    window.imNdActionSubmit = function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById('im-nd-action-input');
+      var text = input ? input.value : '';
+      var intent = ndMatch(text);
+      if (intent) {
+        window.imNdActionRun(intent.id);
+      } else {
+        ndShowResult(
+          '<div style="font-size:14px;color:var(--im-ink-900);margin-bottom:10px;">I\'m not sure what you mean. Try one of these:</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          intentsForRole().map(function (i) {
+            return '<button type="button" class="im-btn-outline" onclick="imNdActionRun(\'' + i.id + '\')">' + i.label + '</button>';
+          }).join('') +
+          '</div>'
+        );
+      }
+      return false;
+    };
+  })();
+  </script>
   {% else %}
   {# ── Stage Manager Dashboard ── #}
   <section aria-label="Overview stats" class="im-statgrid">
@@ -233,6 +563,7 @@
       <a class="im-btn-primary" href="/ensemble-room" style="text-decoration:none;display:inline-block;">GO TO ENSEMBLE ROOM</a>
     </div>
   </section>
+  {% endif %}
   {% endif %}
 
 </div>

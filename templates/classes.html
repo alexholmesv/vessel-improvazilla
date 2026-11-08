@@ -2,24 +2,25 @@
   classes.html — Improvazilla Classes & Cohorts (week + month view)
   Route: vessel_engine/routes/schedule.py::classes() (/classes, /schedule)
   Context (verified): classes, active_classes, past_classes, total_enrolled,
-  terms, view_mode ('week'|'month').
+  terms, view_mode ('week'|'month'), classes_json (minimal per-class fields
+  for the Edit Class slide-over, see below).
   Week mode:  calendar_days ({full,short,label,iso,is_today,
               sessions:[{title,time,count}]}), week_label, prev_week, next_week.
   Month mode: month_weeks (list of 6 weeks, each a list of 7 day dicts:
               {label,is_today,in_month,iso,sessions}), month_label,
               prev_month_start, next_month_start.
-  Scope cut for this pass: per-class edit/enroll modals — a large,
-  modal-heavy piece of the real BigYes classes.html (2800+ lines). Shipping
-  both real calendar views + a real class list rather than risk a rushed,
-  broken port of the modals; flagged as a follow-up in SESSION_STATE.md.
 
-  IMPORTANT, checked against source: schedule.py::class_edit() (/classes/<id>)
-  also renders THIS SAME template, but with a different, unshaped context
-  (raw `classes` rows with no `title`/`schedule`/`teacher_name`/
-  `enrolled_count`, plus `form_mode='edit'`/`editing=<raw class>` that this
-  file does not handle at all). Rather than link to a route whose edit form
-  isn't built here, the class-name cell in the table below is plain text,
-  not a link, until that edit view is actually ported.
+  UPDATED 2026-11-08: Add Class and Edit Class are now real im-slideover
+  AJAX modals, matching the convention Add Performer/Add Show established
+  (admin.html, 2026-11-07) — this template previously used a full-page
+  navigation for Add Class (a quick fix from 2026-11-06, written before
+  that slide-over convention existed) and had no Edit Class at all (the
+  per-class edit/enroll modals were explicitly scoped out of the original
+  build as "a large, modal-heavy port of BigYes's 2800+ line classes.html").
+  Edit Class here is deliberately minimal — name/instructor/day/time/
+  capacity only, via /api/class/<id>/update — not a port of BigYes's
+  richer modal (term assignment, fee, roster/enrollment search), which
+  stays out of scope until asked for.
 #}
 {% extends "base.html" %}
 {% block title %}Classes & Cohorts · Improvazilla{% endblock %}
@@ -27,37 +28,8 @@
 <div style="max-width:1200px;margin:0 auto;">
   <div class="flex items-center justify-between flex-wrap" style="gap:12px;margin-bottom:20px;">
     <h1 class="im-display" style="font-size:28px;margin:0;">CLASSES &amp; COHORTS</h1>
-    {% if form_mode != 'new' %}
-    <a class="im-btn-primary" href="/classes/new" style="text-decoration:none;display:inline-block;">+ ADD CLASS</a>
-    {% endif %}
+    {% if is_sm_user %}<button class="im-btn-primary" onclick="openModal('modal-add-class')">+ ADD CLASS</button>{% endif %}
   </div>
-
-  {% if form_mode == 'new' %}
-  {# schedule.py::class_new() GET — real POST contract verified: name,
-     instructor, schedule_day, schedule_time, capacity (all via
-     request.form.get) to this same URL. #}
-  <form method="POST" action="/classes/new" class="im-panel" style="max-width:480px;display:flex;flex-direction:column;gap:4px;">
-    <label class="im-form-label" for="cls-name">CLASS NAME</label>
-    <input id="cls-name" name="name" class="im-input" required style="margin-bottom:10px;">
-    <label class="im-form-label" for="cls-instructor">INSTRUCTOR</label>
-    <input id="cls-instructor" name="instructor" class="im-input" style="margin-bottom:10px;">
-    <label class="im-form-label" for="cls-day">DAY</label>
-    <select id="cls-day" name="schedule_day" class="im-select" style="margin-bottom:10px;">
-      <option value=""></option>
-      {% for d in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] %}
-      <option value="{{ d }}">{{ d }}</option>
-      {% endfor %}
-    </select>
-    <label class="im-form-label" for="cls-time">TIME</label>
-    <input id="cls-time" name="schedule_time" type="time" class="im-input" style="margin-bottom:10px;">
-    <label class="im-form-label" for="cls-cap">CAPACITY</label>
-    <input id="cls-cap" name="capacity" type="number" min="0" class="im-input" style="margin-bottom:14px;">
-    <div style="display:flex;gap:10px;">
-      <button type="submit" class="im-btn-primary">SAVE CLASS</button>
-      <a class="im-btn-outline" href="/classes" style="text-decoration:none;">CANCEL</a>
-    </div>
-  </form>
-  {% else %}
 
   <section class="im-statgrid" style="margin-bottom:20px;">
     <div class="im-statcard">
@@ -126,7 +98,7 @@
   <div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">No classes yet.</p></div>
   {% else %}
   <table class="im-table">
-    <thead><tr><th>Class</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th><th>Status</th></tr></thead>
+    <thead><tr><th>Class</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th><th>Status</th>{% if is_sm_user %}<th></th>{% endif %}</tr></thead>
     <tbody>
       {% for c in classes %}
       <tr>
@@ -135,11 +107,220 @@
         <td>{{ c.teacher_name }}</td>
         <td>{{ c.enrolled_count }}{% if c.capacity %}/{{ c.capacity }}{% endif %}</td>
         <td><span class="im-badge {{ 'im-badge-teal' if c.is_active else 'im-badge-surface' }}">{{ 'ACTIVE' if c.is_active else 'PAST' }}</span></td>
+        {% if is_sm_user %}<td><button class="im-btn-outline" style="padding:4px 10px;font-size:12px;" onclick="openEditClass('{{ c.id }}')">EDIT</button></td>{% endif %}
       </tr>
       {% endfor %}
     </tbody>
   </table>
   {% endif %}
-  {% endif %}
+
+  {# ══ Add Class slide-over (2026-11-08, replacing the old /classes/new full-page form) ══ #}
+  <div id="modal-add-class" class="im-slideover hidden">
+    <div class="im-slideover-overlay" onclick="closeModal('modal-add-class')"></div>
+    <div class="im-slideover-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Add Class</h3>
+        <button onclick="closeModal('modal-add-class')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px;">
+        <!-- 2026-11-08 — each field wrapped in its own div so the ND
+             wizard groups label+control as one step instead of splitting
+             them (see admin.html's modal-add-person for the full note). -->
+        <div class="im-field">
+          <label class="im-form-label" for="new-class-name">Class Name <span style="color:var(--im-red-600);">*</span></label>
+          <input type="text" id="new-class-name" class="im-input" placeholder="e.g. Level 2 Improv" required>
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="new-class-instructor">Instructor</label>
+          <input type="text" id="new-class-instructor" class="im-input">
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="new-class-day">Day</label>
+          <select id="new-class-day" class="im-select">
+            <option value=""></option>
+            {% for d in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] %}
+            <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="new-class-time">Time</label>
+          <input type="time" id="new-class-time" class="im-input">
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="new-class-capacity">Capacity</label>
+          <input type="number" id="new-class-capacity" min="0" class="im-input">
+        </div>
+
+        <div id="add-class-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+        <button onclick="closeModal('modal-add-class')" class="im-btn-outline" style="flex:1;">Cancel</button>
+        <button onclick="createClass()" class="im-btn-primary" style="flex:1;">Add Class</button>
+      </div>
+    </div>
+  </div>
+
+  {# ══ Edit Class slide-over (2026-11-08, new — deliberately minimal, see
+       file header) ══ #}
+  <div id="modal-edit-class" class="im-slideover hidden">
+    <div class="im-slideover-overlay" onclick="closeModal('modal-edit-class')"></div>
+    <div class="im-slideover-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Edit Class</h3>
+        <button onclick="closeModal('modal-edit-class')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px;">
+        <input type="hidden" id="edit-class-id">
+        <div class="im-field">
+          <label class="im-form-label" for="edit-class-name">Class Name <span style="color:var(--im-red-600);">*</span></label>
+          <input type="text" id="edit-class-name" class="im-input" required>
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="edit-class-instructor">Instructor</label>
+          <input type="text" id="edit-class-instructor" class="im-input">
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="edit-class-day">Day</label>
+          <select id="edit-class-day" class="im-select">
+            <option value=""></option>
+            {% for d in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] %}
+            <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="edit-class-time">Time</label>
+          <input type="time" id="edit-class-time" class="im-input">
+        </div>
+
+        <div class="im-field">
+          <label class="im-form-label" for="edit-class-capacity">Capacity</label>
+          <input type="number" id="edit-class-capacity" min="0" class="im-input">
+        </div>
+
+        <div id="edit-class-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+        <button onclick="closeModal('modal-edit-class')" class="im-btn-outline" style="flex:1;">Cancel</button>
+        <button onclick="updateClass()" class="im-btn-primary" style="flex:1;">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLASSES_BY_ID = Object.fromEntries(
+      ({{ classes_json | default('[]') | safe }}).map(c => [c.id, c])
+    );
+
+    function _resetAddClassForm() {
+      document.getElementById('new-class-name').value = '';
+      document.getElementById('new-class-instructor').value = '';
+      document.getElementById('new-class-day').value = '';
+      document.getElementById('new-class-time').value = '';
+      document.getElementById('new-class-capacity').value = '';
+      document.getElementById('add-class-status').classList.add('hidden');
+    }
+
+    async function createClass() {
+      const name       = document.getElementById('new-class-name').value.trim();
+      const instructor = document.getElementById('new-class-instructor').value.trim();
+      const day        = document.getElementById('new-class-day').value;
+      const time       = document.getElementById('new-class-time').value;
+      const capRaw     = document.getElementById('new-class-capacity').value.trim();
+      const status     = document.getElementById('add-class-status');
+
+      if (!name) {
+        status.textContent = 'Class name is required.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+        return;
+      }
+      status.classList.add('hidden');
+      try {
+        const payload = { name, instructor, schedule_day: day, schedule_time: time };
+        if (capRaw) payload.capacity = Number(capRaw);
+        const res  = await fetch('/api/class/create', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          status.textContent = data.error || 'Could not add class.';
+          status.style.color = 'var(--im-red-600)';
+          status.classList.remove('hidden');
+          return;
+        }
+        _resetAddClassForm();
+        closeModal('modal-add-class');
+        if (typeof ndCelebrateOnReload === 'function') ndCelebrateOnReload('Class added');
+        location.reload();
+      } catch (e) {
+        status.textContent = 'Network error — try again.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+      }
+    }
+
+    function openEditClass(classId) {
+      const c = CLASSES_BY_ID[classId];
+      if (!c) return;
+      document.getElementById('edit-class-id').value = classId;
+      document.getElementById('edit-class-name').value = c.name || '';
+      document.getElementById('edit-class-instructor').value = c.instructor || '';
+      document.getElementById('edit-class-day').value = c.schedule_day || '';
+      document.getElementById('edit-class-time').value = c.schedule_time || '';
+      document.getElementById('edit-class-capacity').value = c.capacity || '';
+      document.getElementById('edit-class-status').classList.add('hidden');
+      openModal('modal-edit-class');
+    }
+
+    async function updateClass() {
+      const classId    = document.getElementById('edit-class-id').value;
+      const name       = document.getElementById('edit-class-name').value.trim();
+      const instructor = document.getElementById('edit-class-instructor').value.trim();
+      const day        = document.getElementById('edit-class-day').value;
+      const time       = document.getElementById('edit-class-time').value;
+      const capRaw     = document.getElementById('edit-class-capacity').value.trim();
+      const status     = document.getElementById('edit-class-status');
+
+      if (!name) {
+        status.textContent = 'Class name cannot be blank.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+        return;
+      }
+      status.classList.add('hidden');
+      try {
+        const payload = { name, instructor, schedule_day: day, schedule_time: time };
+        payload.capacity = capRaw ? Number(capRaw) : 0;
+        const res  = await fetch(`/api/class/${classId}/update`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          status.textContent = data.error || 'Could not save changes.';
+          status.style.color = 'var(--im-red-600)';
+          status.classList.remove('hidden');
+          return;
+        }
+        closeModal('modal-edit-class');
+        if (typeof ndCelebrateOnReload === 'function') ndCelebrateOnReload('Class updated');
+        location.reload();
+      } catch (e) {
+        status.textContent = 'Network error — try again.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+      }
+    }
+  </script>
 </div>
 {% endblock %}
