@@ -42,6 +42,8 @@
 
 {# 2026-11-08 — app-wide now, matching BigYes's own `{% if nd_mode %}` scope (not dashboard-only, which is what Improvazilla had been doing). Dashboard-only made "Show sidebar"/"Show navbar" functionally pointless everywhere except the one page where the action-box (admin.html) also covers the full viewport -- Alex: "show sidebar button is broken." The action-box itself stays scoped to just the dashboard-home branch by admin.html's own show_roster/show_section control flow, independent of this flag. #}
 {% set nd_declutter = nd_mode %}
+{# Students live on one page (Profile): no sidebar in any mode. #}
+{% set solo_page = view_as_student | default(false) %}
 <body class="h-full antialiased"{% if nd_declutter %} data-nd-declutter="1"{% endif %}>
   {% include 'partials/_i18n_js.html' %}
 
@@ -67,10 +69,34 @@
     </svg>
   </button>
   <div id="im-nd-extra-menu" class="hidden" role="menu">
-    <button type="button" id="im-nd-show-sidebar-btn" onclick="imNdToggleChrome('sidebar')">{{ _('Show sidebar') }}</button>
+    {% if not solo_page %}<button type="button" id="im-nd-show-sidebar-btn" onclick="imNdToggleChrome('sidebar')">{{ _('Show sidebar') }}</button>{% endif %}
     <button type="button" id="im-nd-show-navbar-btn" onclick="imNdToggleChrome('navbar')">{{ _('Show header') }}</button>
   </div>
 </div>
+<script>
+/* ND navigation, used by the BACK / START OVER row inside each ND card (partials/_nd_exit.html). */
+(function () {
+  var ROLE = {{ (current_role | default('') | lower) | tojson }};
+  var HOME = ROLE === 'student' ? '/profile' : (ROLE === 'teacher' ? '/ensemble-room' : '/dashboard');
+  var atHome = location.pathname === HOME || (HOME === '/dashboard' && location.pathname === '/');
+  document.addEventListener('DOMContentLoaded', function () {
+    if (atHome) Array.prototype.forEach.call(document.querySelectorAll('.im-nd-back'), function (b) { b.hidden = true; });
+  });
+  window.imNdGoBack = function () {
+    if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) history.back();
+    else location.href = HOME;
+  };
+  function hasTypedText() {
+    return Array.prototype.some.call(document.querySelectorAll('textarea, input[type="text"], input[type="email"], input[type="number"]'), function (f) {
+      return f.value.trim() && f.offsetParent !== null && f.id !== 'im-ndp-search' && f.id !== 'im-ndc-search';
+    });
+  }
+  window.imNdStartOver = async function () {
+    if (hasTypedText() && !(await imConfirm({ title: {{ _('Start over?') | tojson }}, message: {{ _('What you typed on this screen will be lost.') | tojson }}, okLabel: {{ _('Start over') | tojson }}, danger: true }))) return;
+    location.href = HOME;
+  };
+})();
+</script>
 <script>
 (function () {
   var MAP = {
@@ -201,6 +227,7 @@
         <button type="button"
                 id="nd-toggle-btn"
                 role="switch"
+                aria-label="{{ _('ND mode') }}"
                 aria-checked="{{ 'true' if nd_mode else 'false' }}"
                 onclick="imToggleNdMode()"
                 class="flex items-center gap-2 px-2 py-1 focus:outline-none"
@@ -340,8 +367,8 @@
        (2026-11-07 decision). lg:grid matches _sidebar.html's own
        lg:flex-only-at-lg-breakpoint pattern -- below lg, no sidebar column
        renders (mobile nav is a separate, later concern). -->
-  <div id="im-main-shell" class="relative z-10 min-h-screen pt-16 flex flex-col lg:grid lg:grid-cols-[248px_1fr]">
-    {% include 'partials/_sidebar.html' %}
+  <div id="im-main-shell" class="relative z-10 min-h-screen pt-16 flex flex-col lg:grid lg:grid-cols-[248px_1fr]{% if solo_page %} im-shell--solo{% endif %}">
+    {% if not solo_page %}{% include 'partials/_sidebar.html' %}{% endif %}
     <main class="flex flex-col min-w-0">
       <div class="mx-auto max-w-7xl w-full px-4 py-8 sm:px-6 lg:px-8">
         {% block content %}{% endblock %}
@@ -394,9 +421,12 @@
       if (open) document.body.dataset.navOpen = '1'; else delete document.body.dataset.navOpen;
       const btn = document.getElementById('im-nav-toggle');
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // Phone: the controls panel sits under the section links; tell the drawer how tall it is.
+      const ctl = document.querySelector('#im-sticky-header .ml-auto');
+      if (open && ctl) requestAnimationFrame(function () { document.documentElement.style.setProperty('--im-nav-ctl-h', ctl.offsetHeight + 'px'); });
     }
     document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('#sidebar-nav a')) imToggleNav(false);
+      if (e.target.closest && e.target.closest('#sidebar-nav a, #inbox-btn')) imToggleNav(false);
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') imToggleNav(false); });
     window.addEventListener('resize', function () { if (window.innerWidth >= 1024) imToggleNav(false); });
@@ -423,6 +453,21 @@
   </script>
 
   {% block extra_scripts %}{% endblock %}
+  {% if nd_mode %}
+  <script>
+  /* ND deep link: ?nd_open=<modal id> opens that wizard on arrival, so a guided action
+     lands in the form itself instead of the page's regular view. */
+  (function () {
+    var id = new URLSearchParams(location.search).get('nd_open');
+    if (!id) return;
+    window.addEventListener('load', function () {
+      if (document.getElementById(id) && typeof openModal === 'function') openModal(id);
+      var u = new URL(location.href); u.searchParams.delete('nd_open');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    });
+  })();
+  </script>
+  {% endif %}
 
   <!-- ════════════════════ BIGYES CONFIRM MODAL ════════════════════ -->
   <div id="im-confirm-modal" aria-modal="true" role="dialog"
@@ -675,7 +720,11 @@ function imToggleNdMode() {
   })
   .then(r => r.json())
   .then(data => {
-    if (data.ok) { location.reload(); }
+    if (data.ok) {
+      // ND always starts clean: header and sidebar hidden until the person asks for them.
+      try { sessionStorage.removeItem('im_nd_chrome_sidebar'); sessionStorage.removeItem('im_nd_chrome_navbar'); } catch (e) {}
+      location.reload();
+    }
   })
   .catch(() => {});
 }

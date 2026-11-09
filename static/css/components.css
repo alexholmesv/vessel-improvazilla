@@ -582,3 +582,42 @@ input[type="checkbox"]:not(.sr-only):hover:not(:checked) {
 
 /* Buttons never get tiny: a floor on click/touch target size (text size is left as designed). */
 button, [role="button"], .im-btn-primary, .im-btn-outline { min-height: 32px; }
+
+
+/* Spontaneity Engine (Ensemble Room) — modelled on the BigYes warm-up draw */
+.im-spont-icon { width: 32px; height: 32px; display: grid; place-items: center; border: var(--im-bd); border-radius: 6px; background: var(--im-gold-300, #F2C869); font-size: 16px; }
+.im-spont-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; margin-top: 16px; }
+@media (max-width: 760px) { .im-spont-grid { grid-template-columns: minmax(0, 1fr); } }  /* plain 1fr let long lines push the board off a phone screen */
+.im-spont-board { border: 1.5px solid var(--im-line-strong); background: var(--im-surface-100); padding: 16px; }
+.im-spont-people { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; min-height: 40px; }
+.im-spont-person { display: inline-flex; align-items: center; gap: 8px; font-family: var(--im-f-display); font-size: 20px; }
+.im-spont-amp { font-family: var(--im-f-display); font-size: 18px; color: var(--im-ink-300); }
+.im-spont-empty { font-size: 14px; color: var(--im-ink-500); }
+.im-av { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; border: 1.5px solid var(--im-ink-900); font-family: var(--im-f-mono); font-size: 12px; font-weight: 700; color: var(--im-ink-900); }
+.im-av-a { background: linear-gradient(135deg, #FBBF24, #F472B6); }
+.im-av-b { background: linear-gradient(135deg, #818CF8, #FBBF24); }
+.im-spont-row { padding: 10px 0; border-top: 1px dashed var(--im-line-strong); }
+.im-spont-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.im-reel-slot { flex: 1; min-width: 0; height: 38px; overflow: hidden; }
+.im-reel-slot-text { height: auto; min-height: 38px; }
+.im-reel { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.im-reel-item { height: 38px; line-height: 38px; font-family: var(--im-f-display); font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.im-reel-final, .im-reel-slot-text .im-reel-item { height: auto; line-height: 1.3; white-space: normal; font-size: 20px; }
+.im-spont-reroll { width: 36px; height: 36px; flex: none; cursor: pointer; font-size: 18px; border: 1.5px solid var(--im-ink-900); border-radius: 50%; background: var(--im-surface-200); color: var(--im-ink-900); }
+.im-spont-reroll:hover, .im-spont-reroll:focus-visible { background: var(--im-gold-300, #F2C869); }
+.im-spont-filters { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.im-spont-check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-size: 15px; }
+.im-spont-history { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; color: var(--im-ink-500); display: grid; gap: 4px; }
+.im-spont-history li { overflow-wrap: anywhere; }  /* wrap, never clip: these lines are the point */
+@media (prefers-reduced-motion: reduce) { .im-reel { transition: none; } }
+
+/* Paid / unpaid / free toggles in the class summary */
+.im-pay { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: var(--im-bd); background: var(--im-surface-100); color: var(--im-ink-900);
+  font-family: var(--im-f-mono); font-size: 13px; font-weight: 700; letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+.im-pay:hover, .im-pay:focus-visible { background: var(--im-gold-300, #F2C869); }
+.im-pay.is-paid { background: var(--im-teal-600, #2E7D6B); color: #fff; }
+.im-pay.is-free { background: var(--im-gold-300, #F2C869); }
+.im-pay.is-part { border-style: dashed; }
+.im-pay.is-small { font-size: 12px; padding: 4px 10px; opacity: .85; }
+
+.im-pay.im-fp[aria-pressed="true"] { background: var(--im-ink-900); color: var(--im-surface-100); }

@@ -26,6 +26,60 @@
 {% if not entries %}
 <div class="im-empty"><div class="im-display" style="font-size:18px;">{{ _('THE STAGE IS QUIET') }}</div></div>
 {% else %}
+{% if nd_declutter %}
+{# ND view of the log: one entry at a time, newest first, with search. #}
+<div class="im-nd-modal-card" id="im-ndl" style="max-width:640px;margin:0 auto;">
+  <p class="im-ndt-count" id="im-ndl-count" aria-live="polite"></p>
+  <input id="im-ndl-search" class="im-input" type="search" autocomplete="off" placeholder="{{ _('Search the log…') }}" aria-label="{{ _('Search the log') }}" style="width:100%;height:50px;font-size:16px;margin-bottom:18px;">
+  <div id="im-ndl-card" class="im-ndt-bigcard" style="text-align:center;"></div>
+  <div class="im-ndt-nav">
+    <button type="button" class="im-btn-outline" id="im-ndl-prev">{{ _('NEWER') }}</button>
+    <button type="button" class="im-btn-primary" id="im-ndl-next">{{ _('OLDER') }}</button>
+  </div>
+    {% include 'partials/_nd_exit.html' %}
+</div>
+<script>
+(function () {
+  const DATA = [{% for e in entries %}{{ {'when': e.timestamp, 'who': e.actor_name, 'role': (e.actor_role | default('') | replace('_', ' ') | title), 'what': e.message} | tojson }}{{ ',' if not loop.last }}{% endfor %}];
+  const SENTENCES = {
+    scene_prompt_added: imT('added a Scene Library item'), scene_prompt_deleted: imT('deleted a Scene Library item'),
+    accessibility_mode_changed: imT('changed ND mode'), attendance_marked: imT('marked attendance'),
+    class_payment_added: imT('recorded a class payment'), class_payment_deleted: imT('removed a class payment'),
+    person_created: imT('added a performer'), person_updated: imT('updated a performer'), person_deleted: imT('removed a performer'),
+    person_role_changed: imT('changed a role'), person_active_changed: imT('changed a status'),
+    session_finance_set: imT('set session money'), login: imT('logged in'),
+    class_created: imT('created a class'), class_removed: imT('removed a class'), class_deleted: imT('deleted a class'),
+    class_deactivated: imT('deactivated a class'), class_reactivated: imT('reactivated a class'),
+    comms_blast_sent: imT('sent a Callboard message'), message_sent: imT('sent a message'), rsvp_linked: imT('linked a Meetup sign-up')
+  };
+  DATA.forEach(function (e) {
+    const cut = e.what.indexOf(' — '), code = cut === -1 ? e.what : e.what.slice(0, cut);
+    e.detail = cut === -1 ? '' : e.what.slice(cut + 3);
+    e.what = e.who + ' ' + (SENTENCES[code] || code.replace(/_/g, ' '));
+  });
+  let list = DATA.slice(), i = 0;
+  const $ = function (id) { return document.getElementById(id); };
+  function line(text, cls) { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; return p; }
+  function render() {
+    const card = $('im-ndl-card'); card.textContent = '';
+    $('im-ndl-count').textContent = list.length ? (i + 1) + ' / ' + list.length : '';
+    $('im-ndl-prev').disabled = i === 0 || !list.length; $('im-ndl-next').disabled = i >= list.length - 1;
+    if (!list.length) { card.appendChild(line(imT('Nothing matches. Try another word.'), 'im-ndt-sub')); return; }
+    const e = list[i];
+    card.appendChild(line(e.what, 'im-ndt-big'));
+    if (e.detail) card.appendChild(line(e.detail, null));
+    card.appendChild(line((e.role ? e.role + ' · ' : '') + e.when.replace('T', ' '), 'im-ndt-sub'));
+  }
+  $('im-ndl-prev').onclick = function () { if (i > 0) { i -= 1; render(); } };
+  $('im-ndl-next').onclick = function () { if (i < list.length - 1) { i += 1; render(); } };
+  $('im-ndl-search').addEventListener('input', function () {
+    const q = this.value.trim().toLowerCase();
+    list = DATA.filter(function (e) { return !q || (e.what + ' ' + e.who).toLowerCase().indexOf(q) !== -1; }); i = 0; render();
+  });
+  $('im-ndl-search').value = ''; render();
+})();
+</script>
+{% else %}
 <table class="im-table nd-t-log">
   <thead><tr><th>{{ _('Date & time') }}</th><th>{{ _('Who') }}</th><th>{{ _('Role') }}</th><th>{{ _('Action') }}</th></tr></thead>
   <tbody>
@@ -39,5 +93,6 @@
     {% endfor %}
   </tbody>
 </table>
+{% endif %}
 {% endif %}
 {% endblock %}

@@ -1,0 +1,125 @@
+{# Live Challenges feed. Students: accept, answer in 30s, then favourite. Teachers vote too and can close voting; the most votes wins, nobody picks a winner. #}
+<div id="im-chal" aria-live="polite"><p style="margin:0;color:var(--im-ink-500);font-size:16px;">{{ _('Loading challenges…') }}</p></div>
+<script>
+(function () {
+  const root = document.getElementById('im-chal');
+  let timer = null;
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  async function api(url, body) {
+    const res = await fetch(url, body ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) } : {});
+    return res.json().catch(function () { return { ok: false }; });
+  }
+  function left(ch, endsAt) {
+    const ms = new Date(endsAt || ch.expires_at).getTime() - Date.now();
+    if (ms <= 0) return imT('closing now');
+    const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    return h + 'h ' + m + 'm ' + imT('left');
+  }
+  function answerRow(ch, a, staff) {
+    const row = el('div', { style: 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--im-ink-200,#ddd);' });
+    const body = el('div', { style: 'flex:1;' });
+    const who = el('p', { style: 'margin:0 0 2px;font-size:13px;color:var(--im-ink-500);font-family:var(--im-f-mono);' },
+      a.name + (a.mine ? ' (' + imT('you') + ')' : '') + (a.winner ? ' · ' + imT('WINNER') : ''));
+    body.appendChild(who);
+    body.appendChild(el('p', { style: 'margin:0;font-size:16px;' }, a.text));
+    row.appendChild(body);
+    const canRate = !a.mine && ch.voting_open && (staff || ch.responded);
+    const btn = el('button', { type: 'button', class: 'im-btn-outline', 'aria-pressed': a.favorited ? 'true' : 'false',
+      'aria-label': imT('Vote for this answer') }, (a.favorited ? '♥ ' : '♡ ') + a.favorites);
+    if (!canRate) btn.disabled = true;
+    btn.onclick = async function () {
+      const d = await api('/api/challenge/rate', { challenge_id: ch.id, response_id: a.id, is_favorite: !a.favorited });
+      if (!d.ok) { await imAlert({ title: imT('Hmm'), message: d.error || imT('Could not save that.') }); return; }
+      load();
+    };
+    row.appendChild(btn);
+    return row;
+  }
+  function card(ch, staff) {
+    const box = el('div', { class: 'im-panel', style: 'margin-bottom:16px;' });
+    const head = el('div', { style: 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;' });
+    head.appendChild(el('span', { class: 'im-badge ' + (ch.voting_open ? 'im-badge-teal' : '') }, ch.open ? imT('OPEN') : (ch.voting_open ? imT('VOTING') : imT('CLOSED'))));
+    head.appendChild(el('span', { style: 'font-size:13px;color:var(--im-ink-500);font-family:var(--im-f-mono);' },
+      (ch.class_name || '') + ' · ' + (ch.open ? left(ch) : (ch.voting_open ? imT('Voting ends in') + ' ' + left(ch, ch.voting_ends_at) : imT('winner') + ': ' + (ch.winner_name || '—')))));
+    box.appendChild(head);
+    box.appendChild(el('h3', { style: 'margin:8px 0;font-size:18px;' }, ch.title));
+    const actions = el('div', { style: 'margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;' });
+    if (!staff && ch.open && !ch.accepted) {
+      const b = el('button', { type: 'button', class: 'im-btn-danger' }, imT('ACCEPT (30 SECONDS)'));
+      b.onclick = async function () {
+        const d = await api('/api/challenge/accept', { challenge_id: ch.id });
+        if (!d.ok) { await imAlert({ title: imT('Hmm'), message: d.error || imT('Could not accept.') }); }
+        load();
+      };
+      actions.appendChild(b);
+    }
+    if (!staff && ch.open && ch.accepted && !ch.responded) {
+      if (ch.seconds_left > 0) {
+        const ta = el('textarea', { class: 'im-textarea', rows: '2', style: 'width:100%;', 'aria-label': imT('Your answer') });
+        const clock = el('span', { style: 'font-family:var(--im-f-mono);font-size:18px;' }, ch.seconds_left + 's');
+        const send = el('button', { type: 'button', class: 'im-btn-danger' }, imT('SUBMIT'));
+        let secs = ch.seconds_left;
+        timer = setInterval(function () {
+          secs -= 1; clock.textContent = Math.max(secs, 0) + 's';
+          if (secs <= 0) { clearInterval(timer); send.disabled = true; ta.disabled = true; clock.textContent = imT('time is up'); }
+        }, 1000);
+        send.onclick = async function () {
+          const text = ta.value.trim();
+          if (!text) return;
+          const d = await api('/api/challenge/submit', { challenge_id: ch.id, response_text: text });
+          if (!d.ok) { await imAlert({ title: imT('Hmm'), message: d.error || imT('Could not submit.') }); }
+          load();
+        };
+        box.appendChild(ta);
+        actions.appendChild(send); actions.appendChild(clock);
+      } else {
+        actions.appendChild(el('span', { style: 'color:var(--im-red-600);' }, imT('The 30 seconds ran out. That one is gone.')));
+      }
+    }
+    if (staff && ch.voting_open) {
+      const close = el('button', { type: 'button', class: 'im-btn-outline' }, imT('CLOSE VOTING'));
+      close.onclick = async function () {
+        if (!(await imConfirm({ title: imT('Close voting?'), message: imT('Voting ends now. The answer with the most votes wins; answers that tie all win. This cannot be undone.'), okLabel: imT('Close voting') }))) return;
+        const d = await api('/api/challenge/close/' + ch.id, {});
+        if (!d.ok) { await imAlert({ title: imT('Hmm'), message: d.error || imT('Could not close.') }); }
+        load();
+      };
+      actions.appendChild(close);
+    }
+    if (staff) {
+      const del = el('button', { type: 'button', class: 'im-btn-outline' }, imT('DELETE'));
+      del.onclick = async function () {
+        if (!(await imConfirm({ title: imT('Delete this challenge?'), message: imT('Its answers and ratings go with it. This cannot be undone.'), okLabel: imT('Delete'), danger: true }))) return;
+        await api('/api/challenge/delete/' + ch.id, {});
+        load();
+      };
+      actions.appendChild(del);
+    }
+    box.appendChild(actions);
+    box.appendChild(el('p', { style: 'margin:0;font-size:13px;color:var(--im-ink-500);' },
+      ch.total_responders + ' ' + (ch.total_responders === 1 ? imT('answer') : imT('answers')) + ' · ' + ch.points + ' ' + imT('pts')));
+    if (!staff && ch.open && !ch.responded && ch.answers.length === 0 && ch.total_responders) {
+      box.appendChild(el('p', { style: 'margin:6px 0 0;font-size:14px;' }, imT('Answer first, then you can read and vote on the others.')));
+    }
+    ch.answers.forEach(function (a) { box.appendChild(answerRow(ch, a, staff)); });
+    return box;
+  }
+  async function load() {
+    if (timer) { clearInterval(timer); timer = null; }
+    const d = await api('/api/challenge/feed');
+    root.textContent = '';
+    if (!d.ok || !d.challenges.length) {
+      root.appendChild(el('p', { style: 'margin:0;color:var(--im-ink-500);font-size:16px;' }, imT('No challenges right now. Stretch your brain while you wait.')));
+      return;
+    }
+    d.challenges.forEach(function (ch) { root.appendChild(card(ch, d.staff)); });
+  }
+  window.imChallengesReload = load;
+  load();
+})();
+</script>

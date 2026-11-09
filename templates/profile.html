@@ -14,14 +14,15 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Improvazilla — Profile') }}{% endblock %}
 {% block content %}
-<div style="max-width:1080px;margin:0 auto;">
+{% set nd_student = nd_mode %}
+<div id="im-std-profile" style="max-width:1080px;margin:0 auto;"{% if nd_student %} hidden{% endif %}>
   <h1 class="im-display" style="font-size:30px;margin:0 0 20px;">{{ _('PROFILE') }}</h1>
 
   {# VOLUNTEER SHIFTS column removed 2026-11-08 — Improvazilla deliberately drops the
      shifts feature entirely (per improvazilla-vessel.md), but this ribbon was ported
      verbatim from BigYes's profile.html and showed shifts_claimed unconditionally to
      every performer regardless of any feature flag. Reflowed 5→4 columns. #}
-  <section class="im-ribbon nd-hide" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-bottom:24px;">
+  <section class="im-ribbon nd-hide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-bottom:24px;">
     <div>
       <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('YES-AND POINTS') }}</p>
       <p class="im-display" style="font-size:40px;margin:0;color:var(--im-gold-500);">{{ points_breakdown.total_pts }}</p>
@@ -46,7 +47,7 @@
     {% if not classes %}
     <div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">{{ _('Not enrolled in any classes yet.') }}</p></div>
     {% else %}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;">
       {% for c in classes %}
       <div class="im-panel">
         <span class="im-badge im-badge-teal">{{ _('ACTIVE') }}</span>
@@ -56,6 +57,11 @@
       {% endfor %}
     </div>
     {% endif %}
+  </section>
+
+  <section style="margin-bottom:24px;">
+    <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('LIVE CHALLENGES') }}</h2>
+    {% include 'partials/_challenges.html' %}
   </section>
 
   {% if my_payments %}
@@ -89,4 +95,5 @@
     {% endif %}
   </section>
 </div>
+{% if nd_student %}{% include 'partials/_nd_student_home.html' %}{% endif %}
 {% endblock %}

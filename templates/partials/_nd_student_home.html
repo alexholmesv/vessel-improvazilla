@@ -1,0 +1,310 @@
+{# ND mode, student home on the Profile page: one centered modal, four task buttons, every task a step flow with rewards. Same card, engine and styles as the teacher home. #}
+<div id="im-ndt" class="im-ndt" role="main">
+  <div class="im-nd-modal-card im-ndt-card" id="im-ndt-card" style="max-width:640px;">
+    <div id="im-ndt-home">
+      <p class="im-ndt-count" id="im-ndt-count" aria-live="polite"></p>
+      <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">{{ _('What do you want to do today?') }}</div>
+      <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">{{ _('Type it in, or pick one below.') }}</div>
+      <form id="im-ndt-form" style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+        <input id="im-ndt-search" class="im-input" type="search" autocomplete="off"
+               placeholder="{{ _('Type what you want to do…') }}" aria-label="{{ _('Search actions') }}"
+               style="flex:1;min-width:0;height:50px;margin-bottom:0;font-size:16px;">
+        <button type="submit" class="im-btn-primary" style="height:50px;padding:0 28px;">{{ _('Go') }}</button>
+      </form>
+      <p class="im-eyebrow" style="margin:0 0 10px;">{{ _('Or try one of these') }}</p>
+      <div id="im-ndt-grid" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;"></div>
+      <p id="im-ndt-none" class="im-ndt-none" hidden>{{ _('Nothing matches. Try “challenge”, “classes” or “trophies”.') }}</p>
+    </div>
+    <div id="im-ndt-flow" hidden>
+      <div class="im-ndt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="im-ndt-fill"></i></div>
+      <p class="im-ndt-step" id="im-ndt-stepno"></p>
+      <h2 class="im-display" style="font-size:28px;color:var(--im-ink-900);margin:6px 0 16px;" id="im-ndt-steptitle"></h2>
+      <div id="im-ndt-body"></div>
+      <p id="im-ndt-err" class="im-ndt-err" role="alert"></p>
+      <div class="im-ndt-nav">
+        <button type="button" class="im-btn-outline" id="im-ndt-back">{{ _('BACK') }}</button>
+        <button type="button" class="im-btn-primary" id="im-ndt-next">{{ _('NEXT') }}</button>
+      </div>
+    </div>
+    <div id="im-ndt-done" hidden>
+      <div class="im-ndt-check" aria-hidden="true">✓</div>
+      <h2 class="im-display" style="font-size:28px;color:var(--im-ink-900);margin:6px 0 16px;" id="im-ndt-donetitle"></h2>
+      <p id="im-ndt-doneline" class="im-ndt-line"></p>
+      <button type="button" class="im-btn-primary" id="im-ndt-home-btn">{{ _('BACK TO HOME') }}</button>
+    </div>
+  </div>
+</div>
+{% set ns = namespace(cl=[], tr=[]) %}
+{% for c in classes %}{% set _ = ns.cl.append({'id': c.id, 'title': c.title, 'sched': c.schedule, 'teacher': c.teacher_name, 'email': c.teacher_email}) %}{% endfor %}
+{% for t in trophies %}{% set _ = ns.tr.append({'name': t.name, 'icon': t.icon, 'desc': t.description}) %}{% endfor %}
+<script>
+(function () {
+  const CLASSES = {{ ns.cl | tojson }};
+  const TROPHIES = {{ ns.tr | tojson }};
+  const PB = {{ points_breakdown | tojson }};
+  const $ = function (id) { return document.getElementById(id); };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const today = new Date().toLocaleDateString('sv-SE');
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function api(url, body) {
+    return fetch(url, body ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) } : {})
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .catch(function () { return { ok: false, error: imT('Lost the signal. Try again in a moment.') }; });
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function fname(n) { return (n || '').split(/\s+/)[0]; }
+
+  // Tasks-done counter (per browser, per day)
+  function getCount() { try { const o = JSON.parse(localStorage.getItem('im_ndt_done') || '{}'); return o.d === today ? o.n : 0; } catch (e) { return 0; } }
+  function bumpCount() { const n = getCount() + 1; try { localStorage.setItem('im_ndt_done', JSON.stringify({ d: today, n: n })); } catch (e) {} return n; }
+  function showCount() {
+    const n = getCount(), p = $('im-ndt-count');
+    p.textContent = n ? '★ ' + n + ' ' + (n === 1 ? imT('thing done today') : imT('things done today')) : imT('Nothing done yet today. Easy win waiting.');
+  }
+
+  // Step engine
+  let flow = null;
+  function show(which) { ['home', 'flow', 'done'].forEach(function (k) { $('im-ndt-' + k).hidden = (k !== which); }); }
+  function popBar() { if (reduce) return; const b = $('im-ndt-fill'); b.classList.remove('im-ndt-pulse'); void b.offsetWidth; b.classList.add('im-ndt-pulse'); }
+  function setErr(m) { $('im-ndt-err').textContent = m || ''; }
+  function renderStep() {
+    const st = flow.steps[flow.i], pct = Math.round(flow.i / flow.steps.length * 100);
+    $('im-ndt-fill').style.width = pct + '%';
+    document.querySelector('.im-ndt-bar').setAttribute('aria-valuenow', pct);
+    $('im-ndt-stepno').textContent = imT('STEP') + ' ' + (flow.i + 1) + ' / ' + flow.steps.length;
+    $('im-ndt-steptitle').textContent = st.title;
+    const body = $('im-ndt-body'); body.textContent = ''; setErr('');
+    $('im-ndt-next').hidden = false;
+    $('im-ndt-back').hidden = !!st.noBack;
+    st.build(body, flow.S, refresh);
+    $('im-ndt-next').textContent = st.nextLabel || (flow.i === flow.steps.length - 1 ? imT('FINISH') : imT('NEXT'));
+    refresh();
+  }
+  function refresh() { const st = flow.steps[flow.i]; $('im-ndt-next').disabled = st.ready ? !st.ready(flow.S) : false; }
+  async function advance() {
+    const st = flow.steps[flow.i];
+    if (st.ready && !st.ready(flow.S)) return;
+    if (st.commit) {
+      $('im-ndt-next').disabled = true;
+      const r = await st.commit(flow.S);
+      if (r && r.ok === false) { setErr(r.error || imT('That did not go through.')); refresh(); return; }
+    }
+    popBar();
+    if (flow.i >= flow.steps.length - 1) { finish(); return; }
+    flow.i += 1; renderStep();
+  }
+  function finish() {
+    const n = bumpCount();
+    $('im-ndt-donetitle').textContent = flow.doneTitle;
+    $('im-ndt-doneline').textContent = flow.doneLine(flow.S) + ' · ★ ' + n;
+    show('done');
+    if (typeof ndCelebrate === 'function') ndCelebrate(flow.doneTitle);
+  }
+  function startFlow(def) { flow = Object.assign({ i: 0, S: {} }, def); show('flow'); renderStep(); }
+  function goHome() {
+    stopClock(); flow = null; show('home'); showCount(); $('im-ndt-search').value = ''; filter(); $('im-ndt-search').focus();
+  }
+  $('im-ndt-next').onclick = advance;
+  $('im-ndt-back').onclick = function () { if (!flow || flow.i === 0) { goHome(); return; } flow.i -= 1; renderStep(); };
+  $('im-ndt-home-btn').onclick = goHome;
+
+  // Reusable step builders
+  function choiceList(body, items, selected, onPick) {
+    const wrap = el('div', 'im-ndt-choices');
+    items.forEach(function (it) {
+      const b = el('button', 'im-btn-outline im-ndt-choice' + (it.id === selected ? ' is-on' : ''), it.label);
+      b.type = 'button'; b.setAttribute('aria-pressed', it.id === selected ? 'true' : 'false');
+      b.onclick = function () { onPick(it); wrap.querySelectorAll('.im-ndt-choice').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  }
+  function areaStep(title, key, o) {
+    o = o || {};
+    return { title: title, nextLabel: o.nextLabel, ready: function (S) { return (S[key] || '').trim().length > 0; },
+      build: function (body, S, rf) {
+        const t = el('textarea', 'im-input im-ndt-field'); t.rows = o.rows || 3;
+        t.value = S[key] || ''; t.placeholder = o.hint || ''; t.setAttribute('aria-label', title);
+        t.oninput = function () { S[key] = t.value; rf(); };
+        body.appendChild(t); setTimeout(function () { t.focus(); }, 30);
+      } };
+  }
+  function bigCard(body, big, sub, extra) {
+    const c = el('div', 'im-ndt-bigcard');
+    c.appendChild(el('p', 'im-ndt-big', big));
+    if (sub) c.appendChild(el('p', 'im-ndt-sub', sub));
+    if (extra) c.appendChild(el('p', null, extra));
+    body.appendChild(c); return c;
+  }
+  const F = {};
+  let clock = null;
+  function stopClock() { if (clock) { clearInterval(clock); clock = null; } }
+
+  // 1. Answer a challenge
+  F.challenge = function () {
+    startFlow({ doneTitle: imT('Challenge answered'), doneLine: function (S) { return S.faved ? imT('Answered and voted. A true scholar.') : pick([imT('Thirty seconds. You survived.'), imT('Answered. The crowd waits to judge.')]); },
+      steps: [
+        { title: imT('Pick a challenge'), ready: function (S) { return !!S.ch; },
+          build: function (body, S, rf) {
+            body.appendChild(el('p', 'im-ndt-sub', imT('Looking for challenges…')));
+            api('/api/challenge/feed').then(function (d) {
+              body.textContent = '';
+              const open = ((d && d.challenges) || []).filter(function (c) { return c.open && !c.responded; });
+              if (!open.length) { body.appendChild(el('p', 'im-ndt-big', imT('No open challenges right now. Check back soon.'))); return; }
+              choiceList(body, open.map(function (c) { return { id: c.id, label: c.title + ' · ' + (c.class_name || ''), c: c }; }), S.ch && S.ch.id, function (it) { S.ch = it.c; rf(); });
+            });
+          } },
+        { title: imT('Ready?'), nextLabel: imT('ACCEPT (30 SECONDS)'),
+          ready: function (S) { return !S.ch.accepted || S.ch.seconds_left > 0; },
+          build: function (body, S) {
+            bigCard(body, S.ch.title, S.ch.class_name, S.ch.points + ' ' + imT('points for the winner'));
+            body.appendChild(el('p', 'im-ndt-sub', S.ch.accepted ? imT('You already accepted. The clock is ticking.') : imT('Once you accept, you have 30 seconds. No pressure.')));
+          },
+          commit: async function (S) {
+            if (S.ch.accepted) { S.left = S.ch.seconds_left; S.t0 = Date.now(); return { ok: true }; }
+            const r = await api('/api/challenge/accept', { challenge_id: S.ch.id });
+            if (r.ok) { S.left = r.seconds_left || 30; S.t0 = Date.now(); S.ch.accepted = true; }
+            return r;
+          } },
+        { title: imT('Your answer'), nextLabel: imT('SUBMIT'), ready: function (S) { return (S.text || '').trim().length > 0 && !S.expired; },
+          build: function (body, S, rf) {
+            bigCard(body, S.ch.title);
+            const t = el('textarea', 'im-input im-ndt-field'); t.rows = 3; t.value = S.text || ''; t.setAttribute('aria-label', imT('Your answer'));
+            t.placeholder = imT('First thing that comes to mind');
+            t.oninput = function () { S.text = t.value; rf(); }; body.appendChild(t);
+            const c = el('p', 'im-ndt-big'); body.appendChild(c);
+            stopClock();
+            function tick() {
+              const left = Math.max(0, S.left - Math.floor((Date.now() - S.t0) / 1000));
+              c.textContent = left + 's';
+              if (left <= 0) { S.expired = true; stopClock(); t.disabled = true; setErr(imT('The 30 seconds ran out. That one is gone.')); rf(); }
+            }
+            tick(); if (!S.expired) clock = setInterval(tick, 500);
+            setTimeout(function () { t.focus(); }, 30);
+          },
+          commit: async function (S) { stopClock(); return api('/api/challenge/submit', { challenge_id: S.ch.id, response_text: S.text.trim() }); } },
+        { title: imT('Vote for an answer'), nextLabel: imT('FINISH'), noBack: true, ready: function () { return true; },
+          build: function (body, S, rf) {
+            body.appendChild(el('p', 'im-ndt-sub', imT('Looking at the other answers…')));
+            api('/api/challenge/feed').then(function (d) {
+              body.textContent = '';
+              const ch = ((d && d.challenges) || []).find(function (c) { return c.id === S.ch.id; });
+              const others = ch ? ch.answers.filter(function (a) { return !a.mine; }) : [];
+              if (!others.length) { body.appendChild(el('p', 'im-ndt-big', imT('No other answers yet. You went first.'))); return; }
+              body.appendChild(el('p', 'im-ndt-sub', imT('Pick the one that made you laugh. Or skip.')));
+              choiceList(body, others.map(function (a) { return { id: a.id, label: a.text + ' (' + a.name + ')' }; }), S.fav, function (it) { S.fav = it.id; rf(); });
+            });
+          },
+          commit: async function (S) {
+            if (!S.fav) return { ok: true };
+            const r = await api('/api/challenge/rate', { challenge_id: S.ch.id, response_id: S.fav, is_favorite: true });
+            if (r.ok) S.faved = true;
+            return r;
+          } }] });
+  };
+
+  // 2. My classes
+  F.classes = function () {
+    if (!CLASSES.length) { startFlow({ doneTitle: imT('No classes yet'), doneLine: function () { return imT('Not enrolled in any classes yet.'); }, steps: [{ title: imT('My classes'), nextLabel: imT('DONE'), build: function (body) { bigCard(body, imT('Not enrolled in any classes yet.')); } }] }); return; }
+    startFlow({ doneTitle: imT('All caught up on your classes'), doneLine: function () { return pick([imT('You checked every class. Very responsible.'), imT('Classes: viewed. Brain: warmed up.')]); },
+      steps: CLASSES.map(function (c, k) {
+        return { title: c.title, nextLabel: k === CLASSES.length - 1 ? imT('DONE') : imT('NEXT CLASS'), build: function (body) {
+          bigCard(body, c.sched || imT('Time to be announced'), imT('Teacher') + ': ' + (c.teacher || '—'));
+        } };
+      }) });
+  };
+
+  // 3. Trophies and points
+  F.trophies = function () {
+    const next = 100 - (PB.total_pts % 100);
+    startFlow({ doneTitle: imT('Trophy check complete'), doneLine: function () { return TROPHIES.length ? pick([imT('Shiny. Very shiny.'), imT('Look at you, collecting things.')]) : imT('The first trophy is the easiest. Go get it.'); },
+      steps: [
+        { title: imT('Your points'), nextLabel: imT('NEXT'), build: function (body) {
+            const c = bigCard(body, PB.total_pts + ' ' + imT('pts'), imT('Yes-and points, lifetime'));
+            c.appendChild(el('p', null, PB.attendance_count + ' ' + imT('sessions attended') + ' · ' + PB.challenges_count + ' ' + imT('challenges answered') + ' · ' + PB.challenges_wins + ' ' + imT('won')));
+            c.appendChild(el('p', 'im-ndt-sub', next + ' ' + imT('points to your next 100')));
+          } },
+        { title: imT('Your trophies'), nextLabel: imT('DONE'), build: function (body) {
+            if (!TROPHIES.length) { bigCard(body, imT('No trophies yet. Keep showing up!')); return; }
+            TROPHIES.forEach(function (t) {
+              const c = el('div', 'im-ndt-bigcard');
+              c.appendChild(el('p', 'im-ndt-big', t.icon + ' ' + t.name));
+              c.appendChild(el('p', 'im-ndt-sub', t.desc || ''));
+              body.appendChild(c);
+            });
+          } }] });
+  };
+
+  // 4. Message my teacher
+  F.msgteacher = function () {
+    const seen = {}, teachers = [];
+    CLASSES.forEach(function (c) { if (c.email && !seen[c.email]) { seen[c.email] = 1; teachers.push({ id: c.email, label: (c.teacher || c.email) + ' · ' + c.title, email: c.email }); } });
+    const steps = [];
+    if (teachers.length !== 1) steps.push({ title: imT('Which teacher?'), ready: function (S) { return !!S.to; },
+      build: function (body, S, rf) {
+        if (!teachers.length) { body.appendChild(el('p', 'im-ndt-big', imT('No teacher to message yet.'))); return; }
+        choiceList(body, teachers, S.to, function (it) { S.to = it.email; rf(); });
+      } });
+    steps.push(areaStep(imT('Subject'), 'subject', { rows: 1, hint: imT('Short and clear') }));
+    steps.push(Object.assign(areaStep(imT('Your message'), 'body', { rows: 5, nextLabel: imT('SEND') }), {
+      commit: function (S) { return api('/api/student/message/send', { recipient_email: S.to || teachers[0].email, subject: S.subject.trim(), body: S.body.trim() }); } }));
+    startFlow({ doneTitle: imT('Message sent'), doneLine: function () { return pick([imT('Delivered. Communication: achieved.'), imT('Sent. Now you can stop thinking about it.')]); }, steps: steps });
+  };
+
+  // 5. Vote on answers (everyone votes; the most votes wins, nobody picks a winner)
+  F.vote = function () {
+    startFlow({ doneTitle: imT('Vote counted'), doneLine: function () { return pick([imT('Democracy: achieved.'), imT('Your vote is in. Tell no one.')]); },
+      steps: [
+        { title: imT('Pick a challenge to vote on'), ready: function (S) { return !!S.ch; },
+          build: function (body, S, rf) {
+            body.appendChild(el('p', 'im-ndt-sub', imT('Looking for challenges…')));
+            api('/api/challenge/feed').then(function (d) {
+              body.textContent = '';
+              const list = ((d && d.challenges) || []).filter(function (c) { return c.voting_open && c.responded && c.answers.some(function (a) { return !a.mine; }); });
+              if (!list.length) { body.appendChild(el('p', 'im-ndt-big', imT('Nothing to vote on yet. Answer a challenge first, or wait for more answers.'))); return; }
+              choiceList(body, list.map(function (c) { return { id: c.id, label: c.title + ' · ' + (c.class_name || ''), c: c }; }), S.ch && S.ch.id, function (it) { S.ch = it.c; S.fav = null; rf(); });
+            });
+          } },
+        { title: imT('Vote for an answer'), nextLabel: imT('VOTE'), ready: function (S) { return !!S.fav; },
+          build: function (body, S, rf) {
+            const others = S.ch.answers.filter(function (a) { return !a.mine; });
+            const mine = others.find(function (a) { return a.favorited; });
+            if (mine && !S.fav) S.fav = mine.id;
+            body.appendChild(el('p', 'im-ndt-sub', imT('One vote each. You can change it until voting closes.')));
+            choiceList(body, others.map(function (a) { return { id: a.id, label: a.text + ' (' + a.name + ')' }; }), S.fav, function (it) { S.fav = it.id; rf(); });
+          },
+          commit: function (S) { return api('/api/challenge/rate', { challenge_id: S.ch.id, response_id: S.fav, is_favorite: true }); } }] });
+  };
+
+  const ACTIONS = [
+    { id: 'challenge', label: imT('Answer a challenge'), kw: 'challenge answer live prompt accept respond favourite', run: F.challenge, main: true },
+    { id: 'vote', label: imT('Vote on answers'), kw: 'vote favourite favorite answers pick best winner', run: F.vote, main: true },
+    { id: 'classes', label: imT('My classes'), kw: 'classes schedule teacher enrolled', run: F.classes, main: true },
+    { id: 'trophies', label: imT('My trophies and points'), kw: 'trophies points achievements score yes-and rewards', run: F.trophies, main: true },
+    { id: 'msgteacher', label: imT('Message my teacher'), kw: 'message teacher email inbox ask tell', run: F.msgteacher, main: true },
+  ];
+  const grid = $('im-ndt-grid');
+  ACTIONS.forEach(function (a) {
+    const b = el('button', 'im-btn-outline', a.label); b.type = 'button'; b.onclick = a.run;
+    a.node = b; grid.appendChild(b);
+  });
+  function filter() {
+    const q = $('im-ndt-search').value.trim().toLowerCase(); let n = 0;
+    ACTIONS.forEach(function (a) {
+      const hay = (a.label + ' ' + a.kw).toLowerCase();
+      const hit = q ? q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; }) : !!a.main;
+      a.node.hidden = !hit; if (hit) n += 1;
+    });
+    $('im-ndt-none').hidden = n > 0;
+  }
+  $('im-ndt-search').addEventListener('input', filter);
+  $('im-ndt-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const first = ACTIONS.find(function (a) { return !a.node.hidden; });
+    if (first) first.run();
+  });
+  $('im-ndt-search').value = '';
+  filter(); showCount();
+})();
+</script>

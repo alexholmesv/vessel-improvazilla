@@ -31,7 +31,7 @@
   {# ── Primary nav ── #}
   <nav id="sidebar-nav" class="px-3 flex-1">
 
-    {% if show_stage | default(true) %}
+    {% if view_as_sm | default(true) and show_stage | default(true) %}
     <div class="im-navgroup im-navgroup--stage" role="group" aria-label="{{ _('Stage') }}">
     <div class="im-navgroup-title">{{ _('Stage') }}</div>
 
@@ -49,20 +49,16 @@
       {{ _('Shows & Bookings') }}
     </a>
     {% endif %}
-    {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'shifts') %}
-    <a href="/backstage/volunteer-shifts" class="nav-item {% if request.path == '/backstage/volunteer-shifts' %}active{% endif %}">
-      {{ _('Volunteer Shifts') }}
-    </a>
-    {% endif %}
     </div>
     {% endif %}
 
     {# ── Teaching group (new, 14.4): the Ensemble-Room-only items,
          inserted between Stage and Backstage per the merged-home design ── #}
+    {% if view_as_sm | default(true) or view_as_teacher | default(false) %}
     <div class="im-navgroup im-navgroup--performance" role="group" aria-label="{{ _('Performance') }}">
     <div class="im-navgroup-title">{{ _('Performance') }}</div>
     <a href="/ensemble-room" class="nav-item {% if request.path == '/ensemble-room' %}active{% endif %}">
-      {{ _('Teaching Dashboard') }}
+      {{ _('Ensemble Room') }}
     </a>
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'class_tracker') %}
     <a href="/backstage/class-reports" class="nav-item {% if request.path == '/backstage/class-reports' %}active{% endif %}">
@@ -70,18 +66,27 @@
     </a>
     {% endif %}
     </div>
+    {% endif %}
 
-    {% if show_backstage | default(true) %}
+    {% if view_as_student | default(false) %}
+    <div class="im-navgroup im-navgroup--stage" role="group" aria-label="{{ _('Stage') }}">
+    <a href="/profile" class="nav-item {% if request.path == '/profile' %}active{% endif %}">{{ _('PROFILE') | title }}</a>
+    </div>
+    {% endif %}
+
+    {% if (view_as_sm | default(true) or view_as_teacher | default(false)) and show_backstage | default(true) %}
     <div class="im-navgroup im-navgroup--backstage" role="group" aria-label="{{ _('Backstage') }}">
     <div class="im-navgroup-title">{{ _('Backstage') }}</div>
 
     <a href="/backstage/scene-library" class="nav-item {% if request.path == '/backstage/scene-library' %}active{% endif %}">
       {{ _('Scene Library') }}
     </a>
+    {% if view_as_sm | default(true) %}
     <a href="/backstage/meetup-aliases" class="nav-item {% if request.path == '/backstage/meetup-aliases' %}active{% endif %}">
       {{ _('Meetup Aliases') }}
     </a>
-    {% if can_view_finances %}
+    {% endif %}
+    {% if view_can_finances | default(can_view_finances) %}
     <a href="/backstage/activity-log" class="nav-item {% if request.path == '/backstage/activity-log' %}active{% endif %}">
       {{ _('Activity Log') }}
     </a>

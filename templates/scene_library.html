@@ -12,7 +12,7 @@
     <h1 class="im-display" style="font-size:28px;margin:0;">{{ _('SCENE LIBRARY') }}</h1>
     <button type="button" class="im-btn-primary" onclick="slOpen('')">{{ _('+ ADD PROMPT') }}</button>
   </div>
-  <p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('The prompt pool for Live Challenges. Teachers can pick from it in the Teaching Dashboard.') }}</p>
+  <p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('Prompts feed the Live Challenge shuffle. Locations, relationships, emotions and objects feed the Spontaneity Engine in the Ensemble Room.') }}</p>
 
   {% if not prompts | default([]) %}
   <div class="im-empty">
@@ -20,23 +20,84 @@
     <p style="margin:0;max-width:420px;color:var(--im-ink-500);font-size:16px;">{{ _('The pool is empty. Add the first prompt and give the ensemble something to play with.') }}</p>
   </div>
   {% else %}
+  {% if nd_declutter %}
+  {# ND view: one prompt at a time, category chips + search, actions only where the viewer may change the entry. #}
+  <div class="im-nd-modal-card" id="im-nds" style="max-width:640px;margin:0 auto;">
+    <p class="im-ndt-count" id="im-nds-count" aria-live="polite"></p>
+    <input id="im-nds-search" class="im-input" type="search" autocomplete="off" placeholder="{{ _('Search prompts…') }}" aria-label="{{ _('Search prompts') }}" style="width:100%;height:50px;font-size:16px;margin-bottom:12px;">
+    <div id="im-nds-chips" role="group" aria-label="{{ _('Category') }}" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;"></div>
+    <div id="im-nds-card" class="im-ndt-bigcard" style="text-align:center;"></div>
+    <div class="im-ndt-nav">
+      <button type="button" class="im-btn-outline" id="im-nds-prev">{{ _('BACK') }}</button>
+      <button type="button" class="im-btn-primary" id="im-nds-next">{{ _('NEXT') }}</button>
+    </div>
+    {% include 'partials/_nd_exit.html' %}
+  </div>
+  <script>
+  (function () {
+    const DATA = [{% for pr in prompts %}{{ {'id': pr.id, 'text': pr.text, 'category': pr.category, 'active': 1 if pr.is_active else 0, 'can': 1 if pr.can_change else 0} | tojson }}{{ ',' if not loop.last }}{% endfor %}];
+    const CATS = [['', {{ _('All') | tojson }}], ['Prompt', {{ _('Prompt') | tojson }}], ['Location', {{ _('Location') | tojson }}], ['Relationship', {{ _('Relationship') | tojson }}], ['Emotion', {{ _('Emotion') | tojson }}], ['Object', {{ _('Object') | tojson }}]];
+    let cat = '', q = '', list = DATA.slice(), i = 0;
+    const $ = function (id) { return document.getElementById(id); };
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function btn(label, cls, fn) { const b = el('button', cls, label); b.type = 'button'; b.onclick = fn; return b; }
+    function refilter() {
+      list = DATA.filter(function (p) { return (!cat || p.category === cat) && (!q || p.text.toLowerCase().indexOf(q) !== -1); }); i = 0; render();
+    }
+    function chips() {
+      const box = $('im-nds-chips'); box.textContent = '';
+      CATS.forEach(function (c) {
+        const b = el('button', 'im-pay im-fp', c[1]); b.type = 'button'; b.setAttribute('aria-pressed', cat === c[0] ? 'true' : 'false');
+        b.onclick = function () { cat = c[0]; chips(); refilter(); }; box.appendChild(b);
+      });
+    }
+    function render() {
+      const card = $('im-nds-card'); card.textContent = '';
+      $('im-nds-count').textContent = list.length ? (i + 1) + ' / ' + list.length : '';
+      $('im-nds-prev').disabled = i === 0 || !list.length; $('im-nds-next').disabled = i >= list.length - 1;
+      if (!list.length) { card.appendChild(el('p', 'im-ndt-sub', imT('Nothing matches. Try another word.'))); return; }
+      const p = list[i];
+      card.appendChild(el('p', 'im-ndt-sub', p.category + ' · ' + (p.active ? imT('IN PLAY') : imT('BENCHED'))));
+      card.appendChild(el('p', 'im-ndt-big', p.text));
+      if (!p.can) return;
+      const row = el('div'); row.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;';
+      row.appendChild(btn(imT('EDIT'), 'im-btn-primary', function () { slOpen({ dataset: { id: p.id, text: p.text, category: p.category } }); }));
+      row.appendChild(btn(p.active ? imT('BENCH') : imT('PUT IN PLAY'), 'im-btn-outline', function () { slToggle({ dataset: { id: p.id, active: String(p.active) } }); }));
+      row.appendChild(btn(imT('CUT'), 'im-btn-outline', function () { slDelete({ dataset: { id: p.id, text: p.text } }); }));
+      card.appendChild(row);
+    }
+    $('im-nds-prev').onclick = function () { if (i > 0) { i -= 1; render(); } };
+    $('im-nds-next').onclick = function () { if (i < list.length - 1) { i += 1; render(); } };
+    $('im-nds-search').addEventListener('input', function () { q = this.value.trim().toLowerCase(); refilter(); });
+    $('im-nds-search').value = ''; chips(); render();
+  })();
+  </script>
+  {% else %}
+  <div id="sl-filter" role="group" aria-label="{{ _('Category') }}" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+    {% for key, label in [('', _('All')), ('Prompt', _('Prompt')), ('Location', _('Location')), ('Relationship', _('Relationship')), ('Emotion', _('Emotion')), ('Object', _('Object'))] %}
+    <button type="button" class="im-pay im-fp" data-cat="{{ key }}" aria-pressed="{{ 'true' if not key else 'false' }}" onclick="slFilter(this)">{{ label }}</button>
+    {% endfor %}
+  </div>
   <table class="im-table nd-t-prompts">
     <thead><tr><th>{{ _('Category') }}</th><th>{{ _('Prompt') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead>
     <tbody>
       {% for pr in prompts %}
-      <tr>
+      <tr data-cat="{{ pr.category }}">
         <td><span class="im-badge im-badge-surface">{{ _(pr.category) }}</span></td>
         <td>{{ pr.text }}</td>
         <td><span class="im-badge {{ 'im-badge-teal' if pr.is_active else 'im-badge-surface' }}">{{ 'IN PLAY' if pr.is_active else 'BENCHED' }}</span></td>
         <td style="white-space:nowrap;">
+          {% if pr.can_change %}
           <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:14px;" data-id="{{ pr.id }}" data-text="{{ pr.text }}" data-category="{{ pr.category }}" onclick="slOpen(this)">{{ _('EDIT') }}</button>
           <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:14px;" data-id="{{ pr.id }}" data-active="{{ 1 if pr.is_active else 0 }}" onclick="slToggle(this)">{{ 'BENCH' if pr.is_active else 'PUT IN PLAY' }}</button>
           <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:14px;color:var(--im-red-600);border-color:var(--im-red-600);" data-id="{{ pr.id }}" data-text="{{ pr.text }}" onclick="slDelete(this)">{{ _('DELETE') }}</button>
+          {% endif %}
         </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  {% endif %}
   {% endif %}
 </div>
 
@@ -65,6 +126,11 @@
 </div>
 
 <script>
+function slFilter(btn) {
+  document.querySelectorAll('#sl-filter .im-fp').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+  const cat = btn.dataset.cat;
+  document.querySelectorAll('table.nd-t-prompts tbody tr').forEach(tr => { tr.hidden = !!cat && tr.dataset.cat !== cat; });
+}
 function slErr(msg) { const el = document.getElementById('sl-status'); el.textContent = msg; el.classList.remove('hidden'); }
 async function slPost(url, body) {
   try {

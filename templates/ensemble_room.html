@@ -16,7 +16,8 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Improvazilla — Ensemble Room') }}{% endblock %}
 {% block content %}
-<div style="max-width:1200px;margin:0 auto;">
+{% set nd_teacher = nd_mode %}
+<div id="im-std-room" style="max-width:1200px;margin:0 auto;"{% if nd_teacher %} hidden{% endif %}>
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
     <h1 class="im-display" style="font-size:30px;margin:0;">{{ _('ENSEMBLE') }} <span style="color:var(--im-red-600);">{{ _('ROOM') }}</span></h1>
   </div>
@@ -170,21 +171,40 @@
     </div>
   </section>
 
+  <section id="im-chal-section" style="margin:24px 0;">
+    <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('DEPLOYED CHALLENGES') }}</h2>
+    {% include 'partials/_challenges.html' %}
+  </section>
 
-  <section id="im-draw" class="im-panel" style="margin-bottom:28px;" data-prompts="{{ scene_prompts_json | default('[]') | e }}">
-    <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('ACTING DRAW') }}</p>
-    <h3 class="im-display" style="margin:8px 0;font-size:22px;">{{ _('WHO PLAYS WHAT, WHERE') }}</h3>
-    <p style="margin:0 0 12px;font-size:16px;">{{ _('Two performers and a scene setup for the room. Nothing is sent to students.') }}</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px;">
-      <div><label class="im-form-label" for="im-dr-class">{{ _('CLASS') }}</label>
-        <select id="im-dr-class" class="im-select" onchange="imDrawRoll(true)">
-          {% for c in active_classes %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}
-        </select></div>
-      <div id="im-dr-filters" style="display:flex;gap:14px;flex-wrap:wrap;font-size:15px;"></div>
+
+  <section id="im-draw" class="im-panel im-spont" style="margin-bottom:28px;" data-prompts="{{ scene_prompts_json | default('[]') | e }}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1.5px solid var(--im-line-strong);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="im-spont-icon" aria-hidden="true">&#10022;</span>
+        <div>
+          <div style="font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('SPONTANEITY ENGINE') }}</div>
+          <div class="im-display" style="font-size:22px;line-height:1.1;">{{ _('WARM-UP DRAW') }}</div>
+        </div>
+      </div>
+      <select id="im-dr-class" class="im-select" style="max-width:300px;" aria-label="{{ _('CLASS') }}" onchange="imDrawRoll(true)">
+        {% for c in active_classes %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}
+      </select>
     </div>
-    <div id="im-dr-board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="im-btn-primary" onclick="imDrawRoll(true)">{{ _('DRAW') }}</button>
+    <div class="im-spont-grid">
+      <div class="im-spont-board">
+        <div class="im-form-label">{{ _('Two performers') }}</div>
+        <div id="im-dr-people" class="im-spont-people"></div>
+        <div id="im-dr-board"></div>
+      </div>
+      <div>
+        <div class="im-form-label">{{ _('Draw from') }}</div>
+        <div id="im-dr-filters" class="im-spont-filters"></div>
+        <div class="im-form-label" style="margin-top:16px;">{{ _('Recent draws') }}</div>
+        <ul id="im-dr-history" class="im-spont-history"></ul>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+      <button type="button" class="im-btn-primary" onclick="imDrawRoll(true)">{{ _('SPIN AGAIN') }}</button>
       <button type="button" class="im-btn-outline" onclick="imDrawFull()">{{ _('FULL SCREEN') }}</button>
     </div>
     <p id="im-dr-status" style="margin:8px 0 0;font-size:14px;"></p>
@@ -427,6 +447,7 @@ async function imDeployChallenge() {
     if (data.ok) {
       status.textContent = imT('Prompt is live, open for 48 hours. Let the chaos begin.'); status.style.color = 'var(--im-teal-600,#2E7D6B)';
       document.getElementById('im-ch-prompt').value = '';
+      if (window.imChallengesReload) window.imChallengesReload();
     } else {
       status.textContent = data.error || imT('Could not deploy (is the challenges module on for this vessel?).');
       status.style.color = 'var(--im-red-600)';
@@ -557,9 +578,10 @@ function imPickLibraryPrompt() {
   if (v) document.getElementById('im-ch-prompt').value = v;
 }
 
-// ── Acting draw: two performers + Location / Relationship / Emotion / Object (+ optional full Prompt) ──
+// ── Spontaneity Engine: two performers + Location / Relationship / Emotion / Object (+ optional full Prompt) ──
 const IM_DRAW_SLOTS = ['Location', 'Relationship', 'Emotion', 'Object', 'Prompt'];
-let _imDraw = { people: [], slots: {} };
+const IM_REEL_H = 38;
+let _imDraw = { people: [], slots: {}, history: [] };
 function imDrawPool(cat) {
   let list = [];
   try { list = JSON.parse(document.getElementById('im-draw').dataset.prompts || '[]'); } catch (e) { /* none */ }
@@ -571,16 +593,39 @@ function imDrawPick(arr, avoid) {
   do { v = arr[Math.floor(Math.random() * arr.length)]; t++; } while (v === avoid && t < 10 && arr.length > 1);
   return v;
 }
+function imInitials(name) { return (name || '?').trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0] || '').join('').toUpperCase(); }
 function imDrawFilters() {
   const box = document.getElementById('im-dr-filters'); if (box.dataset.ready) return; box.dataset.ready = '1';
   IM_DRAW_SLOTS.forEach(cat => {
-    const l = document.createElement('label'); l.style.cssText = 'display:inline-flex;gap:6px;align-items:center;cursor:pointer;';
+    const l = document.createElement('label'); l.className = 'im-spont-check';
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.cat = cat; cb.checked = cat !== 'Prompt';
     cb.addEventListener('change', () => imDrawRoll(false));
     l.appendChild(cb); l.appendChild(document.createTextNode(imT(cat))); box.appendChild(l);
   });
 }
 function imDrawOn(cat) { const cb = document.querySelector('#im-dr-filters input[data-cat="' + cat + '"]'); return !!(cb && cb.checked); }
+function imDrawSpinInto(wrap, finalValue, animate) {
+  wrap.textContent = '';
+  const reel = document.createElement('div'); reel.className = 'im-reel';
+  const pool = wrap.dataset.cat ? imDrawPool(wrap.dataset.cat) : [];
+  const items = [];
+  if (animate) for (let i = 0; i < 6; i++) items.push(imDrawPick(pool, finalValue) || '—');
+  items.push(finalValue || '—');
+  items.forEach(v => { const sp = document.createElement('div'); sp.className = 'im-reel-item'; sp.textContent = v; reel.appendChild(sp); });
+  wrap.appendChild(reel);
+  // After the spin the winning line is shown in full (wrapped), never cut with an ellipsis.
+  const settle = () => {
+    if (!reel.isConnected) return;
+    while (reel.children.length > 1) reel.removeChild(reel.firstChild);
+    reel.style.transition = 'none'; reel.style.transform = 'none';
+    reel.firstChild.classList.add('im-reel-final');
+    wrap.classList.add('im-reel-slot-text');
+  };
+  if (animate) {
+    requestAnimationFrame(() => requestAnimationFrame(() => { reel.style.transform = 'translateY(-' + ((items.length - 1) * IM_REEL_H) + 'px)'; }));
+    setTimeout(settle, 1000);
+  } else { settle(); }
+}
 function imDrawRoll(people) {
   imDrawFilters();
   const sel = document.getElementById('im-dr-class');
@@ -594,30 +639,49 @@ function imDrawRoll(people) {
     if (!imDrawOn(cat)) { delete _imDraw.slots[cat]; return; }
     if (people || !(cat in _imDraw.slots)) _imDraw.slots[cat] = imDrawPick(imDrawPool(cat), _imDraw.slots[cat]);
   });
-  imDrawRender();
+  imDrawRender(people);
+  if (people) {
+    const bits = [_imDraw.people.map(imInitials).join(' × ')].concat(['Location', 'Relationship', 'Emotion'].map(c => _imDraw.slots[c]).filter(Boolean)).filter(Boolean);
+    if (bits.length) { _imDraw.history.unshift(bits.join(' · ')); _imDraw.history.length = Math.min(_imDraw.history.length, 4); }
+    const ul = document.getElementById('im-dr-history'); ul.textContent = '';
+    _imDraw.history.forEach(h => { const li = document.createElement('li'); li.textContent = '› ' + h; ul.appendChild(li); });
+  }
 }
-function imDrawReroll(cat) { _imDraw.slots[cat] = imDrawPick(imDrawPool(cat), _imDraw.slots[cat]); imDrawRender(); }
+function imDrawReroll(cat) {
+  _imDraw.slots[cat] = imDrawPick(imDrawPool(cat), _imDraw.slots[cat]);
+  const wrap = document.querySelector('#im-dr-board [data-cat="' + cat + '"]');
+  if (wrap) imDrawSpinInto(wrap, _imDraw.slots[cat], cat !== 'Prompt' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
 function imDrawLines() {
   const out = [];
-  if (_imDraw.people.length) out.push({ label: imT('Performers'), value: _imDraw.people.join(' & ') });
+  if (_imDraw.people.length) out.push({ label: imT('Two performers'), value: _imDraw.people.join(' & ') });
   IM_DRAW_SLOTS.forEach(cat => { if (cat in _imDraw.slots) out.push({ label: imT(cat), value: _imDraw.slots[cat] || '—', cat }); });
   return out;
 }
-function imDrawRender() {
-  const board = document.getElementById('im-dr-board'), st = document.getElementById('im-dr-status');
-  board.textContent = ''; st.textContent = '';
+function imDrawRender(animate) {
+  const ppl = document.getElementById('im-dr-people'), board = document.getElementById('im-dr-board'), st = document.getElementById('im-dr-status');
+  ppl.textContent = ''; board.textContent = ''; st.textContent = '';
+  const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!_imDraw.people.length) { const e = document.createElement('span'); e.className = 'im-spont-empty'; e.textContent = imT('No students on this roster yet.'); ppl.appendChild(e); }
+  _imDraw.people.forEach((n, i) => {
+    if (i) { const amp = document.createElement('span'); amp.className = 'im-spont-amp'; amp.textContent = '&'; ppl.appendChild(amp); }
+    const wrap = document.createElement('div'); wrap.className = 'im-spont-person';
+    const av = document.createElement('span'); av.className = 'im-av ' + (i ? 'im-av-b' : 'im-av-a'); av.textContent = imInitials(n);
+    const nm = document.createElement('span'); nm.textContent = n;
+    wrap.appendChild(av); wrap.appendChild(nm); ppl.appendChild(wrap);
+  });
   const empty = IM_DRAW_SLOTS.filter(c => imDrawOn(c) && !imDrawPool(c).length).map(c => imT(c));
   if (empty.length) { st.textContent = imT('Nothing in the Scene Library yet for:') + ' ' + empty.join(', '); st.style.color = 'var(--im-red-600)'; }
-  imDrawLines().forEach(l => {
-    const cell = document.createElement('div'); cell.className = 'im-panel'; cell.style.cssText = 'padding:12px;';
-    const lab = document.createElement('div'); lab.className = 'im-form-label'; lab.textContent = l.label;
-    const val = document.createElement('div'); val.style.cssText = 'font-size:20px;font-weight:700;margin:4px 0 8px;'; val.textContent = l.value;
-    cell.appendChild(lab); cell.appendChild(val);
-    if (l.cat) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline'; b.textContent = '↻'; b.setAttribute('aria-label', imT('DRAW') + ' ' + l.label);
-      b.addEventListener('click', () => imDrawReroll(l.cat)); cell.appendChild(b);
-    }
-    board.appendChild(cell);
+  IM_DRAW_SLOTS.filter(c => c in _imDraw.slots).forEach(cat => {
+    const row = document.createElement('div'); row.className = 'im-spont-row';
+    const lab = document.createElement('div'); lab.className = 'im-form-label'; lab.textContent = imT(cat);
+    const line = document.createElement('div'); line.className = 'im-spont-line';
+    const wrap = document.createElement('div'); wrap.className = 'im-reel-slot' + (cat === 'Prompt' ? ' im-reel-slot-text' : ''); wrap.dataset.cat = cat;
+    imDrawSpinInto(wrap, _imDraw.slots[cat], !!animate && cat !== 'Prompt' && !quiet);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'im-spont-reroll'; b.textContent = '↻';
+    b.setAttribute('aria-label', imT('SPIN AGAIN') + ': ' + imT(cat));
+    b.addEventListener('click', () => imDrawReroll(cat));
+    line.appendChild(wrap); line.appendChild(b); row.appendChild(lab); row.appendChild(line); board.appendChild(row);
   });
 }
 function imDrawFull() {
@@ -890,4 +954,5 @@ if (document.getElementById('im-cn-class')) {
 }
 </script>
 {% include 'partials/_class_summary_modal.html' %}
+{% if nd_teacher %}{% include 'partials/_nd_teacher_home.html' %}{% endif %}
 {% endblock %}

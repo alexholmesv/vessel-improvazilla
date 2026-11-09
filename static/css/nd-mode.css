@@ -375,3 +375,35 @@ body[data-nd-declutter="1"]:not([data-nd-navbar="visible"]) #im-main-shell > mai
 body[data-nd-declutter="1"] footer {
   display: none;
 }
+
+/* ── Teacher ND home: same card, fonts and buttons as the stage-manager modal (im-nd-modal-card,
+   im-btn-*). Only layout and reward pieces live here. ── */
+.im-ndt { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 80px 16px 24px; background: var(--im-surface-300); overflow-y: auto; }
+/* WHY: centring with align-items:center cut the top of tall cards (progress bar, step title) off-screen
+   and under the fixed ND header on a phone; margin:auto centres short cards and lets tall ones scroll. */
+.im-ndt > .im-ndt-card { margin: auto; width: 100%; box-sizing: border-box; }
+.im-ndt [hidden] { display: none !important; }
+.im-ndt-count { margin: 0 0 10px; font-family: var(--im-f-mono); font-size: 14px; font-weight: 700; color: var(--im-teal-600); }
+.im-ndt-none, .im-ndt-sub { color: var(--im-ink-500); font-size: 16px; }
+.im-ndt-choices { display: flex; flex-direction: column; gap: 10px; }
+.im-ndt-choice { width: 100%; min-height: 52px; font-size: 16px; }
+.im-ndt-choice.is-on { background: var(--im-teal-600); color: var(--im-surface-100); animation: im-ndt-pop .35s ease; }
+.im-ndt-err { min-height: 20px; color: var(--im-red-600); font-size: 15px; margin: 8px 0 0; }
+.im-ndt-bar { height: 12px; background: var(--im-surface-300); border: 2px solid var(--im-ink-900); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.im-ndt-bar i { display: block; height: 100%; width: 0; background: var(--im-teal-600); transition: width .35s ease; }
+.im-ndt-pulse { animation: im-ndt-glow .5s ease; }
+.im-ndt-step { margin: 0; font-family: var(--im-f-mono); font-size: 13px; letter-spacing: .1em; color: var(--im-ink-500); }
+.im-ndt-field { width: 100%; box-sizing: border-box; font-size: 16px; }
+.im-ndt-bigcard { background: var(--im-surface-100); border: var(--im-bd-thick); border-radius: 6px; padding: 18px; margin-bottom: 12px; }
+.im-ndt-bigcard p { margin: 0 0 8px; font-size: 16px; }
+.im-ndt-big { font-size: 22px !important; font-weight: 700; }
+.im-ndt-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.im-ndt-check { width: 88px; height: 88px; margin: 0 auto 8px; border-radius: 50%; background: var(--im-teal-600); color: var(--im-surface-100); font-size: 52px; line-height: 88px; animation: im-ndt-pop .5s ease; }
+.im-ndt-line { font-size: 16px; margin: 0 0 18px; }
+@keyframes im-ndt-pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes im-ndt-glow { 0% { box-shadow: 0 0 0 0 var(--im-teal-600); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@media (prefers-reduced-motion: reduce) { .im-ndt *, .im-ndt-check { animation: none !important; transition: none !important; } }
+
+/* BACK / START OVER row inside ND cards. */
+.im-nd-exit { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.im-nd-exit [hidden] { display: none; }

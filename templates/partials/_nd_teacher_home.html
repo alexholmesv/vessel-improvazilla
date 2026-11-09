@@ -1,0 +1,317 @@
+{# ND mode, teacher home: one centered modal with a search box and seven task buttons. Every task is a step-by-step flow with a reward at each step. #}
+<div id="im-ndt" class="im-ndt" role="main">
+  <div class="im-nd-modal-card im-ndt-card" id="im-ndt-card" style="max-width:640px;">
+    <div id="im-ndt-home">
+      <p class="im-ndt-count" id="im-ndt-count" aria-live="polite"></p>
+      <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">{{ _('What do you want to do today?') }}</div>
+      <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">{{ _('Type it in, or pick one below.') }}</div>
+      <form id="im-ndt-form" style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+        <input id="im-ndt-search" class="im-input" type="search" autocomplete="off"
+               placeholder="{{ _('Type what you want to do…') }}" aria-label="{{ _('Search actions') }}"
+               style="flex:1;min-width:0;height:50px;margin-bottom:0;font-size:16px;">
+        <button type="submit" class="im-btn-primary" style="height:50px;padding:0 28px;">{{ _('Go') }}</button>
+      </form>
+      <p class="im-eyebrow" style="margin:0 0 10px;">{{ _('Or try one of these') }}</p>
+      <div id="im-ndt-grid" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;"></div>
+      <p id="im-ndt-none" class="im-ndt-none" hidden>{{ _('Nothing matches. Try “attendance”, “note” or “message”.') }}</p>
+    </div>
+    <div id="im-ndt-flow" hidden>
+      <div class="im-ndt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="im-ndt-fill"></i></div>
+      <p class="im-ndt-step" id="im-ndt-stepno"></p>
+      <h2 class="im-display" style="font-size:28px;color:var(--im-ink-900);margin:6px 0 16px;" id="im-ndt-steptitle"></h2>
+      <div id="im-ndt-body"></div>
+      <p id="im-ndt-err" class="im-ndt-err" role="alert"></p>
+      <div class="im-ndt-nav">
+        <button type="button" class="im-btn-outline" id="im-ndt-back">{{ _('BACK') }}</button>
+        <button type="button" class="im-btn-primary" id="im-ndt-next">{{ _('NEXT') }}</button>
+      </div>
+    </div>
+    <div id="im-ndt-done" hidden>
+      <div class="im-ndt-check" aria-hidden="true">✓</div>
+      <h2 class="im-display" style="font-size:28px;color:var(--im-ink-900);margin:6px 0 16px;" id="im-ndt-donetitle"></h2>
+      <p id="im-ndt-doneline" class="im-ndt-line"></p>
+      <button type="button" class="im-btn-primary" id="im-ndt-home-btn">{{ _('BACK TO HOME') }}</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const CLASSES = (typeof IM_CLASSES !== 'undefined' ? IM_CLASSES : []).filter(function (c) { return c.status === 'active'; });
+  const ME = {{ ((g.current_person.full_name if g.current_person else '') or '') | lower | tojson }};
+  const PROMPTS = JSON.parse(document.getElementById('im-ch-library').dataset.prompts || '[]');
+  const $ = function (id) { return document.getElementById(id); };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const today = new Date().toLocaleDateString('sv-SE');
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function api(url, body) {
+    return fetch(url, body ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) } : {})
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .catch(function () { return { ok: false, error: imT('Lost the signal. Try again in a moment.') }; });
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function fname(n) { return (n || '').split(/\s+/)[0]; }
+
+  // Tasks-done counter (per browser, per day)
+  function getCount() { try { const o = JSON.parse(localStorage.getItem('im_ndt_done') || '{}'); return o.d === today ? o.n : 0; } catch (e) { return 0; } }
+  function bumpCount() { const n = getCount() + 1; try { localStorage.setItem('im_ndt_done', JSON.stringify({ d: today, n: n })); } catch (e) {} return n; }
+  function showCount() {
+    const n = getCount(), p = $('im-ndt-count');
+    p.textContent = n ? '★ ' + n + ' ' + (n === 1 ? imT('thing done today') : imT('things done today')) : imT('Nothing done yet today. Easy win waiting.');
+  }
+
+  const MIN_SIGNUPS = 6;  // a class runs with 6 sign-ups (school rule)
+  let SESSIONS = [];
+  try { SESSIONS = (JSON.parse(document.getElementById('im-cal').dataset.cal || '{}').sessions) || []; } catch (e) { SESSIONS = []; }
+  function nextSession(classId) {
+    return SESSIONS.filter(function (x) { return x.class_id === classId && x.date >= today; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0] || null;
+  }
+  function signupLine(classId) {
+    const n = nextSession(classId);
+    if (!n) return imT('Nothing else on the calendar yet.');
+    if (n.status === 'cancelled') return n.date.slice(5) + ' · ' + imT('Cancelled on Meetup');
+    const got = n.rsvp || 0;
+    return imT('Next session') + ' ' + n.date.slice(5) + ' · ' + got + ' / ' + MIN_SIGNUPS + ' ' + imT('RSVPs') + ' · ' + (got >= MIN_SIGNUPS ? imT('CLASS CONFIRMED') : imT('CONFIRMATION PENDING'));
+  }
+  function myClasses() { const m = CLASSES.filter(function (c) { return ME && (c.instructor || '').toLowerCase().indexOf(ME) !== -1; }); return m.length ? m : CLASSES; }
+  function classLabel(c) { return c.title + ' · ' + (c.sched || ''); }
+
+  // Step engine
+  let flow = null;
+  function show(which) { ['home', 'flow', 'done'].forEach(function (k) { $('im-ndt-' + k).hidden = (k !== which); }); }
+  function popBar() { if (reduce) return; const b = $('im-ndt-fill'); b.classList.remove('im-ndt-pulse'); void b.offsetWidth; b.classList.add('im-ndt-pulse'); }
+  function setErr(m) { $('im-ndt-err').textContent = m || ''; }
+  function renderStep() {
+    const st = flow.steps[flow.i], pct = Math.round(flow.i / flow.steps.length * 100);
+    $('im-ndt-fill').style.width = pct + '%';
+    document.querySelector('.im-ndt-bar').setAttribute('aria-valuenow', pct);
+    $('im-ndt-stepno').textContent = imT('STEP') + ' ' + (flow.i + 1) + ' / ' + flow.steps.length;
+    $('im-ndt-steptitle').textContent = st.title;
+    const body = $('im-ndt-body'); body.textContent = ''; setErr('');
+    $('im-ndt-next').hidden = false;
+    st.build(body, flow.S, refresh);
+    $('im-ndt-next').textContent = st.nextLabel || (flow.i === flow.steps.length - 1 ? imT('FINISH') : imT('NEXT'));
+    refresh();
+  }
+  function refresh() { const st = flow.steps[flow.i]; $('im-ndt-next').disabled = st.ready ? !st.ready(flow.S) : false; }
+  async function advance() {
+    const st = flow.steps[flow.i];
+    if (st.ready && !st.ready(flow.S)) return;
+    if (st.commit) {
+      $('im-ndt-next').disabled = true;
+      const r = await st.commit(flow.S);
+      if (r && r.ok === false) { setErr(r.error || imT('That did not go through.')); refresh(); return; }
+    }
+    popBar();
+    if (flow.i >= flow.steps.length - 1) { finish(); return; }
+    flow.i += 1; renderStep();
+  }
+  function finish() {
+    const n = bumpCount();
+    $('im-ndt-donetitle').textContent = flow.doneTitle;
+    $('im-ndt-doneline').textContent = flow.doneLine(flow.S) + ' · ★ ' + n;
+    show('done');
+    if (typeof ndCelebrate === 'function') ndCelebrate(flow.doneTitle);
+  }
+  function startFlow(def) { flow = Object.assign({ i: 0, S: {} }, def); show('flow'); renderStep(); }
+  function goHome() {
+    const sec = $('im-chal-section'); if (sec && sec.parentNode !== $('im-ndt-stash')) $('im-ndt-stash').appendChild(sec);
+    flow = null; show('home'); showCount(); $('im-ndt-search').value = ''; filter(); $('im-ndt-search').focus();
+  }
+  $('im-ndt-next').onclick = advance;
+  $('im-ndt-back').onclick = function () { if (!flow || flow.i === 0) { goHome(); return; } flow.i -= 1; renderStep(); };
+  $('im-ndt-home-btn').onclick = goHome;
+
+  // Reusable step builders
+  function choiceList(body, items, selected, onPick) {
+    const wrap = el('div', 'im-ndt-choices');
+    items.forEach(function (it) {
+      const b = el('button', 'im-btn-outline im-ndt-choice' + (it.id === selected ? ' is-on' : ''), it.label);
+      b.type = 'button'; b.setAttribute('aria-pressed', it.id === selected ? 'true' : 'false');
+      b.onclick = function () { onPick(it); wrap.querySelectorAll('.im-ndt-choice').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  }
+  function classStep(title) {
+    return { title: title || imT('Which class?'), ready: function (S) { return !!S.cls; },
+      build: function (body, S, rf) {
+        choiceList(body, myClasses().map(function (c) { return { id: c.id, label: classLabel(c), c: c }; }), S.cls && S.cls.id,
+          function (it) { S.cls = it.c; rf(); });
+      } };
+  }
+  // Attendance and notes belong to a real session (never "today" by default: a Saturday class has no Monday session).
+  function pastSessions(classId) {
+    const mine = SESSIONS.filter(function (x) { return x.class_id === classId && x.status !== 'cancelled'; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    const past = mine.filter(function (x) { return x.date <= today; }).slice(0, 5);
+    const next = mine.filter(function (x) { return x.date > today; }).pop();  // the nearest upcoming one
+    return next ? [next].concat(past) : past;
+  }
+  function sessionStep() {
+    return { title: imT('Which session?'), ready: function (S) { return !!S.date; },
+      build: function (body, S, rf) {
+        const list = pastSessions(S.cls.id);
+        if (!list.length) { S.date = null; body.appendChild(el('p', 'im-ndt-big', imT('No sessions yet for this class.'))); return; }
+        if (!list.some(function (x) { return x.date === S.date; })) S.date = (list.filter(function (x) { return x.date <= today; })[0] || list[0]).date;
+        choiceList(body, list.map(function (x) { return { id: x.date, label: x.date + (x.date > today ? ' · ' + imT('UPCOMING') : '') + (x.rsvp ? ' · ' + x.rsvp + ' ' + imT('RSVPs') : '') }; }), S.date, function (it) { S.date = it.id; rf(); });
+      } };
+  }
+  function areaStep(title, key, o) {
+    o = o || {};
+    return { title: title, nextLabel: o.nextLabel, ready: function (S) { return o.optional || (S[key] || '').trim().length > 0; },
+      build: function (body, S, rf) {
+        const t = el('textarea', 'im-input im-ndt-field'); t.rows = o.rows || 3;
+        t.value = S[key] || ''; t.placeholder = o.hint || ''; t.setAttribute('aria-label', title);
+        t.oninput = function () { S[key] = t.value; rf(); };
+        body.appendChild(t); setTimeout(function () { t.focus(); }, 30);
+      } };
+  }
+  function shuffleCard(body, draw) {
+    const card = el('div', 'im-ndt-bigcard'); body.appendChild(card);
+    function again() { card.textContent = ''; draw(card); const b = el('button', 'im-btn-outline', imT('SHUFFLE')); b.type = 'button'; b.onclick = again; card.appendChild(b); }
+    again();
+  }
+  const F = {};
+
+  // The seven flows
+  F.classes = function () {
+    const list = myClasses();
+    startFlow({ doneTitle: imT('All caught up on your classes'), doneLine: function () { return pick([imT('You looked at every class. Very responsible.'), imT('Classes: viewed. Brain: warmed up.')]); },
+      steps: list.map(function (c, k) {
+        return { title: c.title, nextLabel: k === list.length - 1 ? imT('DONE') : imT('NEXT CLASS'), build: function (body) {
+          const card = el('div', 'im-ndt-bigcard');
+          card.appendChild(el('p', 'im-ndt-big', c.sched || imT('Time to be announced')));
+          card.appendChild(el('p', null, c.students.length + ' ' + (c.students.length === 1 ? imT('student') : imT('students')) + (c.cap ? ' / ' + imT('room for') + ' ' + c.cap : '')));
+          card.appendChild(el('p', 'im-ndt-sub', signupLine(c.id)));
+          if (c.students.length) card.appendChild(el('p', 'im-ndt-sub', c.students.map(function (s) { return fname(s.name); }).join(', ')));
+          body.appendChild(card);
+        } };
+      }) });
+  };
+  F.attendance = function () {
+    startFlow({ doneTitle: imT('Roll call done'), doneLine: function (S) { return (S.marked || 0) + ' ' + imT('marked. The register is in your debt.'); },
+      steps: [classStep(), sessionStep(),
+        { title: imT('Who was here?'), nextLabel: imT('FINISH'), build: function (body, S) {
+            const studs = (S.cls.students || []).filter(function (s) { return s.name; }); S.marked = 0; S.si = 0;
+            const holder = el('div'); body.appendChild(holder); $('im-ndt-next').hidden = true;
+            api('/api/attendance/day?class_id=' + encodeURIComponent(S.cls.id) + '&date=' + S.date).then(function (d) {
+              const have = (d && d.statuses) || {};
+              (function one() {
+                holder.textContent = '';
+                if (S.si >= studs.length) { holder.appendChild(el('p', 'im-ndt-big', imT('Everyone is accounted for.'))); $('im-ndt-next').hidden = false; $('im-ndt-next').disabled = false; return; }
+                const s = studs[S.si];
+                holder.appendChild(el('p', 'im-ndt-sub', (S.si + 1) + ' / ' + studs.length + (have[s.id] ? ' · ' + imT('already marked') + ': ' + have[s.id] : '')));
+                holder.appendChild(el('p', 'im-ndt-big', s.name));
+                const row = el('div', 'im-ndt-choices');
+                [['present', imT('HERE')], ['late', imT('LATE')], ['absent', imT('ABSENT')]].forEach(function (o) {
+                  const b = el('button', 'im-btn-outline im-ndt-choice', o[1]); b.type = 'button';
+                  b.onclick = async function () {
+                    const r = await api('/api/attendance', { student_id: s.id, class_id: S.cls.id, status: o[0], date: S.date });
+                    if (!r.ok) { setErr(r.error || imT('Could not save that.')); return; }
+                    S.marked += 1; S.si += 1; popBar(); b.classList.add('is-on'); setTimeout(one, reduce ? 0 : 220);
+                  };
+                  row.appendChild(b);
+                });
+                holder.appendChild(row);
+                const skip = el('button', 'im-btn-outline', imT('SKIP')); skip.type = 'button'; skip.onclick = function () { S.si += 1; one(); }; holder.appendChild(skip);
+              })();
+            });
+          } }] });
+  };
+  F.notes = function () {
+    startFlow({ doneTitle: imT('Note saved'), doneLine: function () { return pick([imT('Future you says thanks.'), imT('Written down before you forget. Rare talent.')]); },
+      steps: [classStep(), sessionStep(),
+        areaStep(imT('What went well?'), 'well', { hint: imT('One line is plenty') }),
+        areaStep(imT('What would you change?'), 'wrong', { optional: true, hint: imT('Optional') }),
+        Object.assign(areaStep(imT('Games or exercises you used?'), 'acts', { optional: true, hint: imT('Optional'), nextLabel: imT('SAVE NOTE') }), {
+          commit: function (S) { return api('/api/class-tracker/session-note', { class_id: S.cls.id, session_date: S.date, went_well: S.well || '', went_wrong: S.wrong || '', activities: S.acts || '', visibility: 'private' }); } })] });
+  };
+  F.ideas = function () {
+    const ofCat = function (c) { return PROMPTS.filter(function (p) { return p.category === c; }); };
+    const games = (typeof IM_GAMES !== 'undefined' ? IM_GAMES : []).filter(function (x) { return x.cat === 'Warm-Up'; });
+    startFlow({ doneTitle: imT('Lesson plan spark: lit'), doneLine: function () { return pick([imT('Three ideas. You only need one. Overachiever.'), imT('Go be a genius.')]); },
+      steps: [classStep(),
+        { title: imT('Your warm-up'), build: function (body) { shuffleCard(body, function (card) {
+            const x = games.length ? pick(games) : { title: '—', desc: '', dur: '' };
+            card.appendChild(el('p', 'im-ndt-big', x.title)); card.appendChild(el('p', 'im-ndt-sub', (x.dur || '') + (x.players ? ' · ' + x.players : ''))); card.appendChild(el('p', null, x.desc)); }); } },
+        { title: imT('A prompt to throw at them'), build: function (body) { shuffleCard(body, function (card) {
+            const a = ofCat('Prompt'); card.appendChild(el('p', 'im-ndt-big', a.length ? pick(a).text : imT('No library prompts yet: write your own'))); }); } },
+        { title: imT('A scene to cast'), build: function (body, S) { shuffleCard(body, function (card) {
+            const st = (S.cls.students || []).slice().sort(function () { return Math.random() - .5; }).slice(0, 2).map(function (s) { return fname(s.name); });
+            if (st.length) card.appendChild(el('p', 'im-ndt-big', st.join(' + ')));
+            [['Location', imT('Location')], ['Relationship', imT('Relationship')], ['Emotion', imT('Emotion')], ['Object', imT('Object')]].forEach(function (c) { const a = ofCat(c[0]); if (a.length) card.appendChild(el('p', null, c[1] + ': ' + pick(a).text)); }); }); } }] });
+  };
+  F.challenge = function () {
+    const prompts = PROMPTS.filter(function (p) { return p.category === 'Prompt'; });
+    startFlow({ doneTitle: imT('Challenge deployed'), doneLine: function (S) { return imT('Live for 48 hours in') + ' ' + S.cls.title + '. ' + imT('Let the chaos begin.'); },
+      steps: [classStep(),
+        { title: imT('The challenge'), ready: function (S) { return (S.prompt || '').trim().length > 0; },
+          build: function (body, S, rf) {
+            const t = el('textarea', 'im-input im-ndt-field'); t.rows = 3; t.value = S.prompt || ''; t.placeholder = imT('Something answerable in 30 seconds, in one line');
+            t.oninput = function () { S.prompt = t.value; rf(); }; body.appendChild(t);
+            const b = el('button', 'im-btn-outline', imT('SHUFFLE FROM LIBRARY')); b.type = 'button';
+            b.onclick = function () { if (!prompts.length) { setErr(imT('No library prompts yet: write your own')); return; } S.prompt = pick(prompts).text; t.value = S.prompt; rf(); };
+            body.appendChild(b);
+          } },
+        { title: imT('Ready to deploy?'), nextLabel: imT('DEPLOY'), build: function (body, S) {
+            const c = el('div', 'im-ndt-bigcard'); c.appendChild(el('p', 'im-ndt-big', S.prompt)); c.appendChild(el('p', 'im-ndt-sub', S.cls.title)); body.appendChild(c); },
+          commit: function (S) { return api('/api/challenge/deploy', { prompt: S.prompt.trim(), class_id: S.cls.id, points: 20 }); } }] });
+  };
+  function messageFlow(toStudent) {
+    const steps = [classStep(toStudent ? imT('Which class is the student in?') : imT('Which class?'))];
+    if (toStudent) steps.push({ title: imT('Which student?'), ready: function (S) { return !!S.stu; },
+      build: function (body, S, rf) { choiceList(body, (S.cls.students || []).map(function (s) { return { id: s.id, label: s.name, s: s }; }), S.stu && S.stu.id, function (it) { S.stu = it.s; rf(); }); } });
+    steps.push(areaStep(imT('Subject'), 'subject', { rows: 1, hint: imT('Short and clear') }));
+    steps.push(Object.assign(areaStep(imT('Your message'), 'body', { rows: 5, nextLabel: imT('SEND') }), {
+      commit: function (S) { return api('/api/teacher/message', { targets: [toStudent ? S.stu.id : S.cls.id], subject: S.subject.trim(), body: S.body.trim() }); } }));
+    startFlow({ doneTitle: imT('Message sent'), doneLine: function () { return pick([imT('Delivered. Communication: achieved.'), imT('Sent. Now you can stop thinking about it.')]); }, steps: steps });
+  }
+  F.msgclass = function () { messageFlow(false); };
+  F.msgstudent = function () { messageFlow(true); };
+  F.review = function () {
+    flow = { i: 0, S: {}, doneTitle: imT('Challenges reviewed'), doneLine: function () { return imT('You have seen the answers. You have opinions now.'); },
+      steps: [{ title: imT('Challenge answers'), nextLabel: imT('DONE'), build: function (body) { const sec = $('im-chal-section'); sec.hidden = false; body.appendChild(sec); } }] };
+    show('flow'); renderStep();
+  };
+
+  // Home grid + search
+  const ACTIONS = [
+    { id: 'classes', label: imT('View my classes'), kw: 'classes schedule roster students', run: F.classes, main: true },
+    { id: 'attendance', label: imT('Mark / view attendance'), kw: 'attendance roll call present absent late here register', run: F.attendance, main: true },
+    { id: 'notes', label: imT('Class notes'), kw: 'notes reflection session note write journal', run: F.notes, main: true },
+    { id: 'ideas', label: imT('Get ideas for a class'), kw: 'ideas warm up game prompt scene spontaneity engine draw inspire plan lesson', run: F.ideas, main: true },
+    { id: 'challenge', label: imT('Deploy a challenge to a class'), kw: 'challenge deploy live prompt shuffle post', run: F.challenge, main: true },
+    { id: 'msgclass', label: imT('Message a class'), kw: 'message class email inbox announce tell everyone', run: F.msgclass, main: true },
+    { id: 'msgstudent', label: imT('Message a student'), kw: 'message student private dm tell inbox', run: F.msgstudent, main: true },
+    { id: 'review', label: imT('Review challenge answers'), kw: 'review challenge answers winner pick close favourite rate', run: F.review },
+    { id: 'reports', label: imT('Class reports'), kw: 'class reports report attendance history', href: '/backstage/class-reports' },
+    { id: 'library', label: imT('Scene library'), kw: 'scene library prompts locations objects emotions relationships add edit', href: '/backstage/scene-library' },
+  ];
+  const grid = $('im-ndt-grid');
+  ACTIONS.forEach(function (a) {
+    const b = el(a.href ? 'a' : 'button', 'im-btn-outline', a.label);
+    if (a.href) b.href = a.href; else { b.type = 'button'; b.onclick = a.run; }
+    a.node = b; grid.appendChild(b);
+  });
+  function filter() {
+    const q = $('im-ndt-search').value.trim().toLowerCase(); let n = 0;
+    ACTIONS.forEach(function (a) {
+      const hay = (a.label + ' ' + a.kw).toLowerCase();
+      const hit = q ? q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; }) : !!a.main;
+      a.node.hidden = !hit; if (hit) n += 1;
+    });
+    $('im-ndt-none').hidden = n > 0;
+  }
+  $('im-ndt-search').addEventListener('input', filter);
+  $('im-ndt-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const first = ACTIONS.find(function (a) { return !a.node.hidden; });
+    if (first) { if (first.href) location.href = first.href; else first.run(); }
+  });
+  $('im-ndt-search').value = '';  // browsers restore old form values on reload
+  filter(); showCount();
+})();
+</script>
+<div id="im-ndt-stash" hidden></div>

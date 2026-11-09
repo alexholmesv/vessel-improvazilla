@@ -22,21 +22,7 @@
         <label class="im-form-label" for="cs-fin-note" style="margin-top:8px;">{{ _('EXPENSE NOTE') }}</label>
         <input id="cs-fin-note" type="text" class="im-input" maxlength="300" placeholder="{{ _('e.g. room rental, props') }}">
         <button type="button" class="im-btn-primary" style="margin-top:10px;" onclick="imFinSave()">{{ _('SAVE SESSION MONEY') }}</button>
-      </div>
-      <div id="cs-pay-form" class="hidden" style="margin-top:14px;padding:12px;border:var(--im-bd);border-radius:4px;">
-        <h4 id="cs-pay-title" style="margin:0 0 8px;font-size:16px;"></h4>
-        <div id="cs-pay-list" style="font-size:15px;margin-bottom:8px;"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <div><label class="im-form-label" for="cs-pay-amount">{{ _('AMOUNT (¥)') }}</label><input id="cs-pay-amount" type="number" min="0" step="1" class="im-input" style="width:120px;"></div>
-          <div><label class="im-form-label" for="cs-pay-date">{{ _('PAID ON') }}</label><input id="cs-pay-date" type="date" class="im-input"></div>
-        </div>
-        <label class="im-form-label" for="cs-pay-note" style="margin-top:8px;">{{ _('NOTE') }}</label>
-        <input id="cs-pay-note" type="text" class="im-input" maxlength="300" placeholder="{{ _('e.g. paid in cash at the door') }}">
-        <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:15px;"><input id="cs-pay-comp" type="checkbox"> {{ _('Comped (free session)') }}</label>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button type="button" class="im-btn-outline" onclick="imPayClose()">{{ _('Never mind') }}</button>
-          <button type="button" class="im-btn-primary" onclick="imPaySave()">{{ _('RECORD PAYMENT') }}</button>
-        </div>
+        <button type="button" id="cs-fin-clear" class="im-btn-outline" style="margin-top:10px;margin-left:8px;" onclick="imFinClear()">{{ _('CLEAR') }}</button>
       </div>
       <p id="cs-status" style="margin:12px 0 0;font-size:14px;color:var(--im-red-600);"></p>
     </div>
@@ -94,7 +80,6 @@ async function imClassSummary(classId, day) {
       if (pr.ok) { const pj = await pr.json(); if (pj.ok) window.imPayData = pj; }
     } catch (e) { /* payments are admin-only; a miss just hides the buttons */ }
   }
-  imPayClose();
   const fin = el('cs-fin');
   if (window.imPayData && window.imPayData.session) {
     const sf = window.imPayData.session;
@@ -117,12 +102,20 @@ async function imClassSummary(classId, day) {
     r.appendChild(n); r.appendChild(st);
     const pay = (window.imPayData || {}).by_client && window.imPayData.by_client[a.client_id];
     if (window.imPayData && a.client_id) {
-      const fee = window.imPayData.fee || 0, paid = pay ? pay.paid : 0;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline';
-      b.style.cssText = 'padding:2px 8px;font-size:13px;white-space:nowrap;';
-      b.textContent = (pay && pay.comp ? imT('COMPED') : '¥' + Math.round(paid).toLocaleString() + (fee ? ' / ¥' + Math.round(fee).toLocaleString() : '')) + ' · ' + imT('PAY');
-      b.addEventListener('click', () => imPayOpen(classId, day, a));
-      r.appendChild(b);
+      const fee = window.imPayData.fee || 0, paid = pay ? pay.paid : 0, free = !!(pay && pay.comp);
+      const ctrl = document.createElement('span'); ctrl.style.cssText = 'display:inline-flex;gap:6px;align-items:center;flex:none;';
+      const mk = (label, cls, mode, pressed) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'im-pay ' + cls; b.textContent = label;
+        b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        b.addEventListener('click', () => imPayToggle(classId, day, a, mode)); return b;
+      };
+      if (free) ctrl.appendChild(mk(imT('FREE CLASS'), 'is-free', 'unfree', true));
+      else if (fee > 0 ? paid >= fee : paid > 0) ctrl.appendChild(mk(imT('PAID'), 'is-paid', 'unpay', true));
+      else {
+        ctrl.appendChild(mk(paid > 0 ? imT('PART PAID') : imT('UNPAID'), paid > 0 ? 'is-part' : '', 'pay', false));
+        if (paid <= 0) ctrl.appendChild(mk(imT('FREE'), 'is-small', 'free', false));
+      }
+      r.appendChild(ctrl);
     }
     list.appendChild(r);
   });
@@ -137,44 +130,38 @@ async function imFinSave() {
   if (!r.ok) { status.style.color = 'var(--im-red-600)'; status.textContent = r.error || imT('Could not save.'); return; }
   imClassSummary(c.classId, c.day);
 }
-function imPayClose() { document.getElementById('cs-pay-form').classList.add('hidden'); }
-function imPayOpen(classId, day, a) {
-  const d = window.imPayData, pay = d.by_client[a.client_id] || { payments: [], paid: 0 };
-  window.imPayCtx = { classId, day, clientId: a.client_id };
-  document.getElementById('cs-pay-title').textContent = a.name + ' · ' + day;
-  const list = document.getElementById('cs-pay-list'); list.textContent = '';
-  if (!pay.payments.length) { list.textContent = imT('Nothing paid yet.'); }
-  pay.payments.forEach(p => {
-    const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;gap:8px;padding:3px 0;';
-    const t = document.createElement('span');
-    t.textContent = (p.is_comp ? imT('COMPED') : '¥' + Math.round(p.amount).toLocaleString()) + ' · ' + (p.paid_on || '') + (p.note ? ' · ' + p.note : '');
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'im-btn-outline'; x.style.cssText = 'padding:0 8px;font-size:13px;'; x.textContent = imT('CUT');
-    x.addEventListener('click', () => imPayDelete(p.id));
-    row.appendChild(t); row.appendChild(x); list.appendChild(row);
-  });
-  const owe = Math.max((d.fee || 0) - (pay.paid || 0), 0);
-  document.getElementById('cs-pay-amount').value = owe || '';
-  document.getElementById('cs-pay-date').value = new Date().toLocaleDateString('sv-SE');
-  document.getElementById('cs-pay-note').value = ''; document.getElementById('cs-pay-comp').checked = false;
-  document.getElementById('cs-pay-form').classList.remove('hidden');
+async function imFinClear() {
+  const c = window.imPayCtx, status = document.getElementById('cs-status');
+  if (!await imConfirm({ title: imT('Clear session money?'), message: imT('The takings and expenses you entered for this session are removed. Student payments stay.'), okLabel: imT('Clear it'), cancelLabel: imT('Keep it'), danger: true })) return;
+  const r = await imPayPost('/api/class-payments/session/delete', { class_id: c.classId, session_date: c.day });
+  if (!r.ok) { status.style.color = 'var(--im-red-600)'; status.textContent = r.error || imT('Could not save.'); return; }
+  imClassSummary(c.classId, c.day);
 }
 async function imPayPost(url, body) {
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
   return res.json().catch(() => ({ ok: false, error: imT('Lost the signal. Try again in a moment.') }));
 }
-async function imPaySave() {
-  const c = window.imPayCtx, status = document.getElementById('cs-status');
-  const r = await imPayPost('/api/class-payments/add', { class_id: c.classId, session_date: c.day, client_id: c.clientId,
-    amount: document.getElementById('cs-pay-amount').value, paid_on: document.getElementById('cs-pay-date').value,
-    note: document.getElementById('cs-pay-note').value, is_comp: document.getElementById('cs-pay-comp').checked });
-  if (!r.ok) { status.textContent = r.error || imT('Could not save.'); return; }
-  imClassSummary(c.classId, c.day);
-}
-async function imPayDelete(id) {
-  if (!(await imConfirm({ title: imT('Cut this payment?'), message: imT('It leaves the ledger for good.'), okLabel: imT('Cut it'), cancelLabel: imT('Keep it'), danger: true }))) return;
-  const c = window.imPayCtx;
-  const r = await imPayPost('/api/class-payments/' + encodeURIComponent(id) + '/delete');
-  if (!r.ok) { document.getElementById('cs-status').textContent = r.error || imT('Could not delete.'); return; }
-  imClassSummary(c.classId, c.day);
+async function imPayToggle(classId, day, a, mode) {
+  const d = window.imPayData, status = document.getElementById('cs-status');
+  const pay = (d.by_client && d.by_client[a.client_id]) || { payments: [], paid: 0 };
+  status.style.color = 'var(--im-red-600)'; status.textContent = '';
+  let ok = true, err = '';
+  const note = r => { if (!r.ok) { ok = false; err = r.error || imT('Could not save.'); } };
+  if (mode === 'pay') {
+    const owe = Math.round((d.fee || 0) - (pay.paid || 0));
+    if (owe <= 0) { status.textContent = imT('This class has no fee set. Mark it free or set a fee on the class.'); return; }
+    note(await imPayPost('/api/class-payments/add', { class_id: classId, session_date: day, client_id: a.client_id,
+      amount: owe, paid_on: new Date().toLocaleDateString('sv-SE'), note: '', is_comp: false }));
+  } else if (mode === 'free') {
+    note(await imPayPost('/api/class-payments/add', { class_id: classId, session_date: day, client_id: a.client_id,
+      amount: 0, paid_on: new Date().toLocaleDateString('sv-SE'), note: '', is_comp: true }));
+  } else {
+    const wantComp = mode === 'unfree';
+    for (const p of pay.payments.filter(p => !!p.is_comp === wantComp)) {
+      note(await imPayPost('/api/class-payments/' + encodeURIComponent(p.id) + '/delete'));
+    }
+  }
+  if (!ok) { status.textContent = err; return; }
+  imClassSummary(classId, day);
 }
 </script>

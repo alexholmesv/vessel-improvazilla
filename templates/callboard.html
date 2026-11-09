@@ -19,6 +19,66 @@
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('THE CALLBOARD') }}</h1>
 <p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('Break the news to everyone at once — one message, every inbox it needs, simultaneously.') }}</p>
 
+{% if nd_declutter %}
+{# ND view: the composer is a step-by-step wizard (audience, subject, message), opened straight away. #}
+<div class="im-nd-modal-card" style="max-width:640px;margin:0 auto;">
+  <div class="im-display" style="font-size:28px;color:var(--im-ink-900);margin-bottom:10px;">{{ _('Break the news') }}</div>
+  <p style="font-size:16px;color:var(--im-ink-500);margin:0 0 22px;">{{ _('Three quick steps and it lands in every inbox that needs it.') }}</p>
+  <button type="button" class="im-btn-primary" style="height:50px;padding:0 28px;" onclick="openModal('modal-callboard')">{{ _('WRITE A MESSAGE') }}</button>
+    {% include 'partials/_nd_exit.html' %}
+</div>
+<div id="modal-callboard" class="im-slideover hidden">
+  <div class="im-slideover-overlay" onclick="closeModal('modal-callboard')"></div>
+  <div class="im-slideover-inner">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+      <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">{{ _('Break the news') }}</h3>
+      <button onclick="closeModal('modal-callboard')" aria-label="{{ _('Close') }}" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:20px;">
+      <div class="im-field">
+        <label class="im-form-label" for="cbn-to">{{ _('BROADCAST TO') }}</label>
+        <select class="im-select" id="cbn-to">
+          <option value="all_members">{{ _('All Members') }}</option>
+          <option value="all_students">{{ _('All Students') }}</option>
+          <option value="all_teachers">{{ _('All Instructors') }}</option>
+          {% for c in all_classes %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="im-field">
+        <label class="im-form-label" for="cbn-subject">{{ _('SUBJECT') }}</label>
+        <input class="im-input" id="cbn-subject" type="text" placeholder="{{ _('e.g. Rehearsal room change') }}">
+      </div>
+      <div class="im-field">
+        <label class="im-form-label" for="cbn-msg">{{ _('MESSAGE') }}</label>
+        <textarea class="im-textarea" id="cbn-msg" rows="5" placeholder="{{ _('e.g. Rehearsal moved to Room B — here we go') }}"></textarea>
+      </div>
+      <div id="cbn-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:15px;font-weight:600;"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+      <button onclick="closeModal('modal-callboard')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
+      <button onclick="imCallboardNdSend()" class="im-btn-primary" style="flex:1;">{{ _('TRANSMIT') }}</button>
+    </div>
+  </div>
+</div>
+<script>
+async function imCallboardNdSend() {
+  const status = document.getElementById('cbn-status');
+  const subject = document.getElementById('cbn-subject').value.trim(), message_body = document.getElementById('cbn-msg').value.trim();
+  if (!subject || !message_body) { status.textContent = imT('Add a subject and a message first.'); status.className = ''; status.style.color = 'var(--im-red-600)'; return; }
+  const res = await fetch('/api/comms/send-blast', { method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ target_group: document.getElementById('cbn-to').value, subject: subject, message_body: message_body }) });
+  const reply = await res.json().catch(function () { return {}; });
+  if (res.ok && reply.ok) {
+    closeModal('modal-callboard');
+    document.getElementById('cbn-subject').value = ''; document.getElementById('cbn-msg').value = '';
+    if (typeof ndCelebrate === 'function') ndCelebrate(imT('Message sent'));
+  } else {
+    status.textContent = reply.error || imT('Could not send.'); status.className = ''; status.style.color = 'var(--im-red-600)';
+  }
+}
+window.addEventListener('load', function () { openModal('modal-callboard'); });
+</script>
+{% else %}
 <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;">
   <div class="im-panel">
     <h2 class="im-display" style="font-size:18px;margin:0 0 16px;">{{ _('THE DIRECTIVE COMPOSER') }}</h2>
@@ -56,6 +116,7 @@
     {% endfor %}
   </div>
 </div>
+{% endif %}
 
 <script>
 async function imCallboardSend(ev) {

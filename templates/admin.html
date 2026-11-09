@@ -56,7 +56,7 @@
       {% endif %}
     </div>
     {% if show_roster %}
-    <div style="display:flex;gap:10px;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a class="im-btn-outline" href="/backstage/meetup-aliases" style="text-decoration:none;display:inline-flex;align-items:center;">{{ _('MEETUP ALIASES') }}</a>
       <button class="im-btn-outline" onclick="openModal('modal-import-people')">{{ _('IMPORT') }}</button>
       <a class="im-btn-outline" href="/api/person/export?format=xlsx" style="text-decoration:none;display:inline-flex;align-items:center;" download>{{ _('EXPORT XLSX') }}</a>
@@ -68,6 +68,51 @@
 
   {% if show_roster %}
   {# ── Performers roster table — real users/performers rows ── #}
+  {% if nd_declutter %}
+  {# ND view of the roster: one performer at a time with search, instead of the table. #}
+  <div class="im-nd-modal-card" id="im-ndp" style="max-width:640px;margin:0 auto;">
+    <p class="im-ndt-count" id="im-ndp-count" aria-live="polite"></p>
+    <input id="im-ndp-search" class="im-input" type="search" autocomplete="off" placeholder="{{ _('Find a performer…') }}" aria-label="{{ _('Find a performer') }}" style="width:100%;height:50px;font-size:16px;margin-bottom:18px;">
+    <div id="im-ndp-card" class="im-ndt-bigcard" style="text-align:center;"></div>
+    <div class="im-ndt-nav">
+      <button type="button" class="im-btn-outline" id="im-ndp-prev">{{ _('BACK') }}</button>
+      <button type="button" class="im-btn-primary" id="im-ndp-next">{{ _('NEXT') }}</button>
+    </div>
+    {% include 'partials/_nd_exit.html' %}
+  </div>
+  <script>
+  (function () {
+    const DATA = [{% for u in performers %}{{ {'id': u.id, 'name': u.name, 'identity': u.identity or 'student', 'email': u.email or '', 'meetup': u.meetup_name or '', 'active': 1 if u.is_active else 0, 'classes': (u.enrolled_classes | length)} | tojson }}{{ ',' if not loop.last }}{% endfor %}];
+    const ROLE = { stage_manager: {{ _('STAGE MANAGER') | tojson }}, teacher: {{ _('TEACHER') | tojson }}, student: {{ _('PERFORMER') | tojson }} };
+    let list = DATA.slice(), i = 0;
+    const $ = function (id) { return document.getElementById(id); };
+    function line(text, cls) { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; return p; }
+    function render() {
+      const card = $('im-ndp-card'); card.textContent = '';
+      $('im-ndp-count').textContent = list.length ? (i + 1) + ' / ' + list.length : '';
+      if (!list.length) { card.appendChild(line(imT('Nobody matches. Try another name.'), 'im-ndt-sub')); $('im-ndp-prev').disabled = $('im-ndp-next').disabled = true; return; }
+      $('im-ndp-prev').disabled = i === 0; $('im-ndp-next').disabled = i === list.length - 1;
+      const u = list[i];
+      card.appendChild(line(u.name, 'im-ndt-big'));
+      card.appendChild(line((ROLE[u.identity] || u.identity) + ' · ' + u.classes + ' ' + (u.classes === 1 ? imT('class') : imT('classes')) + ' · ' + (u.active ? imT('Active') : imT('Inactive')), 'im-ndt-sub'));
+      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;';
+      const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'im-btn-primary'; edit.textContent = imT('EDIT');
+      edit.onclick = function () { openEditPerson({ dataset: { id: u.id, name: u.name, identity: u.identity, meetup: u.meetup, active: String(u.active) } }); };
+      row.appendChild(edit);
+      if (u.email) { const m = document.createElement('a'); m.className = 'im-btn-outline'; m.href = 'mailto:' + u.email; m.textContent = imT('Message'); m.style.cssText = 'text-decoration:none;display:inline-flex;align-items:center;'; row.appendChild(m); }
+      card.appendChild(row);
+    }
+    $('im-ndp-prev').onclick = function () { if (i > 0) { i -= 1; render(); } };
+    $('im-ndp-next').onclick = function () { if (i < list.length - 1) { i += 1; render(); } };
+    $('im-ndp-search').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      list = DATA.filter(function (u) { return !q || u.name.toLowerCase().indexOf(q) !== -1; }); i = 0; render();
+    });
+    $('im-ndp-search').value = '';
+    render();
+  })();
+  </script>
+  {% else %}
   <table class="im-table nd-t-roster">
     <thead><tr><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Classes') }}</th><th>{{ _('Paid / owes') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead>
     <tbody>
@@ -77,7 +122,6 @@
         <td>
           {% if u.identity == 'stage_manager' %}<span class="im-badge im-badge-red">{{ _('STAGE MANAGER') }}</span>
           {% elif u.identity == 'teacher' %}<span class="im-badge im-badge-gold">{{ _('TEACHER') }}</span>
-          {% elif u.is_volunteer %}<span class="im-badge im-badge-surface">{{ _('VOLUNTEER') }}</span>
           {% else %}<span class="im-badge im-badge-teal">{{ _('PERFORMER') }}</span>{% endif %}
         </td>
         <td>{{ u.enrolled_classes | length }}</td>
@@ -93,6 +137,7 @@
       {% endfor %}
     </tbody>
   </table>
+  {% endif %}
 
   {# ══ Add Performer slide-over (2026-11-07) ══ #}
   <div id="modal-add-person" class="im-slideover hidden">
@@ -171,6 +216,8 @@
           <input type="text" id="edit-person-name" class="im-input"></div>
         <div class="im-field"><span class="im-form-label">{{ _('Meetup') }}</span>
           <div id="edit-person-alias" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;"></div></div>
+        <div class="im-field hidden" id="edit-person-free-field"><label class="im-form-label">{{ _('FREE SESSIONS') }}</label>
+          <div id="edit-person-free" style="font-size:16px;"></div></div>
         <div class="im-field"><label class="im-form-label" for="edit-person-role">{{ _('Role') }}</label>
           <select id="edit-person-role" class="im-select">
             <option value="student">{{ _('Performer') }}</option><option value="teacher">{{ _('Teacher') }}</option><option value="stage_manager">{{ _('Stage manager') }}</option>
@@ -459,7 +506,9 @@
           <button type="button" class="im-btn-outline" onclick="imNdActionRun('view_performers')">{{ _('View performers') }}</button>
           <button type="button" class="im-btn-outline" onclick="imNdActionRun('messages')">{{ _('Check your messages') }}</button>
           <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_class')">{{ _('Add a class') }}</button>
+          {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'shows') %}
           <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_show')">{{ _('Add a show') }}</button>
+          {% endif %}
           <button type="button" class="im-btn-outline" onclick="imNdActionRun('edit_profile')">{{ _('Edit your profile') }}</button>
         </div>
       </div>
@@ -473,7 +522,7 @@
   <script>
   (function () {
     var CURRENT_ROLE = {{ (current_role or '') | lower | tojson }};
-    var SHIFTS_ON = {{ ((feature_enabled is not defined) or feature_enabled(g.tenant, 'shifts')) | tojson }};
+    var CAN_FINANCES = {{ (view_can_finances | default(can_view_finances | default(false))) | tojson }};
     var SHOWS_ON  = {{ ((feature_enabled is not defined) or feature_enabled(g.tenant, 'shows')) | tojson }};
 
     var INTENTS = [
@@ -492,8 +541,8 @@
       { id: 'class_reports',  label: 'Class Reports',    keywords: ['class reports','class report'] },
       { id: 'reports',        label: 'Reports',          keywords: ['reports','report','analytics','view reports','see reports'] }
     ];
-    if (SHIFTS_ON) {
-      INTENTS.splice(10, 0, { id: 'volunteer_shifts', label: 'Volunteer Shifts', keywords: ['volunteer shifts','volunteer schedule','shifts','volunteers','backstage shifts'] });
+    if (!CAN_FINANCES) {
+      INTENTS = INTENTS.filter(function (i) { return i.id !== 'finances'; });
     }
     if (!SHOWS_ON) {
       INTENTS = INTENTS.filter(function (i) { return i.id !== 'add_show' && i.id !== 'shows_view'; });
@@ -517,17 +566,15 @@
 
     function ndExecute(id) {
       if (id === 'add_performer') {
-        var btn = document.getElementById('addPerformerBtn');
-        if (btn) { btn.click(); return; }
-        window.location.href = '/performers';
+        window.location.href = '/performers?nd_open=modal-add-person';
       } else if (id === 'view_performers') {
         window.location.href = '/performers';
       } else if (id === 'messages') {
         if (typeof inboxOpen === 'function') inboxOpen();
       } else if (id === 'add_class') {
-        window.location.href = '/classes';
+        window.location.href = '/classes?nd_open=modal-add-class';
       } else if (id === 'add_show') {
-        window.location.href = '/backstage/shows';
+        window.location.href = '/backstage/shows?nd_open=modal-add-show';
       } else if (id === 'edit_profile') {
         if (typeof openModal === 'function') openModal('modal-my-config');
       } else if (id === 'callboard') {
@@ -535,15 +582,13 @@
       } else if (id === 'shows_view') {
         window.location.href = '/backstage/shows';
       } else if (id === 'finances') {
-        window.location.href = '/financials';
+        window.location.href = '/backstage/finances';
       } else if (id === 'scene_library') {
         window.location.href = '/backstage/scene-library';
       } else if (id === 'ensemble_room') {
         window.location.href = '/ensemble-room';
       } else if (id === 'activity_log') {
         window.location.href = '/backstage/activity-log';
-      } else if (id === 'volunteer_shifts') {
-        window.location.href = '/backstage/volunteer-shifts';
       } else if (id === 'class_reports') {
         window.location.href = '/backstage/class-reports';
       } else if (id === 'reports') {
@@ -707,6 +752,8 @@
       document.getElementById('edit-person-name').value = btn.dataset.name;
       document.getElementById('edit-person-role').value = btn.dataset.identity;
       _personAlias = btn.dataset.meetup || ''; renderPersonAlias();
+      const _bal = window.imBalances && window.imBalances[btn.dataset.id], _ff = document.getElementById('edit-person-free-field');
+      if (window.imBalances) { _ff.classList.remove('hidden'); document.getElementById('edit-person-free').textContent = String((_bal && _bal.free) || 0); } else { _ff.classList.add('hidden'); }
       _personActive = btn.dataset.active === '1';
       document.getElementById('edit-person-toggle').textContent = _personActive ? 'Deactivate' : 'Reactivate';
       document.getElementById('edit-person-status').classList.add('hidden');
@@ -749,6 +796,7 @@
         const res = await fetch('/api/backstage/balances');
         if (!res.ok) { cells.forEach(c => c.closest('table').querySelectorAll('th:nth-child(4), td:nth-child(4)').forEach(x => x.style.display = 'none')); return; }
         const data = await res.json();
+        window.imBalances = data.balances || {};
         cells.forEach(c => {
           const b = (data.balances || {})[c.dataset.id];
           if (!b) return;
@@ -756,6 +804,7 @@
           c.textContent = '';
           const paid = document.createElement('span'); paid.textContent = yen(b.paid) + ' ' + imT('paid');
           c.appendChild(paid);
+          if (b.free) { const fr = document.createElement('div'); fr.style.cssText = 'color:var(--im-ink-500);'; fr.textContent = b.free + ' ' + imT('free'); c.appendChild(fr); }
           if (Math.round(b.balance) > 0) {
             const owe = document.createElement('div'); owe.style.cssText = 'color:var(--im-red-600);font-weight:600;'; owe.textContent = imT('owes') + ' ' + yen(b.balance); c.appendChild(owe);
           } else if (Math.round(b.balance) < 0) {
