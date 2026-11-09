@@ -25,85 +25,80 @@
        class="hidden lg:flex lg:flex-col border-r hairline sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto"
        style="background:var(--im-surface-100);">
 
-  {# ── Wordmark ── #}
-  <div class="px-5 pt-6 pb-5">
-    <a href="/" class="im-display im-wordmark" style="font-size:22px;color:var(--im-ink-900);text-decoration:none;line-height:1;">
-      IMPROVAZILLA
-    </a>
-    <div class="im-eyebrow mt-2">Tokyo Comedy Store</div>
-  </div>
-
-  {# ── Org box ── #}
-  <div class="mx-3 mb-4 px-3 py-2 flex items-center gap-2" style="border:var(--im-bd);background:var(--im-surface-200);">
-    <span class="w-6 h-6 flex items-center justify-center flex-shrink-0"
-          style="background:var(--im-gold-500);border:var(--im-bd);font-family:var(--im-f-mono);font-size:9px;font-weight:700;color:var(--im-on-gold);">IMP</span>
-    <div class="flex-1 min-w-0 overflow-hidden">
-      <div class="text-[12.5px] truncate block w-full" style="font-family:var(--im-f-sans);font-weight:700;color:var(--im-ink-900);">Tokyo Comedy Store</div>
-      <div class="im-eyebrow truncate block w-full">{{ sidebar_role_label | default('Stage Manager workspace') }}</div>
-    </div>
-  </div>
+  {# Wordmark removed 2026-11-09: the logo lives in the top bar. #}
+  <div style="height:28px;"></div>
 
   {# ── Primary nav ── #}
   <nav id="sidebar-nav" class="px-3 flex-1">
 
     {% if show_stage | default(true) %}
-    <div class="im-eyebrow px-2 pt-2 pb-1">Stage</div>
+    <div class="im-navgroup im-navgroup--stage" role="group" aria-label="{{ _('Stage') }}">
+    <div class="im-navgroup-title">{{ _('Stage') }}</div>
 
     <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
-      Dashboard
+      {{ _('Dashboard') }}
     </a>
     <a href="/performers" class="nav-item {% if request.path == '/performers' %}active{% endif %}">
-      Performers
+      {{ _('Performers') }}
     </a>
     <a href="/classes" class="nav-item {% if request.path == '/classes' %}active{% endif %}">
-      Classes &amp; Cohorts
+      {{ _('Classes & Cohorts') }}
     </a>
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'shows') %}
     <a href="/backstage/shows" class="nav-item {% if request.path == '/backstage/shows' %}active{% endif %}">
-      Shows & Bookings
+      {{ _('Shows & Bookings') }}
     </a>
     {% endif %}
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'shifts') %}
     <a href="/backstage/volunteer-shifts" class="nav-item {% if request.path == '/backstage/volunteer-shifts' %}active{% endif %}">
-      Volunteer Shifts
+      {{ _('Volunteer Shifts') }}
     </a>
     {% endif %}
+    </div>
     {% endif %}
 
     {# ── Teaching group (new, 14.4): the Ensemble-Room-only items,
          inserted between Stage and Backstage per the merged-home design ── #}
-    <a href="/ensemble-room" class="nav-item {% if request.path == '/ensemble-room' %}active{% endif %}" style="margin-top:14px;">
-      Teaching Dashboard
-    </a>
-
-    {% if show_backstage | default(true) %}
-    <div class="im-eyebrow px-2 pt-5 pb-1">Backstage</div>
-
-    <a href="/backstage/scene-library" class="nav-item {% if request.path == '/backstage/scene-library' %}active{% endif %}">
-      Scene Library
+    <div class="im-navgroup im-navgroup--performance" role="group" aria-label="{{ _('Performance') }}">
+    <div class="im-navgroup-title">{{ _('Performance') }}</div>
+    <a href="/ensemble-room" class="nav-item {% if request.path == '/ensemble-room' %}active{% endif %}">
+      {{ _('Teaching Dashboard') }}
     </a>
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'class_tracker') %}
     <a href="/backstage/class-reports" class="nav-item {% if request.path == '/backstage/class-reports' %}active{% endif %}">
-      Class Reports
+      {{ _('Class Reports') }}
     </a>
     {% endif %}
+    </div>
+
+    {% if show_backstage | default(true) %}
+    <div class="im-navgroup im-navgroup--backstage" role="group" aria-label="{{ _('Backstage') }}">
+    <div class="im-navgroup-title">{{ _('Backstage') }}</div>
+
+    <a href="/backstage/scene-library" class="nav-item {% if request.path == '/backstage/scene-library' %}active{% endif %}">
+      {{ _('Scene Library') }}
+    </a>
+    <a href="/backstage/meetup-aliases" class="nav-item {% if request.path == '/backstage/meetup-aliases' %}active{% endif %}">
+      {{ _('Meetup Aliases') }}
+    </a>
     {% if can_view_finances %}
     <a href="/backstage/activity-log" class="nav-item {% if request.path == '/backstage/activity-log' %}active{% endif %}">
-      Activity Log
+      {{ _('Activity Log') }}
     </a>
     <a href="/backstage/callboard" class="nav-item {% if request.path == '/backstage/callboard' %}active{% endif %}">
-      Callboard
+      {{ _('Callboard') }}
     </a>
     <a href="/backstage/finances" class="nav-item {% if request.path == '/backstage/finances' %}active{% endif %}"
        style="display:flex;align-items:center;color:var(--im-gold-700);font-weight:700;">
-      Finances
+      {{ _('Finances') }}
       <span class="ml-auto text-[9px] font-mono px-1.5 py-0.5 border"
             style="background:var(--im-gold-500);border-color:var(--im-ink-900);color:var(--im-on-gold);">✦</span>
     </a>
     <a href="/backstage/reports" class="nav-item {% if request.path == '/backstage/reports' %}active{% endif %}">
-      Reports
+      {{ _('Reports') }}
     </a>
     {% endif %}
+    </div>
     {% endif %}
 
   </nav>
@@ -111,7 +106,7 @@
   {# ── Recent activity feed (fixed-dark inset, not theme-toggled) ── #}
   {% if recent_activity %}
   <div class="mx-3 mb-3" style="border-left: 3px solid var(--im-gold-500); background: var(--im-night); padding: 10px 12px 10px 11px;">
-    <div class="im-eyebrow mb-2" style="color: var(--im-night-on); letter-spacing: 0.12em;">Recent activity</div>
+    <div class="im-eyebrow mb-2" style="color: var(--im-night-on); letter-spacing: 0.12em;">{{ _('Recent activity') }}</div>
     {% for item in recent_activity %}
     <div class="{% if not loop.last %}mb-2{% endif %}">
       <span style="font-family: var(--im-f-sans); font-size: 12px; font-weight: 600; color: var(--im-gold-500);">{{ item.actor_name }}</span>
@@ -123,7 +118,7 @@
               letter-spacing: 0.1em; text-transform: uppercase; color: var(--im-gold-500);
               text-decoration: none; opacity: 0.8;"
        onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-      View all logs →
+      {{ _('View all logs →') }}
     </a>
   </div>
   {% endif %}

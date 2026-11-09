@@ -9,14 +9,14 @@
   below).
 #}
 {% extends "base.html" %}
-{% block title %}Improvazilla — Account + Config{% endblock %}
+{% block title %}{{ _('Improvazilla — Account + Config') }}{% endblock %}
 {% block content %}
 <div style="max-width:480px;margin:0 auto;">
-  <h1 class="im-display" style="font-size:26px;margin:0 0 4px;">ACCOUNT + CONFIG</h1>
-  <p style="margin:0 0 20px;font-size:12px;color:var(--im-ink-500);">Pick your look for the Callboard and Challenge feed.</p>
+  <h1 class="im-display" style="font-size:26px;margin:0 0 4px;">{{ _('ACCOUNT + CONFIG') }}</h1>
+  <p style="margin:0 0 20px;font-size:12px;color:var(--im-ink-500);">{{ _('Pick your look for the Callboard and Challenge feed.') }}</p>
 
   <div class="im-panel">
-    <label class="im-form-label">AVATAR</label>
+    <label class="im-form-label">{{ _('AVATAR') }}</label>
     <div style="display:flex;gap:8px;margin-bottom:14px;" id="avatar-picker">
       {% for key, glyph, color in [('oni','鬼','#F2C869'), ('ryu','龍','#D9594A'), ('tou','塔','#3E5871')] %}
       <button type="button" class="avatar-swatch" data-avatar="{{ key }}"
@@ -24,27 +24,27 @@
       {% endfor %}
     </div>
 
-    <label class="im-form-label" for="s-first">FIRST NAME</label>
+    <label class="im-form-label" for="s-first">{{ _('FIRST NAME') }}</label>
     <input class="im-input" id="s-first" type="text" value="{{ current_user_name.split(' ')[0] if current_user_name else '' }}">
-    <label class="im-form-label" for="s-last">LAST NAME</label>
+    <label class="im-form-label" for="s-last">{{ _('LAST NAME') }}</label>
     <input class="im-input" id="s-last" type="text" value="{{ current_user_name.split(' ')[1:] | join(' ') if current_user_name else '' }}">
-    <label class="im-form-label" for="s-bio">BIO</label>
-    <textarea class="im-textarea" id="s-bio" rows="3" placeholder="Enter your bio&hellip;">{{ current_user_bio | default('') }}</textarea>
+    <label class="im-form-label" for="s-bio">{{ _('BIO') }}</label>
+    <textarea class="im-textarea" id="s-bio" rows="3" placeholder="{{ _('Enter your bio…') }}">{{ current_user_bio | default('') }}</textarea>
 
     <div id="s-profile-status" style="margin-bottom:10px;font-size:13px;"></div>
-    <button class="im-btn-primary" onclick="imSaveProfile()">SAVE</button>
+    <button class="im-btn-primary" onclick="imSaveProfile()">{{ _('SAVE') }}</button>
   </div>
 
   <div class="im-panel" style="margin-top:16px;">
-    <h2 class="im-display" style="font-size:18px;margin:0 0 14px;">CHANGE PASSWORD</h2>
-    <label class="im-form-label" for="s-pw-current">CURRENT PASSWORD</label>
+    <h2 class="im-display" style="font-size:18px;margin:0 0 14px;">{{ _('CHANGE PASSWORD') }}</h2>
+    <label class="im-form-label" for="s-pw-current">{{ _('CURRENT PASSWORD') }}</label>
     <input class="im-input" id="s-pw-current" type="password" autocomplete="current-password">
-    <label class="im-form-label" for="s-pw-new">NEW PASSWORD</label>
+    <label class="im-form-label" for="s-pw-new">{{ _('NEW PASSWORD') }}</label>
     <input class="im-input" id="s-pw-new" type="password" autocomplete="new-password">
-    <label class="im-form-label" for="s-pw-confirm">CONFIRM NEW PASSWORD</label>
+    <label class="im-form-label" for="s-pw-confirm">{{ _('CONFIRM NEW PASSWORD') }}</label>
     <input class="im-input" id="s-pw-confirm" type="password" autocomplete="new-password">
     <div id="s-pw-status" style="margin-bottom:10px;font-size:13px;"></div>
-    <button class="im-btn-primary" onclick="imSavePassword()">UPDATE PASSWORD</button>
+    <button class="im-btn-primary" onclick="imSavePassword()">{{ _('UPDATE PASSWORD') }}</button>
   </div>
 </div>
 
@@ -71,9 +71,9 @@ async function imSaveProfile() {
       body: JSON.stringify(payload),
     });
     const data = await res.json();
-    st.textContent = data.ok ? 'Saved.' : (data.error || 'Error saving.');
+    st.textContent = data.ok ? 'Saved.' : (data.error || imT('Error saving.'));
     st.style.color = data.ok ? 'var(--im-teal-600)' : 'var(--im-red-600)';
-  } catch (e) { st.textContent = 'Network error.'; st.style.color = 'var(--im-red-600)'; }
+  } catch (e) { st.textContent = imT('Network error.'); st.style.color = 'var(--im-red-600)'; }
 }
 
 async function imSavePassword() {
@@ -81,18 +81,18 @@ async function imSavePassword() {
   const nw = document.getElementById('s-pw-new').value;
   const conf = document.getElementById('s-pw-confirm').value;
   const st = document.getElementById('s-pw-status');
-  if (nw !== conf) { st.textContent = 'New passwords do not match.'; st.style.color = 'var(--im-red-600)'; return; }
-  if (nw.length < 8) { st.textContent = 'Password must be at least 8 characters.'; st.style.color = 'var(--im-red-600)'; return; }
+  if (nw !== conf) { st.textContent = imT('New passwords do not match.'); st.style.color = 'var(--im-red-600)'; return; }
+  if (nw.length < 8) { st.textContent = imT('Password must be at least 8 characters.'); st.style.color = 'var(--im-red-600)'; return; }
   try {
     const res = await fetch('/api/profile/change-password', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ current_password: cur, new_password: nw }),
     });
     const data = await res.json();
-    st.textContent = data.ok ? 'Password updated.' : (data.error || 'Could not update password.');
+    st.textContent = data.ok ? 'Password updated.' : (data.error || imT('Could not update password.'));
     st.style.color = data.ok ? 'var(--im-teal-600)' : 'var(--im-red-600)';
     if (data.ok) { ['s-pw-current','s-pw-new','s-pw-confirm'].forEach(id => document.getElementById(id).value = ''); }
-  } catch (e) { st.textContent = 'Network error.'; st.style.color = 'var(--im-red-600)'; }
+  } catch (e) { st.textContent = imT('Network error.'); st.style.color = 'var(--im-red-600)'; }
 }
 </script>
 {% endblock %}

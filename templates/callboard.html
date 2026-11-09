@@ -14,38 +14,38 @@
   are both fully real and wired.
 #}
 {% extends "base.html" %}
-{% block title %}Improvazilla — Callboard{% endblock %}
+{% block title %}{{ _('Improvazilla — Callboard') }}{% endblock %}
 {% block content %}
-<h1 class="im-display" style="font-size:28px;margin:0 0 4px;">THE CALLBOARD</h1>
-<p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">Break the news to everyone at once &mdash; one message, every inbox it needs, simultaneously.</p>
+<h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('THE CALLBOARD') }}</h1>
+<p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('Break the news to everyone at once — one message, every inbox it needs, simultaneously.') }}</p>
 
 <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;">
   <div class="im-panel">
-    <h2 class="im-display" style="font-size:18px;margin:0 0 16px;">THE DIRECTIVE COMPOSER</h2>
+    <h2 class="im-display" style="font-size:18px;margin:0 0 16px;">{{ _('THE DIRECTIVE COMPOSER') }}</h2>
     <form id="callboard-form" onsubmit="return imCallboardSend(event)">
-      <label class="im-form-label" for="cb-to">TO A NAME OR EMAIL (coming soon &mdash; use Broadcast To below)</label>
-      <input class="im-input" id="cb-to" name="to" type="text" placeholder="Type a name or email" disabled style="opacity:.5;">
-      <label class="im-form-label" for="cb-broadcast">BROADCAST TO</label>
+      <label class="im-form-label" for="cb-to">{{ _('TO A NAME OR EMAIL (coming soon — use Broadcast To below)') }}</label>
+      <input class="im-input" id="cb-to" name="to" type="text" placeholder="{{ _('Type a name or email') }}" disabled style="opacity:.5;">
+      <label class="im-form-label" for="cb-broadcast">{{ _('BROADCAST TO') }}</label>
       <select class="im-select" id="cb-broadcast" name="target_group">
-        <option value="all_members">All Members</option>
-        <option value="all_students">All Students</option>
-        <option value="all_teachers">All Instructors</option>
+        <option value="all_members">{{ _('All Members') }}</option>
+        <option value="all_students">{{ _('All Students') }}</option>
+        <option value="all_teachers">{{ _('All Instructors') }}</option>
         {% for c in all_classes %}
         <option value="{{ c.id }}">{{ c.title }}</option>
         {% endfor %}
       </select>
-      <label class="im-form-label" for="cb-subject">SUBJECT</label>
-      <input class="im-input" id="cb-subject" name="subject" type="text" placeholder="e.g. Rehearsal room change" required>
-      <label class="im-form-label" for="cb-msg">MESSAGE</label>
-      <textarea class="im-textarea" id="cb-msg" name="message_body" rows="4" placeholder="e.g. Rehearsal moved to Room B &mdash; here we go" required></textarea>
-      <button type="submit" class="im-btn-danger">TRANSMIT</button>
+      <label class="im-form-label" for="cb-subject">{{ _('SUBJECT') }}</label>
+      <input class="im-input" id="cb-subject" name="subject" type="text" placeholder="{{ _('e.g. Rehearsal room change') }}" required>
+      <label class="im-form-label" for="cb-msg">{{ _('MESSAGE') }}</label>
+      <textarea class="im-textarea" id="cb-msg" name="message_body" rows="4" placeholder="{{ _('e.g. Rehearsal moved to Room B — here we go') }}" required></textarea>
+      <button type="submit" class="im-btn-danger">{{ _('TRANSMIT') }}</button>
       <div id="cb-status" style="margin-top:10px;font-size:13px;"></div>
     </form>
   </div>
   <div class="im-panel nd-hide">
-    <h2 class="im-display" style="font-size:18px;margin:0 0 16px;">TRANSMISSION LOG</h2>
+    <h2 class="im-display" style="font-size:18px;margin:0 0 16px;">{{ _('TRANSMISSION LOG') }}</h2>
     {% if not mail_logs %}
-    <div style="font-size:13px;color:var(--im-ink-300);">No transmissions yet.</div>
+    <div style="font-size:13px;color:var(--im-ink-300);">{{ _('No transmissions yet.') }}</div>
     {% endif %}
     {% for log in mail_logs %}
     <div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--im-line);font-size:13px;">
@@ -64,7 +64,7 @@ async function imCallboardSend(ev) {
   const target_group = document.getElementById('cb-broadcast').value;
   const subject = document.getElementById('cb-subject').value.trim();
   const message_body = document.getElementById('cb-msg').value.trim();
-  status.textContent = 'Sending…';
+  status.textContent = imT('Sending…');
   status.style.color = 'var(--im-ink-500)';
   try {
     const res = await fetch('/api/comms/send-blast', {
@@ -77,11 +77,11 @@ async function imCallboardSend(ev) {
       status.style.color = 'var(--im-teal-600)';
       document.getElementById('callboard-form').reset();
     } else {
-      status.textContent = data.error || 'Could not send.';
+      status.textContent = data.error || imT('Could not send.');
       status.style.color = 'var(--im-red-600)';
     }
   } catch (e) {
-    status.textContent = 'Network error.';
+    status.textContent = imT('Lost the signal. Try again in a moment.');
     status.style.color = 'var(--im-red-600)';
   }
   return false;

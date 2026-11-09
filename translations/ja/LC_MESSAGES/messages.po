@@ -1,0 +1,1662 @@
+# Japanese translations for Improvazilla.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the Improvazilla project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Improvazilla VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-09 04:06+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid " View on Meetup"
+msgstr " Meetupで見る"
+
+msgid "(optional)"
+msgstr "(任意)"
+
+msgid "(set it in Performers → Edit) or full name. Anyone we can’t match appears here: pick the member once and every session is linked and remembered."
+msgstr "(パフォーマー → 編集 で設定)またはフルネームで照合します。照合できなかった人はここに出るので、メンバーを一度選べば全セッションに紐づいて覚えておきます。"
+
+msgid "+ ADD CLASS"
+msgstr "+ クラスを追加"
+
+msgid "+ ADD PERFORMER"
+msgstr "+ パフォーマーを追加"
+
+msgid "+ ADD PROMPT"
+msgstr "+ お題を追加"
+
+msgid "+ ADD SHOW"
+msgstr "+ ショーを追加"
+
+msgid ".csv"
+msgstr ".csv"
+
+msgid "= class note: other staff can read it; student note: the student can read it too."
+msgstr "= クラスノート:他のスタッフが読めます。生徒ノート:生徒本人も読めます。"
+
+msgid "= only you (and stage managers)."
+msgstr "= あなた(とステージマネージャー)だけ。"
+
+msgid "A calmer stage — flip it off to go back to the full dashboard."
+msgstr "静かなステージ。オフにすると通常のダッシュボードに戻ります。"
+
+msgid "A dark week: nothing on the stage."
+msgstr "暗転の一週間。ステージには何もありません。"
+
+msgid "ACCOUNT + CONFIG"
+msgstr "アカウント+設定"
+
+msgid "ACHIEVEMENTS"
+msgstr "トロフィー"
+
+msgid "ACTIVE"
+msgstr "稼働中"
+
+msgid "ACTIVE CLASSES"
+msgstr "開講中のクラス"
+
+msgid "ACTIVITY BOX & LIVE CHALLENGE"
+msgstr "アクティビティボックス&ライブチャレンジ"
+
+msgid "ACTIVITY BOX ·"
+msgstr "アクティビティボックス ·"
+
+msgid "ACTIVITY LOG"
+msgstr "活動ログ"
+
+msgid "ADD NOTE"
+msgstr "ノートを追加"
+
+msgid "ALL CLASSES"
+msgstr "全クラス"
+
+msgid "AMOUNT (¥)"
+msgstr "金額(¥)"
+
+msgid "ATTENDANCE"
+msgstr "出席"
+
+msgid "ATTENDANCE RATE"
+msgstr "出席率"
+
+msgid "AVATAR"
+msgstr "アバター"
+
+msgid "Access Level"
+msgstr "アクセス権限"
+
+msgid "Account + Config"
+msgstr "アカウント+設定"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "Action failed."
+msgstr "うまくいきませんでした。"
+
+msgid "Activities / exercises used"
+msgstr "使ったアクティビティ/エクササイズ"
+
+msgid "Activities:"
+msgstr "アクティビティ:"
+
+msgid "Activity Log"
+msgstr "活動ログ"
+
+msgid "Add Class"
+msgstr "クラスを追加"
+
+msgid "Add Performer"
+msgstr "パフォーマーを追加"
+
+msgid "Add Person"
+msgstr "メンバーを追加"
+
+msgid "Add Prompt"
+msgstr "お題を追加"
+
+msgid "Add Show"
+msgstr "ショーを追加"
+
+msgid "Add a class"
+msgstr "クラスを追加"
+
+msgid "Add a performer"
+msgstr "パフォーマーを追加"
+
+msgid "Add a show"
+msgstr "ショーを追加"
+
+msgid "All Instructors"
+msgstr "全インストラクター"
+
+msgid "All Members"
+msgstr "全メンバー"
+
+msgid "All Students"
+msgstr "全生徒"
+
+msgid "All roles"
+msgstr "すべての役割"
+
+msgid "Amount"
+msgstr "金額"
+
+msgid "Assigned by the Stage Manager — review and respond below. Once accepted, message the Stage Manager to make changes."
+msgstr "ステージマネージャーからの割り当てです。下で確認して返事をしてください。承諾後に変更したいときはステージマネージャーにメッセージを。"
+
+msgid "Attendance, session notes, and per-student notes — in one place."
+msgstr "出席、セッションノート、生徒ごとのノートをひとまとめに。"
+
+msgid "Attendees"
+msgstr "参加者"
+
+msgid "Avatar"
+msgstr "アバター"
+
+msgid "BALANCE"
+msgstr "収支"
+
+msgid "BIO"
+msgstr "自己紹介"
+
+msgid "BROADCAST TO"
+msgstr "一斉送信先"
+
+msgid "Backstage"
+msgstr "バックステージ"
+
+msgid "Balance"
+msgstr "残高"
+
+msgid "Before you step on stage, you need to set your own password."
+msgstr "ステージに立つ前に、自分のパスワードを設定してください。"
+
+msgid "Bio"
+msgstr "自己紹介"
+
+msgid "Blank passwords use the vessel default initial passphrase; everyone must change it at first login. Emails that already exist are skipped."
+msgstr "パスワードが空欄の場合は初期パスフレーズが使われ、初回ログイン時に全員変更が必要です。すでに登録済みのメールはスキップされます。"
+
+msgid "Break the news to everyone at once — one message, every inbox it needs, simultaneously."
+msgstr "全員に一度にお知らせ。メッセージ1通が必要な受信箱すべてに同時に届きます。"
+
+msgid "CANCELLED"
+msgstr "中止"
+
+msgid "CHALLENGES"
+msgstr "チャレンジ"
+
+msgid "CHANGE"
+msgstr "変更"
+
+msgid "CHANGE PASSWORD"
+msgstr "パスワード変更"
+
+msgid "CLASS"
+msgstr "クラス"
+
+msgid "CLASS CONFIRMED"
+msgstr "開催決定"
+
+msgid "CLASS EXPENSES (¥)"
+msgstr "クラス経費(¥)"
+
+msgid "CLASS NOTES"
+msgstr "クラスノート"
+
+msgid "CLASS REPORTS"
+msgstr "クラスレポート"
+
+msgid "CLASSES & COHORTS"
+msgstr "クラス&期"
+
+msgid "COMPED"
+msgstr "無料招待"
+
+msgid "CONFIRM NEW PASSWORD"
+msgstr "新しいパスワード(確認)"
+
+msgid "CONFIRMATION PENDING"
+msgstr "開催確定待ち"
+
+msgid "CONFIRMED"
+msgstr "確定"
+
+msgid "CURRENT PASSWORD"
+msgstr "現在のパスワード"
+
+msgid "CUT"
+msgstr "カット"
+
+msgid "Callboard"
+msgstr "コールボード"
+
+msgid "Calmer visuals, step-by-step forms"
+msgstr "落ち着いた表示、ステップ式フォーム"
+
+msgid "Can View Finances"
+msgstr "収支を見られる"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Capacity"
+msgstr "定員"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Change Password"
+msgstr "パスワード変更"
+
+msgid "Check your messages"
+msgstr "メッセージを確認"
+
+msgid "Class"
+msgstr "クラス"
+
+msgid "Class Name"
+msgstr "クラス名"
+
+msgid "Class Reports"
+msgstr "クラスレポート"
+
+msgid "Class notes"
+msgstr "クラスノート"
+
+msgid "Class reflection"
+msgstr "クラスの振り返り"
+
+msgid "Classes"
+msgstr "クラス"
+
+msgid "Classes & Cohorts"
+msgstr "クラス&期"
+
+msgid "Classes & Cohorts · Improvazilla"
+msgstr "クラス&期 · Improvazilla"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Collected"
+msgstr "回収額"
+
+msgid "Collected so far:"
+msgstr "これまでの回収額:"
+
+msgid "Comped (free session)"
+msgstr "無料招待(無料セッション)"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Confirm New Password"
+msgstr "新しいパスワード(確認)"
+
+msgid "Confirm Password"
+msgstr "パスワード(確認)"
+
+msgid "Cost-to-stage versus box office, per production."
+msgstr "公演ごとの制作費と興行収入の比較。"
+
+msgid "Could not add class."
+msgstr "クラスを追加できませんでした。"
+
+msgid "Could not add performer."
+msgstr "パフォーマーを追加できませんでした。"
+
+msgid "Could not delete."
+msgstr "削除できませんでした。"
+
+msgid "Could not deploy (is the challenges module on for this vessel?)."
+msgstr "配信できませんでした(チャレンジ機能はオンですか?)。"
+
+msgid "Could not load notes."
+msgstr "ノートを読み込めませんでした。"
+
+msgid "Could not save attendance."
+msgstr "出席を保存できませんでした。"
+
+msgid "Could not save changes."
+msgstr "変更を保存できませんでした。"
+
+msgid "Could not save show."
+msgstr "ショーを保存できませんでした。"
+
+msgid "Could not save — try again."
+msgstr "保存できませんでした。もう一度どうぞ。"
+
+msgid "Could not save."
+msgstr "保存できませんでした。"
+
+msgid "Could not send."
+msgstr "送信できませんでした。"
+
+msgid "Could not update password."
+msgstr "パスワードを更新できませんでした。"
+
+msgid "Couldn’t pull up the sign-ups."
+msgstr "申込一覧を呼び出せませんでした。"
+
+msgid "Couldn’t pull up this class."
+msgstr "このクラスを呼び出せませんでした。"
+
+msgid "Couldn’t pull up this class. Check the connection, or restart the server."
+msgstr "このクラスを呼び出せませんでした。接続を確認するか、サーバーを再起動してください。"
+
+msgid "Counted as takings:"
+msgstr "売上として計上:"
+
+msgid "Ctrl+Enter to send"
+msgstr "Ctrl+Enterで送信"
+
+msgid "Current Password"
+msgstr "現在のパスワード"
+
+msgid "Cut it"
+msgstr "カットする"
+
+msgid "Cut this note?"
+msgstr "このノートをカットしますか?"
+
+msgid "Cut this payment?"
+msgstr "この支払いをカットしますか?"
+
+msgid "Cut this prompt?"
+msgstr "このお題をカットしますか?"
+
+msgid "Cut this scene from the log?"
+msgstr "このシーンをログからカットしますか?"
+
+msgid "DELETE"
+msgstr "削除"
+
+msgid "DEPLOY A PROMPT"
+msgstr "お題を出す"
+
+msgid "DEPLOY TO CLASS"
+msgstr "クラスに出す"
+
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Date & time"
+msgstr "日時"
+
+msgid "Day"
+msgstr "曜日"
+
+msgid "Deactivate"
+msgstr "休止にする"
+
+msgid "Deactivate class"
+msgstr "クラスを休止にする"
+
+msgid "Deploying…"
+msgstr "配信中…"
+
+msgid "Display Name"
+msgstr "表示名"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Download template (.xlsx)"
+msgstr "テンプレートをダウンロード(.xlsx)"
+
+msgid "EDIT"
+msgstr "編集"
+
+msgid "EMAIL"
+msgstr "メール"
+
+msgid "ENSEMBLE"
+msgstr "アンサンブル"
+
+msgid "ENTER THE STAGE →"
+msgstr "ステージへ →"
+
+msgid "EXPENSE NOTE"
+msgstr "経費メモ"
+
+msgid "EXPENSES"
+msgstr "支出"
+
+msgid "EXPORT CSV"
+msgstr "CSV書き出し"
+
+msgid "EXPORT LEDGER CSV"
+msgstr "台帳をCSVで書き出し"
+
+msgid "EXPORT XLSX"
+msgstr "XLSX書き出し"
+
+msgid "Edit Class"
+msgstr "クラスを編集"
+
+msgid "Edit Person"
+msgstr "メンバーを編集"
+
+msgid "Edit your profile"
+msgstr "プロフィールを編集"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "Enrolled"
+msgstr "登録数"
+
+msgid "Enter your bio…"
+msgstr "自己紹介を入力…"
+
+msgid "Error saving."
+msgstr "保存中にエラーが出ました。"
+
+msgid "Every action, every stage — a live record of what's changed."
+msgstr "すべての操作、すべてのステージ。変更のライブ記録です。"
+
+msgid "Every class needs a name."
+msgstr "クラスには名前が必要です。"
+
+msgid "Every session below belongs to"
+msgstr "以下のセッションはすべて次のクラスに属します:"
+
+msgid "Every show needs a title."
+msgstr "ショーにはタイトルが必要です。"
+
+msgid "Everyone"
+msgstr "全員"
+
+msgid "Everyone who signed up is matched to a member. Clean scene."
+msgstr "申込者は全員メンバーと照合済み。きれいなシーンです。"
+
+msgid "Expected"
+msgstr "見込み"
+
+msgid "Expenses"
+msgstr "経費"
+
+msgid "FILTER"
+msgstr "絞り込み"
+
+msgid "FIRST NAME"
+msgstr "名"
+
+msgid "FULLY STAFFED"
+msgstr "スタッフ満員"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Fill in every field before you send."
+msgstr "送信前にすべての欄を埋めてください。"
+
+msgid "Finances"
+msgstr "収支"
+
+msgid "Forgot password? Ask your Stage Manager."
+msgstr "パスワードを忘れた?ステージマネージャーに聞いてください。"
+
+msgid "Full Name"
+msgstr "氏名"
+
+msgid "Full Profile Page"
+msgstr "プロフィールページ全体"
+
+msgid "GO ROUND"
+msgstr "ひと回り"
+
+msgid "GO TO ENSEMBLE ROOM"
+msgstr "アンサンブルルームへ"
+
+msgid "GROSS INCOME"
+msgstr "総収入"
+
+msgid "Give them a name first."
+msgstr "まず名前をつけてあげてください。"
+
+msgid "Give them something to play with: write a prompt first."
+msgstr "遊べる材料を渡しましょう。まずお題を書いてください。"
+
+msgid "Go"
+msgstr "行く"
+
+msgid "Gross"
+msgstr "総額"
+
+msgid "HIDE FULL MONTH ▴"
+msgstr "月全体を隠す ▴"
+
+msgid "HIGH"
+msgstr "要注意"
+
+msgid "High"
+msgstr "要注意"
+
+msgid "IMPORT"
+msgstr "取り込む"
+
+msgid "IMPROVAZILLA · Confirm"
+msgstr "IMPROVAZILLA · 確認"
+
+msgid "If the per-student payments are missing or incomplete, enter what the session took in total. Leave blank to use the payments above."
+msgstr "生徒ごとの支払いが未入力または不完全な場合は、セッション全体の売上を入力してください。空欄なら上の支払いを使います。"
+
+msgid "Import"
+msgstr "取り込む"
+
+msgid "Import Performers"
+msgstr "パフォーマーを取り込む"
+
+msgid "Import an attendee list (CSV)"
+msgstr "参加者リストを取り込む(CSV)"
+
+msgid "Import failed."
+msgstr "取り込めませんでした。"
+
+msgid "Improvazilla"
+msgstr "Improvazilla"
+
+msgid "Improvazilla home"
+msgstr "Improvazillaホーム"
+
+msgid "Improvazilla · Sign In"
+msgstr "Improvazilla · サインイン"
+
+msgid "Improvazilla — Account + Config"
+msgstr "Improvazilla — アカウント+設定"
+
+msgid "Improvazilla — Activity Log"
+msgstr "Improvazilla — 活動ログ"
+
+msgid "Improvazilla — Callboard"
+msgstr "Improvazilla — コールボード"
+
+msgid "Improvazilla — Class Reports"
+msgstr "Improvazilla — クラスレポート"
+
+msgid "Improvazilla — Ensemble Room"
+msgstr "Improvazilla — アンサンブルルーム"
+
+msgid "Improvazilla — Finances"
+msgstr "Improvazilla — 収支"
+
+msgid "Improvazilla — Meetup Aliases"
+msgstr "Improvazilla — Meetupエイリアス"
+
+msgid "Improvazilla — Profile"
+msgstr "Improvazilla — プロフィール"
+
+msgid "Improvazilla — Reports"
+msgstr "Improvazilla — レポート"
+
+msgid "Improvazilla — Scene Library"
+msgstr "Improvazilla — シーンライブラリ"
+
+msgid "Inactive"
+msgstr "休止中"
+
+msgid "Inbox"
+msgstr "受信箱"
+
+msgid "Initial passphrase"
+msgstr "初期パスフレーズ"
+
+msgid "Instructor"
+msgstr "インストラクター"
+
+msgid "It did not go through. Give it another go."
+msgstr "届きませんでした。もう一回どうぞ。"
+
+msgid "It leaves the ledger for good."
+msgstr "台帳から完全に消えます。"
+
+msgid "It leaves the log for good."
+msgstr "ログから完全に消えます。"
+
+msgid "Keep it"
+msgstr "残す"
+
+msgid "Keep them"
+msgstr "残す"
+
+msgid "LAST NAME"
+msgstr "姓"
+
+msgid "LINK"
+msgstr "紐づける"
+
+msgid "LINK…"
+msgstr "紐づける…"
+
+msgid "LIVE CHALLENGE"
+msgstr "ライブチャレンジ"
+
+msgid "Last class"
+msgstr "最後の受講"
+
+msgid "Last synced"
+msgstr "最終同期"
+
+msgid "Leave blank to use the vessel's default initial passphrase."
+msgstr "空欄なら初期パスフレーズが使われます。"
+
+msgid "Lifetime"
+msgstr "通算"
+
+msgid "Linked"
+msgstr "紐づけ済み"
+
+msgid "Linked as"
+msgstr "紐づけ先:"
+
+msgid "Lost the signal"
+msgstr "電波が途切れました"
+
+msgid "Lost the signal. That did not save."
+msgstr "電波が途切れて、保存できませんでした。"
+
+msgid "Lost the signal. That roll call did not save, so mark it again."
+msgstr "電波が途切れて出欠が保存されませんでした。もう一度つけてください。"
+
+msgid "Lost the signal. The notes didn’t load."
+msgstr "電波が途切れて、ノートを読み込めませんでした。"
+
+msgid "Lost the signal. Try again in a moment."
+msgstr "電波が途切れました。少ししてからもう一度どうぞ。"
+
+msgid "MAINSTAGE SIGN-IN"
+msgstr "メインステージ サインイン"
+
+msgid "MANAGE"
+msgstr "管理"
+
+msgid "MEETUP ALIASES"
+msgstr "MEETUPエイリアス"
+
+msgid "MEETUP SIGN-UPS"
+msgstr "MEETUP申込"
+
+msgid "MESSAGE"
+msgstr "メッセージ"
+
+msgid "MESSAGE STUDENTS"
+msgstr "生徒にメッセージ"
+
+msgid "MONEY MAKES THE WORLD"
+msgstr "お金が世界を回す"
+
+msgid "MONTH"
+msgstr "月"
+
+msgid "MONTH ›"
+msgstr "月 ›"
+
+msgid "MY CLASSES"
+msgstr "自分のクラス"
+
+msgid "MY PAYMENTS"
+msgstr "自分の支払い"
+
+msgid "MY VOLUNTEER SHIFTS"
+msgstr "自分のボランティアシフト"
+
+msgid "Mark all as read"
+msgstr "すべて既読にする"
+
+msgid "Matched. Nice work."
+msgstr "照合しました。ナイス!"
+
+msgid "Meetup"
+msgstr "Meetup"
+
+msgid "Meetup Aliases"
+msgstr "Meetupエイリアス"
+
+msgid "Meetup name"
+msgstr "Meetup名"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Message to the whole class"
+msgstr "クラス全員へのメッセージ"
+
+msgid "Minimum sign-ups to run"
+msgstr "開催に必要な最低申込数"
+
+msgid "Missing a line"
+msgstr "セリフ抜け"
+
+msgid "More options"
+msgstr "その他"
+
+msgid "My Config"
+msgstr "自分の設定"
+
+msgid "My Volunteer Shifts · Improvazilla"
+msgstr "自分のボランティアシフト · Improvazilla"
+
+msgid "ND Mode"
+msgstr "NDモード"
+
+msgid "ND Mode: On"
+msgstr "NDモード:オン"
+
+msgid "NET BALANCE"
+msgstr "純収支"
+
+msgid "NEVER MIND"
+msgstr "やめておく"
+
+msgid "NEW PASSWORD"
+msgstr "新しいパスワード"
+
+msgid "NEXT →"
+msgstr "次へ →"
+
+msgid "NO CLASSES TO REPORT ON YET"
+msgstr "報告できるクラスはまだありません"
+
+msgid "NO PROMPTS YET"
+msgstr "お題はまだありません"
+
+msgid "NONE BOOKED"
+msgstr "予約なし"
+
+msgid "NOTE"
+msgstr "メモ"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Net"
+msgstr "純額"
+
+msgid "Network error — please try again."
+msgstr "通信エラーです。もう一度どうぞ。"
+
+msgid "Network error."
+msgstr "通信エラーです。"
+
+msgid "Never mind"
+msgstr "やめておく"
+
+msgid "Never synced"
+msgstr "未同期"
+
+msgid "New Password"
+msgstr "新しいパスワード"
+
+msgid "New Password Required"
+msgstr "新しいパスワードが必要です"
+
+msgid "New message"
+msgstr "新着メッセージ"
+
+msgid "New passwords do not match."
+msgstr "新しいパスワードが一致しません。"
+
+msgid "Next month"
+msgstr "来月"
+
+msgid "Next session"
+msgstr "次のセッション"
+
+msgid "Next week"
+msgstr "来週"
+
+msgid "Nickname they use on Meetup"
+msgstr "Meetupで使っているニックネーム"
+
+msgid "No active classes yet. The stage is quiet."
+msgstr "開講中のクラスはまだありません。静かなステージです。"
+
+msgid "No active classes, so nobody to call roll on."
+msgstr "開講中のクラスがないので、出欠をとる相手もいません。"
+
+msgid "No classes on your call sheet yet."
+msgstr "コールシートにクラスはまだありません。"
+
+msgid "No classes yet."
+msgstr "クラスはまだありません。"
+
+msgid "No classes yet. The stage is yours: add the first one."
+msgstr "クラスはまだありません。ステージはあなたのもの。最初の1つを追加しましょう。"
+
+msgid "No library prompts yet: write your own"
+msgstr "ライブラリにお題はまだありません。自分で書いてみましょう"
+
+msgid "No messages yet"
+msgstr "メッセージはまだありません"
+
+msgid "No payments or attendance yet. The till is quiet."
+msgstr "支払いも出席もまだありません。レジは静かです。"
+
+msgid "No session notes yet."
+msgstr "セッションノートはまだありません。"
+
+msgid "No shift slots for this show."
+msgstr "このショーにシフト枠はありません。"
+
+msgid "No shows booked yet — volunteer shifts are created automatically when a show is added."
+msgstr "ショーはまだ決まっていません。ショーを追加するとボランティアシフトが自動で作られます。"
+
+msgid "No student notes yet."
+msgstr "生徒ノートはまだありません。"
+
+msgid "No student notes yet. Go notice someone."
+msgstr "生徒ノートはまだありません。誰かに気づいてあげましょう。"
+
+msgid "No students on this roster yet."
+msgstr "この名簿に生徒はまだいません。"
+
+msgid "No transmissions yet."
+msgstr "送信履歴はまだありません。"
+
+msgid "No trophies yet — keep showing up!"
+msgstr "トロフィーはまだありません。通い続けましょう!"
+
+msgid "No volunteer shifts assigned to you yet."
+msgstr "割り当てられたボランティアシフトはまだありません。"
+
+msgid "Nobody is heading for the exit. Standing ovation."
+msgstr "出口に向かっている人はいません。スタンディングオベーション。"
+
+msgid "Nobody matches that."
+msgstr "該当者がいません。"
+
+msgid "Nobody on the roster yet. Every ensemble starts with one brave soul."
+msgstr "名簿はまだ空っぽ。どんなアンサンブルも、勇気ある一人から始まります。"
+
+msgid "Not enrolled in any classes yet."
+msgstr "まだどのクラスにも登録していません。"
+
+msgid "Not linked"
+msgstr "未紐づけ"
+
+msgid "Not linked to a Meetup name."
+msgstr "Meetupの名前には紐づいていません。"
+
+msgid "Note"
+msgstr "メモ"
+
+msgid "Note about this student"
+msgstr "この生徒についてのノート"
+
+msgid "Note deleted."
+msgstr "ノートを削除しました。"
+
+msgid "Notes are kept per session."
+msgstr "ノートはセッションごとに保管されます。"
+
+msgid "Nothing else on the calendar yet."
+msgstr "ほかの予定はまだカレンダーにありません。"
+
+msgid "Nothing in the ledger yet."
+msgstr "台帳にはまだ何もありません。"
+
+msgid "Nothing paid yet."
+msgstr "まだ支払いはありません。"
+
+msgid "OPEN SLOTS"
+msgstr "空き枠"
+
+msgid "OPEN SPOTS"
+msgstr "空き席"
+
+msgid "Or try one of these"
+msgstr "こちらもどうぞ"
+
+msgid "Overview panels"
+msgstr "概要パネル"
+
+msgid "Overview stats"
+msgstr "概要の数字"
+
+msgid "Owed"
+msgstr "未払い対象額"
+
+msgid "Owed = class fee × sessions attended. Record payments from a class session (Teaching Dashboard or Classes & Cohorts → click the class → PAY)."
+msgstr "対象額 = クラス受講料 × 出席したセッション数。支払いはクラスのセッションから記録します(指導ダッシュボードまたはクラス&期でクラスをクリック → 支払い)。"
+
+msgid "PAID ON"
+msgstr "支払日"
+
+msgid "PASSWORD"
+msgstr "パスワード"
+
+msgid "PAST"
+msgstr "終了"
+
+msgid "PAY"
+msgstr "支払い"
+
+msgid "PAYMENT LEDGER"
+msgstr "支払い台帳"
+
+msgid "PENDING"
+msgstr "保留中"
+
+msgid "PERFORMER"
+msgstr "パフォーマー"
+
+msgid "PERFORMERS"
+msgstr "パフォーマー"
+
+msgid "PRODUCTION MARGIN & ROI"
+msgstr "公演の利益率&ROI"
+
+msgid "PROFILE"
+msgstr "プロフィール"
+
+msgid "Paid"
+msgstr "支払済み"
+
+msgid "Paid / owes"
+msgstr "支払い/未払い"
+
+msgid "Paid on"
+msgstr "支払日"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Password must be at least 6 characters."
+msgstr "パスワードは6文字以上にしてください。"
+
+msgid "Password must be at least 8 characters."
+msgstr "パスワードは8文字以上にしてください。"
+
+msgid "Payments logged:"
+msgstr "記録済みの支払い:"
+
+msgid "People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync."
+msgstr "Meetupにはニックネームで申し込む人がいます。パフォーマーごとにMeetupでの名前を紐づけ、間違いなら解除してください。紐づけた名前は同期のたびに自動で照合されます。"
+
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid "Performer"
+msgstr "パフォーマー"
+
+msgid "Performers"
+msgstr "パフォーマー"
+
+msgid "Pick a class first. Every scene needs a stage."
+msgstr "まずクラスを選んでください。シーンにはステージが必要です。"
+
+msgid "Pick a class, a date and a file first."
+msgstr "まずクラス、日付、ファイルを選んでください。"
+
+msgid "Pick a session…"
+msgstr "セッションを選ぶ…"
+
+msgid "Pick from the library… or write your own"
+msgstr "ライブラリから選ぶ…または自分で書く"
+
+msgid "Pick or write a prompt. Challenge stays open 48 hours; students respond within 30 seconds."
+msgstr "お題を選ぶか書いてください。チャレンジは48時間オープン、生徒は30秒以内に返答します。"
+
+msgid "Pick the performer once and every session with that name is linked and remembered."
+msgstr "パフォーマーを一度選べば、その名前のセッションすべてに紐づいて記憶されます。"
+
+msgid "Pick who this is first."
+msgstr "まず誰なのかを選んでください。"
+
+msgid "Pick your look for the Callboard and Challenge feed."
+msgstr "コールボードとチャレンジフィードでの見た目を選びましょう。"
+
+msgid "Plain rules, no crystal ball: no class in 21 days, two absences in a row, attendance falling off, or money owed. High = two or more signals."
+msgstr "水晶玉は使いません。21日来ていない、2回連続欠席、出席が減っている、未払いがある、のシンプルなルールです。要注意=2つ以上の合図。"
+
+msgid "Previous month"
+msgstr "前月"
+
+msgid "Previous week"
+msgstr "前週"
+
+msgid "Privacy Center"
+msgstr "プライバシーセンター"
+
+msgid "Private"
+msgstr "非公開"
+
+msgid "Prompt"
+msgstr "お題"
+
+msgid "Prompt is live, open for 48 hours. Let the chaos begin."
+msgstr "お題を配信しました。48時間オープン。カオスの始まりです。"
+
+msgid "RECORD PAYMENT"
+msgstr "支払いを記録"
+
+msgid "RETURNING PATRONS"
+msgstr "リピーター"
+
+msgid "REVENUE"
+msgstr "売上"
+
+msgid "ROOM"
+msgstr "ルーム"
+
+msgid "RSVPs"
+msgstr "申込"
+
+msgid "Recent activity"
+msgstr "最近の動き"
+
+msgid "Reflection deleted."
+msgstr "振り返りを削除しました。"
+
+msgid "Reflection saved."
+msgstr "振り返りを保存しました。"
+
+msgid "Reports"
+msgstr "レポート"
+
+msgid "Risk"
+msgstr "リスク"
+
+msgid "Role"
+msgstr "役割"
+
+msgid "SAVE"
+msgstr "保存"
+
+msgid "SAVE CHANGES"
+msgstr "変更を保存"
+
+msgid "SAVE REFLECTION"
+msgstr "振り返りを保存"
+
+msgid "SAVE SESSION MONEY"
+msgstr "セッションの収支を保存"
+
+msgid "SAVE TO SCENE LIBRARY"
+msgstr "シーンライブラリに保存"
+
+msgid "SCENE LIBRARY"
+msgstr "シーンライブラリ"
+
+msgid "SEATS SOLD"
+msgstr "販売席数"
+
+msgid "SEND TO CLASS"
+msgstr "クラスに送る"
+
+msgid "SESSION"
+msgstr "セッション"
+
+msgid "SESSION DATE"
+msgstr "セッション日"
+
+msgid "SESSION MONEY"
+msgstr "セッションの収支"
+
+msgid "SESSION NOTES"
+msgstr "セッションノート"
+
+msgid "SESSIONS THIS WEEK"
+msgstr "今週のセッション"
+
+msgid "SHOW FULL MONTH ▾"
+msgstr "月全体を表示 ▾"
+
+msgid "SHOWS"
+msgstr "ショー"
+
+msgid "SHOWS BOOKED"
+msgstr "決定ショー数"
+
+msgid "SHOWS THIS WEEK"
+msgstr "今週のショー"
+
+msgid "SHUFFLE"
+msgstr "シャッフル"
+
+msgid "SIGN-UPS NOBODY CLAIMED"
+msgstr "持ち主のいない申込"
+
+msgid "SOLD OUT"
+msgstr "完売"
+
+msgid "STAGE MANAGER"
+msgstr "ステージマネージャー"
+
+msgid "STUDENT NOTES"
+msgstr "生徒ノート"
+
+msgid "SUBJECT"
+msgstr "件名"
+
+msgid "SYNC FROM MEETUP"
+msgstr "MEETUPから同期"
+
+msgid "SYNCING…"
+msgstr "同期中…"
+
+msgid "Save Changes"
+msgstr "変更を保存"
+
+msgid "Save Profile"
+msgstr "プロフィールを保存"
+
+msgid "Save Prompt"
+msgstr "お題を保存"
+
+msgid "Save Show"
+msgstr "ショーを保存"
+
+msgid "Saved to the Scene Library."
+msgstr "シーンライブラリに保存しました。"
+
+msgid "Saved."
+msgstr "保存しました。"
+
+msgid "Saving…"
+msgstr "保存中…"
+
+msgid "Scene Library"
+msgstr "シーンライブラリ"
+
+msgid "Schedule"
+msgstr "スケジュール"
+
+msgid "Scrap class"
+msgstr "クラスをボツにする"
+
+msgid "Scrap it"
+msgstr "ボツにする"
+
+msgid "Scrap this scene?"
+msgstr "このシーンをボツにしますか?"
+
+msgid "Search by name…"
+msgstr "名前で検索…"
+
+msgid "Select a message"
+msgstr "メッセージを選択"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Send "
+msgstr "送信 "
+
+msgid "Send offstage"
+msgstr "退場させる"
+
+msgid "Sending…"
+msgstr "送信中…"
+
+msgid "Sent."
+msgstr "送信しました。"
+
+msgid "Session"
+msgstr "セッション"
+
+msgid "Session notes"
+msgstr "セッションノート"
+
+msgid "Set My Password →"
+msgstr "パスワードを設定 →"
+
+msgid "Shared"
+msgstr "共有"
+
+msgid "Shared with staff"
+msgstr "スタッフと共有"
+
+msgid "Show"
+msgstr "ショー"
+
+msgid "Show editing is coming. For now the lineup lives here."
+msgstr "ショーの編集は近日公開。いまはラインナップをここで確認できます。"
+
+msgid "Show header"
+msgstr "ヘッダーを表示"
+
+msgid "Show sidebar"
+msgstr "サイドバーを表示"
+
+msgid "Shows & Bookings"
+msgstr "ショー&予約"
+
+msgid "Sign Out"
+msgstr "サインアウト"
+
+msgid "Sign-ups"
+msgstr "申込数"
+
+msgid "Sign-ups are matched to members by their"
+msgstr "申込者は次の項目でメンバーと照合されます:"
+
+msgid "Something went wrong."
+msgstr "何かがうまくいきませんでした。"
+
+msgid "Stage"
+msgstr "ステージ"
+
+msgid "Stage Manager"
+msgstr "ステージマネージャー"
+
+msgid "Stage manager"
+msgstr "ステージマネージャー"
+
+msgid "Start Over"
+msgstr "最初から"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Student"
+msgstr "生徒"
+
+msgid "Student notes"
+msgstr "生徒ノート"
+
+msgid "Subject"
+msgstr "件名"
+
+msgid "Switch Role"
+msgstr "役割を切り替え"
+
+msgid "Switch language"
+msgstr "言語を切り替え"
+
+msgid "Sync failed"
+msgstr "同期に失敗しました"
+
+msgid "Synced"
+msgstr "同期済み"
+
+msgid "TEACHER"
+msgstr "講師"
+
+msgid "TEACHING TOOLS"
+msgstr "指導ツール"
+
+msgid "THE CALLBOARD"
+msgstr "コールボード"
+
+msgid "THE DIRECTIVE COMPOSER"
+msgstr "お知らせ作成"
+
+msgid "THE NUMBERS NEVER LIE."
+msgstr "数字は嘘をつかない。"
+
+msgid "THE STAGE IS QUIET"
+msgstr "ステージは静まり返っています"
+
+msgid "THE STAGE MANAGER MIGHT."
+msgstr "ステージマネージャーは分かりませんが。"
+
+msgid "THIS WEEK"
+msgstr "今週"
+
+msgid "THIS WEEK ON STAGE & IN STUDIO"
+msgstr "今週のステージ&スタジオ"
+
+msgid "TO A NAME OR EMAIL (coming soon — use Broadcast To below)"
+msgstr "名前またはメール宛て(近日公開。下の一斉送信先をお使いください)"
+
+msgid "TODAY"
+msgstr "今日"
+
+msgid "TOKYO COMEDY STORE PRESENTS"
+msgstr "TOKYO COMEDY STORE PRESENTS"
+
+msgid "TOTAL CAPACITY"
+msgstr "総定員"
+
+msgid "TOTAL CLASSES"
+msgstr "クラス総数"
+
+msgid "TOTAL ENROLLED"
+msgstr "総登録数"
+
+msgid "TOTAL SHIFTS"
+msgstr "シフト総数"
+
+msgid "TOTAL SHOWS"
+msgstr "ショー総数"
+
+msgid "TOTAL TAKINGS (¥)"
+msgstr "売上合計(¥)"
+
+msgid "TRANSMISSION LOG"
+msgstr "送信ログ"
+
+msgid "TRANSMIT"
+msgstr "送信"
+
+msgid "Taro Yamada"
+msgstr "山田 太郎"
+
+msgid "Teacher"
+msgstr "講師"
+
+msgid "Teaching Dashboard"
+msgstr "指導ダッシュボード"
+
+msgid "That did not save."
+msgstr "保存できませんでした。"
+
+msgid "That didn’t land"
+msgstr "届きませんでした"
+
+msgid "That link didn’t take. Try again."
+msgstr "紐づけできませんでした。もう一度どうぞ。"
+
+msgid "The crew hasn’t heard that cue yet. Restart the server, then reload this page."
+msgstr "クルーにその合図はまだ届いていません。サーバーを再起動してから、このページを再読み込みしてください。"
+
+msgid "The import fell flat."
+msgstr "取り込みがすべってしまいました。"
+
+msgid "The message bombed"
+msgstr "メッセージがすべりました"
+
+msgid "The network dropped the line. Try again in a moment."
+msgstr "回線が落ちました。少ししてからもう一度どうぞ。"
+
+msgid "The note is blank. Write something first."
+msgstr "ノートが空です。まず何か書いてください。"
+
+msgid "The pool is empty. Add the first prompt and give the ensemble something to play with."
+msgstr "お題プールは空です。最初のお題を足して、アンサンブルに遊び道具を渡しましょう。"
+
+msgid "The prompt pool for Live Challenges. Teachers can pick from it in the Teaching Dashboard."
+msgstr "ライブチャレンジ用のお題プール。講師は指導ダッシュボードから選べます。"
+
+msgid "The reply bombed"
+msgstr "返信がすべりました"
+
+msgid "The stage is dark. No shows booked yet."
+msgstr "ステージは暗転中。ショーはまだ決まっていません。"
+
+msgid "Their sign-ups go back to the review queue. You can link them again any time."
+msgstr "申込は確認待ちに戻ります。いつでも紐づけ直せます。"
+
+msgid "They leave the roster. You can bring them back within 24 hours."
+msgstr "名簿から外れます。24時間以内なら呼び戻せます。"
+
+msgid "This scene doesn't start until you do."
+msgstr "あなたが始めるまで、このシーンは始まりません。"
+
+msgid "This week"
+msgstr "今週"
+
+msgid "Tickets"
+msgstr "チケット"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Top spenders, and who hasn't booked in 60 days."
+msgstr "よく使ってくれる人と、60日来ていない人。"
+
+msgid "Try again."
+msgstr "もう一度どうぞ。"
+
+msgid "Tuesday Night Improv Jam"
+msgstr "火曜ナイト インプロジャム"
+
+msgid "Type a name or email"
+msgstr "名前またはメールを入力"
+
+msgid "Type it in, or pick one below."
+msgstr "入力するか、下から選んでください。"
+
+msgid "Type their Meetup name first."
+msgstr "まずMeetupでの名前を入力してください。"
+
+msgid "UNLINK"
+msgstr "解除"
+
+msgid "UPCOMING"
+msgstr "予定"
+
+msgid "UPDATE PASSWORD"
+msgstr "パスワードを更新"
+
+msgid "Unlink from Meetup?"
+msgstr "Meetupとの紐づけを解除しますか?"
+
+msgid "Update Password"
+msgstr "パスワードを更新"
+
+msgid "Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password (all optional). Older .xls files must be saved as .xlsx first."
+msgstr ".xlsxまたは.csvファイルをアップロード。列:name、email(必須)、identity(student / teacher / stage_manager)、role_type、password(任意)。古い.xlsは先に.xlsxで保存し直してください。"
+
+msgid "Use Meetup’s attendee export (a “Name” column) or one name per line. Used when Meetup doesn’t show names on the public page."
+msgstr "Meetupの参加者エクスポート(「Name」列)か、1行1名のリストを使います。Meetupの公開ページに名前が出ないときの代替手段です。"
+
+msgid "VIP PATRONS & CHURN RISK"
+msgstr "VIPのお客様&離脱リスク"
+
+msgid "VOLUNTEER"
+msgstr "ボランティア"
+
+msgid "VOLUNTEER SHIFTS"
+msgstr "ボランティアシフト"
+
+msgid "View Profile"
+msgstr "プロフィールを見る"
+
+msgid "View all logs →"
+msgstr "すべてのログを見る →"
+
+msgid "View performers"
+msgstr "パフォーマーを見る"
+
+msgid "Visible to student"
+msgstr "生徒に見える"
+
+msgid "Volunteer Shifts"
+msgstr "ボランティアシフト"
+
+msgid "Volunteer Shifts · Improvazilla"
+msgstr "ボランティアシフト · Improvazilla"
+
+msgid "WATCH"
+msgstr "様子見"
+
+msgid "WEEK"
+msgstr "週"
+
+msgid "WEEK ›"
+msgstr "週 ›"
+
+msgid "WHO MIGHT WALK"
+msgstr "辞めそうな人"
+
+msgid "WHO PAID WHAT"
+msgstr "誰がいくら払った"
+
+msgid "WHO'S ON STAGE?"
+msgstr "ステージにいるのは誰?"
+
+msgid "Warm-ups and live challenges live in the Ensemble Room. Go play."
+msgstr "ウォームアップとライブチャレンジはアンサンブルルームにあります。さあ、遊びに行きましょう。"
+
+msgid "Watch"
+msgstr "様子見"
+
+msgid "We need a name and an email to cast someone."
+msgstr "キャスティングには名前とメールが必要です。"
+
+msgid "Week of"
+msgstr "週:"
+
+msgid "What do you want to do today?"
+msgstr "今日は何をしますか?"
+
+msgid "What flopped"
+msgstr "すべったところ"
+
+msgid "What flopped:"
+msgstr "すべったところ:"
+
+msgid "What worked"
+msgstr "うまくいったところ"
+
+msgid "What worked:"
+msgstr "うまくいったところ:"
+
+msgid "Where to point the marketing"
+msgstr "マーケティングの狙い目"
+
+msgid "Who"
+msgstr "誰"
+
+msgid "Who is this?"
+msgstr "どなたですか?"
+
+msgid "Why"
+msgstr "理由"
+
+msgid "Write a prompt first, then save it."
+msgstr "まずお題を書いてから保存してください。"
+
+msgid "Write a reply…"
+msgstr "返信を書く…"
+
+msgid "YES, AND…"
+msgstr "YES, AND…"
+
+msgid "YES-AND POINTS"
+msgstr "YES-ANDポイント"
+
+msgid "Yen in, yen out. Treat these numbers like the party's balance sheet."
+msgstr "入る円、出る円。この数字はパーティーの帳簿だと思ってください。"
+
+msgid "Yes, And"
+msgstr "Yes, And"
+
+msgid "Yes, And…"
+msgstr "Yes, And…"
+
+msgid "Your reflection for this session will be gone for good. The class itself is untouched."
+msgstr "このセッションの振り返りは完全に消えます。クラス自体はそのままです。"
+
+msgid "Your reflection on a class session, and notes on individual students."
+msgstr "クラスセッションの振り返りと、生徒ごとのノート。"
+
+msgid "absent"
+msgstr "欠席"
+
+msgid "ahead by"
+msgstr "前払い"
+
+msgid "class(es) back from the wings"
+msgstr "件のクラスが袖から復帰"
+
+msgid "e.g. \"add a performer\", \"check messages\""
+msgstr "例:「パフォーマーを追加」「メッセージを確認」"
+
+msgid "e.g. Level 2 Improv"
+msgstr "例:レベル2 インプロ"
+
+msgid "e.g. Rehearsal moved to Room B — here we go"
+msgstr "例:リハーサルはB部屋に変更。さあ行こう"
+
+msgid "e.g. Rehearsal room change"
+msgstr "例:リハーサル部屋の変更"
+
+msgid "e.g. Two strangers stuck in an elevator discover they are long-lost siblings"
+msgstr "例:エレベーターに閉じ込められた2人の他人が、生き別れの兄妹だと気づく"
+
+msgid "e.g. Two strangers stuck in an elevator discover they're long-lost siblings"
+msgstr "例:エレベーターに閉じ込められた2人の他人が、生き別れの兄妹だと気づく"
+
+msgid "e.g. paid in cash at the door"
+msgstr "例:当日現金で支払い"
+
+msgid "e.g. room rental, props"
+msgstr "例:部屋代、小道具"
+
+msgid "enrolled"
+msgstr "名登録"
+
+msgid "late"
+msgstr "遅刻"
+
+msgid "owes"
+msgstr "未払い"
+
+msgid "paid"
+msgstr "支払済み"
+
+msgid "present"
+msgstr "出席"
+
+msgid "pts"
+msgstr "pt"
+
+msgid "sessions"
+msgstr "セッション"
+
+msgid "sign-ups back in the review queue."
+msgstr "件の申込を確認待ちに戻しました。"
+
+msgid "sign-ups matched"
+msgstr "件の申込を照合"
+
+msgid "square"
+msgstr "精算済み"
+
+msgid "taro@example.com"
+msgstr "taro@example.com"
+
+msgid "unlinked."
+msgstr "を解除しました。"
+
+msgid "v0.1.0 \"Mainstage\""
+msgstr "v0.1.0 「メインステージ」"
+
+msgid "won"
+msgstr "勝利"
+
+msgid "you@example.com"
+msgstr "you@example.com"
+
+msgid "© 2026 Tokyo Comedy Store · IMPROVAZILLA"
+msgstr "© 2026 Tokyo Comedy Store · IMPROVAZILLA"
+
+msgid "— make it something only you know. Minimum 6 characters."
+msgstr "— あなただけが知っているものに。6文字以上。"
+
+msgid "‹ MONTH"
+msgstr "‹ 月"
+
+msgid "‹ WEEK"
+msgstr "‹ 週"
+
+msgid "← PREV"
+msgstr "← 前へ"
+

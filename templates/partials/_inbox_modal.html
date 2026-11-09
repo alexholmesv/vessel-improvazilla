@@ -27,7 +27,7 @@
                  1-1.07-1.916V6.75"/>
       </svg>
       <span id="inbox-title" style="font-family:var(--im-f-display);font-size:16px;color:white;letter-spacing:.04em;text-transform:uppercase;">
-        Inbox
+        {{ _('Inbox') }}
       </span>
       <span id="inbox-unread-pill" class="px-2 py-0.5"
             style="background:var(--im-red-600);font-family:var(--im-f-mono);font-size:10px;
@@ -39,7 +39,7 @@
               style="width:28px;height:28px;border:1.5px solid rgba(255,255,255,0.25);
                      color:white;background:transparent;transition:background 100ms;cursor:pointer;"
               onmouseover="this.style.background='rgba(255,255,255,0.12)'"
-              onmouseout="this.style.background='transparent'" title="Mark all as read">
+              onmouseout="this.style.background='transparent'" title="{{ _('Mark all as read') }}">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 4.5 4.5L18 6M9.5 16.5 10 16m4.5-10L9 13"/>
         </svg>
@@ -50,7 +50,7 @@
                      color:white;background:transparent;transition:background 100ms;cursor:pointer;
                      font-size:16px;line-height:1;"
               onmouseover="this.style.background='rgba(255,255,255,0.12)'"
-              onmouseout="this.style.background='transparent'" title="New message">
+              onmouseout="this.style.background='transparent'" title="{{ _('New message') }}">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
         </svg>
@@ -87,7 +87,7 @@
                    1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0
                    1-1.07-1.916V6.75"/>
         </svg>
-        No messages yet
+        {{ _('No messages yet') }}
       </div>
       <div id="inbox-items"></div>
     </div>
@@ -100,7 +100,7 @@
            class="flex flex-1 items-center justify-center"
            style="color:var(--im-ink-300);font-family:var(--im-f-mono);font-size:11px;
                   letter-spacing:.08em;text-transform:uppercase;">
-        Select a message
+        {{ _('Select a message') }}
       </div>
 
       <!-- Thread view (hidden until a message is selected) -->
@@ -118,7 +118,7 @@
         <div class="shrink-0 px-5 pb-4 pt-3" style="border-top:1.5px solid var(--im-surface-300);">
           <div class="flex gap-2">
             <textarea id="inbox-reply-input"
-                      placeholder="Write a reply…"
+                      placeholder="{{ _('Write a reply…') }}"
                       rows="2"
                       class="flex-1 px-3 py-2 text-sm resize-none focus:outline-none"
                       style="border:var(--im-bd-thick);background:var(--im-surface-100);color:var(--im-ink-700);
@@ -132,11 +132,11 @@
                            align-self:flex-end;cursor:pointer;"
                     onmouseover="this.style.boxShadow='1px 1px 0 0 var(--im-ink-900)';this.style.transform='translate(2px,2px)'"
                     onmouseout="this.style.boxShadow='3px 3px 0 0 var(--im-ink-900)';this.style.transform=''">
-              Send
+              {{ _('Send') }}
             </button>
           </div>
           <p id="inbox-reply-hint" class="mt-1" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);">
-            Ctrl+Enter to send
+            {{ _('Ctrl+Enter to send') }}
           </p>
         </div>
       </div>
@@ -429,7 +429,7 @@
       .then(function(r){ return r.json(); })
       .then(function(d) {
         input.disabled = false;
-        if (!d.ok) { alert(d.error || 'Failed to send reply.'); return; }
+        if (!d.ok) { imAlert({ title: imT('The reply bombed'), message: d.error || imT('It did not go through. Give it another go.') }); return; }
         if (typeof window.ndCelebrate === 'function') window.ndCelebrate('Reply sent');
         const n = _notifs.find(function(x){ return x.id === _activeId; });
         if (n) {
@@ -438,7 +438,7 @@
           _renderThread(n);
         }
       })
-      .catch(function() { input.disabled = false; alert('Network error — please try again.'); });
+      .catch(function() { input.disabled = false; imAlert({ title: imT('Lost the signal'), message: imT('The network dropped the line. Try again in a moment.') }); });
   };
 
   // Close on Escape
@@ -539,7 +539,7 @@ function sendCompose() {
   const subject = document.getElementById('compose-subject').value.trim();
   const body = document.getElementById('compose-body').value.trim();
   if (!recipient || !subject || !body) {
-    alert('Please fill in all fields.');
+    imAlert({ title: imT('Missing a line'), message: imT('Fill in every field before you send.') });
     return;
   }
   fetch('/api/student/message/send', {
@@ -553,9 +553,9 @@ function sendCompose() {
         if (typeof window.ndCelebrate === 'function') window.ndCelebrate('Message sent');
         inboxBackToList();
       } else {
-        alert(d.error || 'Failed to send message.');
+        imAlert({ title: imT('The message bombed'), message: d.error || imT('It did not go through. Give it another go.') });
       }
     })
-    .catch(function(){ alert('Network error — please try again.'); });
+    .catch(function(){ imAlert({ title: imT('Lost the signal'), message: imT('The network dropped the line. Try again in a moment.') }); });
 }
 </script>

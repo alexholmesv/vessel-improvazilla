@@ -134,7 +134,7 @@
   --im-tilt-1: -0.6deg;   /* resting tilt on buttons/badges/tabs */
   --im-tilt-2: 0.9deg;    /* alternate tilt, e.g. slideover tape */
   --im-ambient: 0 1px 2px rgba(27, 21, 17, .16), 0 10px 24px rgba(27, 21, 17, .14); /* soft blurred lift — the opposite of the old hard-offset rule, used on cards/panels/modals */
-  --im-grain: repeating-linear-gradient(135deg, rgba(27, 21, 17, .045) 0px, rgba(27, 21, 17, .045) 1px, transparent 1px, transparent 7px); /* faint paper texture */
+  --im-grain: none; /* plain backgrounds only (owner, 2026-11-09) */ /* faint paper texture */
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -169,7 +169,7 @@
 
   /* on-gold / on-red stay fixed per the doc — they clear 4.5:1 in both themes */
 
-  --im-grain: repeating-linear-gradient(135deg, rgba(243, 230, 200, .045) 0px, rgba(243, 230, 200, .045) 1px, transparent 1px, transparent 7px);
+  --im-grain: none; /* plain backgrounds only (owner, 2026-11-09) */
 }
 
 /* ─────────────────────────────────────────────────────────────

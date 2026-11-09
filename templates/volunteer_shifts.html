@@ -8,13 +8,13 @@
   behavior, not a stub.
 #}
 {% extends "base.html" %}
-{% block title %}My Volunteer Shifts · Improvazilla{% endblock %}
+{% block title %}{{ _('My Volunteer Shifts · Improvazilla') }}{% endblock %}
 {% block content %}
 <div style="max-width:900px;margin:0 auto;">
-  <h1 class="im-display" style="font-size:26px;margin:0 0 4px;">MY VOLUNTEER SHIFTS</h1>
-  <p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">Assigned by the Stage Manager &mdash; review and respond below. Once accepted, message the Stage Manager to make changes.</p>
+  <h1 class="im-display" style="font-size:26px;margin:0 0 4px;">{{ _('MY VOLUNTEER SHIFTS') }}</h1>
+  <p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('Assigned by the Stage Manager — review and respond below. Once accepted, message the Stage Manager to make changes.') }}</p>
   <div id="im-shifts-list"></div>
-  <div id="im-shifts-empty" class="im-empty" style="display:none;"><p style="margin:0;color:var(--im-ink-500);">No volunteer shifts assigned to you yet.</p></div>
+  <div id="im-shifts-empty" class="im-empty" style="display:none;"><p style="margin:0;color:var(--im-ink-500);">{{ _('No volunteer shifts assigned to you yet.') }}</p></div>
 </div>
 <script>
 const IM_SHOWS = {{ shows_json | safe }};

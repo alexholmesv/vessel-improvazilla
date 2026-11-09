@@ -45,22 +45,23 @@
   <div class="flex items-center justify-between flex-wrap" style="gap: 12px;">
     <div>
       {% if show_roster %}
-      <h1 style="margin:0;font-family:var(--im-f-display);font-size:28px;color:var(--im-ink-900);">PERFORMERS</h1>
+      <h1 style="margin:0;font-family:var(--im-f-display);font-size:28px;color:var(--im-ink-900);">{{ _('PERFORMERS') }}</h1>
       {% else %}
       <h1 style="margin:0;font-family:var(--im-f-display);font-size:32px;color:var(--im-ink-900);">
-        YES, AND&hellip; <span style="color:var(--im-red-600);">IMPROVAZILLA</span>
+        {{ _('YES, AND…') }} <span style="color:var(--im-red-600);">IMPROVAZILLA</span>
       </h1>
       <p class="im-eyebrow" style="margin:4px 0 0;">
-        Tokyo Comedy Store &middot; Stage Manager &middot; {{ today_label | default('') }}
+        Tokyo Comedy Store &middot; {{ _('Stage Manager') }} &middot; {{ today_label | default('') | loc_text }}
       </p>
       {% endif %}
     </div>
     {% if show_roster %}
     <div style="display:flex;gap:10px;">
+      <a class="im-btn-outline" href="/backstage/meetup-aliases" style="text-decoration:none;display:inline-flex;align-items:center;">{{ _('MEETUP ALIASES') }}</a>
       <button class="im-btn-outline" onclick="openModal('modal-import-people')">{{ _('IMPORT') }}</button>
       <a class="im-btn-outline" href="/api/person/export?format=xlsx" style="text-decoration:none;display:inline-flex;align-items:center;" download>{{ _('EXPORT XLSX') }}</a>
       <a class="im-btn-outline" href="/api/person/export?format=csv" style="text-decoration:none;display:inline-flex;align-items:center;" download>{{ _('EXPORT CSV') }}</a>
-      <button id="addPerformerBtn" class="im-btn-primary" onclick="openModal('modal-add-person')">+ ADD PERFORMER</button>
+      <button id="addPerformerBtn" class="im-btn-primary" onclick="openModal('modal-add-person')">{{ _('+ ADD PERFORMER') }}</button>
     </div>
     {% endif %}
   </div>
@@ -68,26 +69,27 @@
   {% if show_roster %}
   {# ── Performers roster table — real users/performers rows ── #}
   <table class="im-table nd-t-roster">
-    <thead><tr><th>Name</th><th>Role</th><th>Classes</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Classes') }}</th><th>{{ _('Paid / owes') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead>
     <tbody>
       {% for u in performers %}
       <tr>
         <td>{{ u.name }}</td>
         <td>
           {% if u.identity == 'stage_manager' %}<span class="im-badge im-badge-red">{{ _('STAGE MANAGER') }}</span>
-          {% elif u.identity == 'teacher' %}<span class="im-badge im-badge-gold">TEACHER</span>
-          {% elif u.is_volunteer %}<span class="im-badge im-badge-surface">VOLUNTEER</span>
-          {% else %}<span class="im-badge im-badge-teal">PERFORMER</span>{% endif %}
+          {% elif u.identity == 'teacher' %}<span class="im-badge im-badge-gold">{{ _('TEACHER') }}</span>
+          {% elif u.is_volunteer %}<span class="im-badge im-badge-surface">{{ _('VOLUNTEER') }}</span>
+          {% else %}<span class="im-badge im-badge-teal">{{ _('PERFORMER') }}</span>{% endif %}
         </td>
         <td>{{ u.enrolled_classes | length }}</td>
+        <td class="im-bal" data-id="{{ u.id }}" style="white-space:nowrap;font-size:13px;">&mdash;</td>
         <td><span class="im-status-dot" style="background:{{ 'var(--im-teal-600,#2E7D6B)' if u.is_active else 'var(--im-ink-300)' }};"></span>{{ 'Active' if u.is_active else 'Inactive' }}</td>
-        <td style="white-space:nowrap;">{% if u.email %}<a href="mailto:{{ u.email }}">Message</a>{% endif %}
+        <td style="white-space:nowrap;">{% if u.email %}<a href="mailto:{{ u.email }}">{{ _('Message') }}</a>{% endif %}
           <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:12px;margin-left:8px;"
                   data-id="{{ u.id }}" data-name="{{ u.name }}" data-identity="{{ u.identity or 'student' }}" data-meetup="{{ u.meetup_name or '' }}"
-                  data-active="{{ 1 if u.is_active else 0 }}" onclick="openEditPerson(this)">EDIT</button></td>
+                  data-active="{{ 1 if u.is_active else 0 }}" onclick="openEditPerson(this)">{{ _('EDIT') }}</button></td>
       </tr>
       {% else %}
-      <tr><td colspan="5"><div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">No performers yet.</p></div></td></tr>
+      <tr><td colspan="6"><div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">{{ _('Nobody on the roster yet. Every ensemble starts with one brave soul.') }}</p></div></td></tr>
       {% endfor %}
     </tbody>
   </table>
@@ -98,7 +100,7 @@
     <div class="im-slideover-inner">
 
       <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
-        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Add Performer</h3>
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">{{ _('Add Performer') }}</h3>
         <button onclick="closeModal('modal-add-person')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
       </div>
 
@@ -111,26 +113,26 @@
              input field") -- wrapping each field-group fixes that without
              touching the wizard's generic, content-agnostic logic. -->
         <div class="im-field">
-          <label class="im-form-label" for="new-person-name">Full Name <span style="color:var(--im-red-600);">*</span></label>
-          <input type="text" id="new-person-name" class="im-input" placeholder="Taro Yamada" required>
+          <label class="im-form-label" for="new-person-name">{{ _('Full Name') }} <span style="color:var(--im-red-600);">*</span></label>
+          <input type="text" id="new-person-name" class="im-input" placeholder="{{ _('Taro Yamada') }}" required>
         </div>
 
         <div class="im-field">
-          <label class="im-form-label" for="new-person-email">Email <span style="color:var(--im-red-600);">*</span></label>
-          <input type="email" id="new-person-email" class="im-input" placeholder="taro@example.com" required>
+          <label class="im-form-label" for="new-person-email">{{ _('Email') }} <span style="color:var(--im-red-600);">*</span></label>
+          <input type="email" id="new-person-email" class="im-input" placeholder="{{ _('taro@example.com') }}" required>
         </div>
 
         <div class="im-field">
-          <label class="im-form-label" for="new-person-password">Password <span style="color:var(--im-ink-300);font-weight:400;">(optional)</span></label>
-          <input type="password" id="new-person-password" class="im-input" placeholder="Initial passphrase">
-          <p style="margin:-8px 0 14px;font-size:12px;color:var(--im-ink-500);">Leave blank to use the vessel's default initial passphrase.</p>
+          <label class="im-form-label" for="new-person-password">{{ _('Password') }} <span style="color:var(--im-ink-300);font-weight:400;">{{ _('(optional)') }}</span></label>
+          <input type="password" id="new-person-password" class="im-input" placeholder="{{ _('Initial passphrase') }}">
+          <p style="margin:-8px 0 14px;font-size:12px;color:var(--im-ink-500);">{{ _('Leave blank to use the vessel\'s default initial passphrase.') }}</p>
         </div>
 
         <div>
-          <label class="im-form-label">Access Level</label>
+          <label class="im-form-label">{{ _('Access Level') }}</label>
           <div style="display:flex;gap:8px;margin-bottom:4px;">
-            <button type="button" id="sys-role-btn-student" onclick="selectSystemRole('student')" class="im-btn-primary" style="flex:1;">Student</button>
-            <button type="button" id="sys-role-btn-teacher" onclick="selectSystemRole('teacher')" class="im-btn-outline" style="flex:1;">Teacher</button>
+            <button type="button" id="sys-role-btn-student" onclick="selectSystemRole('student')" class="im-btn-primary" style="flex:1;">{{ _('Student') }}</button>
+            <button type="button" id="sys-role-btn-teacher" onclick="selectSystemRole('teacher')" class="im-btn-outline" style="flex:1;">{{ _('Teacher') }}</button>
           </div>
           <input type="hidden" id="new-person-role" value="student">
         </div>
@@ -139,7 +141,7 @@
         <div id="fin-section" style="margin-top:16px;">
           <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
             <input type="checkbox" id="new-person-fin" style="width:16px;height:16px;">
-            <span style="font-size:13px;color:var(--im-ink-900);">Can View Finances</span>
+            <span style="font-size:13px;color:var(--im-ink-900);">{{ _('Can View Finances') }}</span>
           </label>
         </div>
         {% endif %}
@@ -148,8 +150,8 @@
       </div>
 
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
-        <button onclick="closeModal('modal-add-person')" class="im-btn-outline" style="flex:1;">Cancel</button>
-        <button onclick="createPerson()" class="im-btn-primary" style="flex:1;">Add Person</button>
+        <button onclick="closeModal('modal-add-person')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
+        <button onclick="createPerson()" class="im-btn-primary" style="flex:1;">{{ _('Add Person') }}</button>
       </div>
 
     </div>
@@ -160,28 +162,28 @@
     <div class="im-slideover-overlay" onclick="closeModal('modal-edit-person')"></div>
     <div class="im-slideover-inner">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
-        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Edit Person</h3>
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">{{ _('Edit Person') }}</h3>
         <button onclick="closeModal('modal-edit-person')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
       </div>
       <div style="flex:1;overflow-y:auto;padding:20px;">
         <input type="hidden" id="edit-person-id">
-        <div class="im-field"><label class="im-form-label" for="edit-person-name">Name</label>
+        <div class="im-field"><label class="im-form-label" for="edit-person-name">{{ _('Name') }}</label>
           <input type="text" id="edit-person-name" class="im-input"></div>
-        <div class="im-field"><label class="im-form-label" for="edit-person-meetup">Meetup name (if different)</label>
-          <input type="text" id="edit-person-meetup" class="im-input" placeholder="Nickname they use on Meetup"></div>
-        <div class="im-field"><label class="im-form-label" for="edit-person-role">Role</label>
+        <div class="im-field"><span class="im-form-label">{{ _('Meetup') }}</span>
+          <div id="edit-person-alias" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;"></div></div>
+        <div class="im-field"><label class="im-form-label" for="edit-person-role">{{ _('Role') }}</label>
           <select id="edit-person-role" class="im-select">
-            <option value="student">Performer</option><option value="teacher">Teacher</option><option value="stage_manager">Stage manager</option>
+            <option value="student">{{ _('Performer') }}</option><option value="teacher">{{ _('Teacher') }}</option><option value="stage_manager">{{ _('Stage manager') }}</option>
           </select></div>
         <div style="margin-top:22px;padding-top:16px;border-top:var(--im-bd);display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" id="edit-person-toggle" onclick="togglePersonActive()" class="im-btn-outline" style="flex:1;">Deactivate</button>
-          <button type="button" onclick="deletePerson()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">Delete</button>
+          <button type="button" id="edit-person-toggle" onclick="togglePersonActive()" class="im-btn-outline" style="flex:1;">{{ _('Deactivate') }}</button>
+          <button type="button" onclick="deletePerson()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">{{ _('Send offstage') }}</button>
         </div>
         <div id="edit-person-status" class="hidden" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--im-red-600);"></div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
-        <button onclick="closeModal('modal-edit-person')" class="im-btn-outline" style="flex:1;">Cancel</button>
-        <button onclick="savePerson()" class="im-btn-primary" style="flex:1;">Save Changes</button>
+        <button onclick="closeModal('modal-edit-person')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
+        <button onclick="savePerson()" class="im-btn-primary" style="flex:1;">{{ _('Save Changes') }}</button>
       </div>
     </div>
   </div>
@@ -252,7 +254,7 @@
       try {
         const res  = await fetch('/api/person/bulk-upload', { method: 'POST', body: fd });
         const data = await res.json().catch(() => ({ ok: false, error: 'Unexpected server response (' + res.status + ').' }));
-        if (!data.ok) { show(data.error || 'Import failed.', false); return; }
+        if (!data.ok) { show(data.error || imT('Import failed.'), false); return; }
         const issues = (data.skipped || []).concat(data.warnings || []);
         show('Imported ' + data.created.length + ' · skipped/flagged ' + issues.length + '.', issues.length === 0);
         issues.forEach(function (s) {
@@ -262,11 +264,11 @@
           list.appendChild(li);
         });
         if (data.created.length) {
-          btn.textContent = 'Done';
+          btn.textContent = imT('Done');
           btn.onclick = function () { location.reload(); };
         }
       } catch (e) {
-        show('Network error — try again.', false);
+        show('Lost the signal. Try again in a moment.', false);
       } finally {
         btn.disabled = false;
       }
@@ -282,7 +284,7 @@
       const status   = document.getElementById('add-person-status');
 
       if (!name || !email) {
-        status.textContent = 'Name and email are both required.';
+        status.textContent = imT('We need a name and an email to cast someone.');
         status.style.color = 'var(--im-red-600)';
         status.classList.remove('hidden');
         return;
@@ -297,7 +299,7 @@
         });
         const data = await res.json();
         if (!data.ok) {
-          status.textContent = data.error || 'Could not add performer.';
+          status.textContent = data.error || imT('Could not add performer.');
           status.style.color = 'var(--im-red-600)';
           status.classList.remove('hidden');
           return;
@@ -320,7 +322,7 @@
         if (typeof ndCelebrateOnReload === 'function') ndCelebrateOnReload('Performer added');
         location.reload();
       } catch (e) {
-        status.textContent = 'Network error — try again.';
+        status.textContent = imT('Lost the signal. Try again in a moment.');
         status.style.color = 'var(--im-red-600)';
         status.classList.remove('hidden');
       }
@@ -334,7 +336,7 @@
        (tickets_sold vs capacity, date vs today) rather than fabricated. ── #}
   <div class="flex items-center justify-between flex-wrap" style="gap:12px;margin-bottom:4px;">
     <div></div>
-    <button class="im-btn-primary" onclick="openModal('modal-add-show')">+ ADD SHOW</button>
+    <button class="im-btn-primary" onclick="openModal('modal-add-show')">{{ _('+ ADD SHOW') }}</button>
   </div>
 
   {# ══ Add Show slide-over (2026-11-08) — converted from the old inline
@@ -345,23 +347,23 @@
     <div class="im-slideover-overlay" onclick="closeModal('modal-add-show')"></div>
     <div class="im-slideover-inner">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
-        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Add Show</h3>
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">{{ _('Add Show') }}</h3>
         <button onclick="closeModal('modal-add-show')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
       </div>
       <div style="flex:1;overflow-y:auto;padding:20px;">
-        <label class="im-form-label" for="sh-title">Title</label>
-        <input id="sh-title" class="im-input" placeholder="Tuesday Night Improv Jam">
-        <label class="im-form-label" for="sh-date">Date</label>
+        <label class="im-form-label" for="sh-title">{{ _('Title') }}</label>
+        <input id="sh-title" class="im-input" placeholder="{{ _('Tuesday Night Improv Jam') }}">
+        <label class="im-form-label" for="sh-date">{{ _('Date') }}</label>
         <input id="sh-date" type="date" class="im-input">
-        <label class="im-form-label" for="sh-time">Time</label>
+        <label class="im-form-label" for="sh-time">{{ _('Time') }}</label>
         <input id="sh-time" type="time" class="im-input">
-        <label class="im-form-label" for="sh-cap">Capacity</label>
+        <label class="im-form-label" for="sh-cap">{{ _('Capacity') }}</label>
         <input id="sh-cap" type="number" min="0" class="im-input" placeholder="0">
         <div id="im-show-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
-        <button onclick="closeModal('modal-add-show')" class="im-btn-outline" style="flex:1;">Cancel</button>
-        <button onclick="imShowCreate()" class="im-btn-primary" style="flex:1;">Save Show</button>
+        <button onclick="closeModal('modal-add-show')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
+        <button onclick="imShowCreate()" class="im-btn-primary" style="flex:1;">{{ _('Save Show') }}</button>
       </div>
     </div>
   </div>
@@ -369,21 +371,21 @@
   {% set _total_shows = shows | length %}
   <section class="im-statgrid" style="margin-bottom:20px;">
     <div class="im-statcard">
-      <p class="im-stat-label">TOTAL SHOWS</p>
+      <p class="im-stat-label">{{ _('TOTAL SHOWS') }}</p>
       <p class="im-stat-value">{{ _total_shows }}</p>
     </div>
     <div class="im-statcard">
-      <p class="im-stat-label">SEATS SOLD</p>
+      <p class="im-stat-label">{{ _('SEATS SOLD') }}</p>
       <p class="im-stat-value" style="color:var(--im-red-600);">{{ shows | map(attribute='tickets_sold') | select | sum }}</p>
     </div>
     <div class="im-statcard">
-      <p class="im-stat-label">TOTAL CAPACITY</p>
+      <p class="im-stat-label">{{ _('TOTAL CAPACITY') }}</p>
       <p class="im-stat-value">{{ shows | map(attribute='capacity') | select | sum }}</p>
     </div>
   </section>
 
   {% if not shows %}
-  <div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">No shows booked yet.</p></div>
+  <div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">{{ _('The stage is dark. No shows booked yet.') }}</p></div>
   {% else %}
   <div style="display:flex;flex-direction:column;gap:12px;">
     {% for show in shows %}
@@ -393,11 +395,11 @@
         <div style="font-size:13px;color:var(--im-ink-500);">{{ show.day }}{% if show.date %} &middot; {{ show.date }}{% endif %}{% if show.time %} &middot; {{ show.time }}{% endif %}</div>
       </div>
       {% if show.capacity and show.tickets_sold >= show.capacity %}
-      <span class="im-badge" style="background:var(--im-red-600);color:var(--im-on-red);">SOLD OUT</span>
+      <span class="im-badge" style="background:var(--im-red-600);color:var(--im-on-red);">{{ _('SOLD OUT') }}</span>
       {% else %}
       <span class="im-badge im-badge-teal">{{ show.tickets_sold | default(0) }}{% if show.capacity %}/{{ show.capacity }}{% endif %} SOLD</span>
       {% endif %}
-      <button class="im-btn-outline" disabled title="Full show-edit screen isn't built yet — this just lists real shows.">EDIT</button>
+      <button class="im-btn-outline" disabled title="{{ _('Show editing is coming. For now the lineup lives here.') }}">{{ _('EDIT') }}</button>
     </div>
     {% endfor %}
   </div>
@@ -408,8 +410,8 @@
     const status = document.getElementById('im-show-status');
     const title = document.getElementById('sh-title').value.trim();
     status.classList.remove('hidden');
-    if (!title) { status.textContent = 'Title is required.'; status.style.color = 'var(--im-red-600)'; return; }
-    status.textContent = 'Saving…'; status.style.color = 'var(--im-ink-500)';
+    if (!title) { status.textContent = imT('Every show needs a title.'); status.style.color = 'var(--im-red-600)'; return; }
+    status.textContent = imT('Saving…'); status.style.color = 'var(--im-ink-500)';
     try {
       const res = await fetch('/api/show/create', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -422,9 +424,9 @@
       });
       const data = await res.json();
       if (data.ok) { location.reload(); }
-      else { status.textContent = data.error || 'Could not save show.'; status.style.color = 'var(--im-red-600)'; }
+      else { status.textContent = data.error || imT('Could not save show.'); status.style.color = 'var(--im-red-600)'; }
     } catch (e) {
-      status.textContent = 'Network error — try again.'; status.style.color = 'var(--im-red-600)';
+      status.textContent = imT('Lost the signal. Try again in a moment.'); status.style.color = 'var(--im-red-600)';
     }
   }
   </script>
@@ -440,31 +442,31 @@
        Improvazilla's own routes/modals rather than BigYes's. ══ #}
   <div id="im-nd-action-box">
     <div class="im-nd-modal-card" style="max-width:640px;">
-      <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">What do you want to do today?</div>
-      <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">Type it in, or pick one below.</div>
+      <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">{{ _('What do you want to do today?') }}</div>
+      <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">{{ _('Type it in, or pick one below.') }}</div>
 
       <form id="im-nd-action-form" onsubmit="return imNdActionSubmit(event)" style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
         <input id="im-nd-action-input" type="text" autocomplete="off"
-               placeholder="e.g. &quot;add a performer&quot;, &quot;check messages&quot;"
+               placeholder="{{ _('e.g. "add a performer", "check messages"') }}"
                class="im-input" style="flex:1;min-width:220px;height:50px;margin-bottom:0;font-size:16px;">
-        <button type="submit" class="im-btn-primary" style="height:50px;padding:0 28px;">Go</button>
+        <button type="submit" class="im-btn-primary" style="height:50px;padding:0 28px;">{{ _('Go') }}</button>
       </form>
 
       <div style="margin-bottom:20px;">
-        <p class="im-eyebrow" style="margin:0 0 10px;">Or try one of these</p>
+        <p class="im-eyebrow" style="margin:0 0 10px;">{{ _('Or try one of these') }}</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;" id="im-nd-action-examples">
-          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_performer')">Add a performer</button>
-          <button type="button" class="im-btn-outline" onclick="imNdActionRun('view_performers')">View performers</button>
-          <button type="button" class="im-btn-outline" onclick="imNdActionRun('messages')">Check your messages</button>
-          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_class')">Add a class</button>
-          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_show')">Add a show</button>
-          <button type="button" class="im-btn-outline" onclick="imNdActionRun('edit_profile')">Edit your profile</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_performer')">{{ _('Add a performer') }}</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('view_performers')">{{ _('View performers') }}</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('messages')">{{ _('Check your messages') }}</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_class')">{{ _('Add a class') }}</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('add_show')">{{ _('Add a show') }}</button>
+          <button type="button" class="im-btn-outline" onclick="imNdActionRun('edit_profile')">{{ _('Edit your profile') }}</button>
         </div>
       </div>
 
       <div id="im-nd-action-result" class="hidden" style="border:var(--im-bd-thick);background:var(--im-surface-100);padding:16px 18px;text-align:left;max-width:560px;margin:0 auto 18px;"></div>
       <div id="im-nd-start-over-wrap">
-        <button type="button" onclick="imNdReset()" class="im-btn-outline" style="font-size:12px;">Start Over</button>
+        <button type="button" onclick="imNdReset()" class="im-btn-outline" style="font-size:12px;">{{ _('Start Over') }}</button>
       </div>
     </div>
   </div>
@@ -611,33 +613,33 @@
   </script>
   {% else %}
   {# ── Stage Manager Dashboard ── #}
-  <section aria-label="Overview stats" class="im-statgrid">
+  <section aria-label="{{ _('Overview stats') }}" class="im-statgrid">
     <div class="im-statcard">
-      <p class="im-stat-label">ACTIVE CLASSES</p>
+      <p class="im-stat-label">{{ _('ACTIVE CLASSES') }}</p>
       <p class="im-stat-value im-accent">{{ classes | selectattr('is_active') | list | length }}</p>
     </div>
     <div class="im-statcard">
-      <p class="im-stat-label">PERFORMERS</p>
+      <p class="im-stat-label">{{ _('PERFORMERS') }}</p>
       <p class="im-stat-value">{{ (student_count | default(0)) + (teacher_count | default(0)) }}</p>
     </div>
     <div class="im-statcard">
-      <p class="im-stat-label">SHOWS BOOKED</p>
+      <p class="im-stat-label">{{ _('SHOWS BOOKED') }}</p>
       <p class="im-stat-value">{{ this_week_shows | default([]) | length }}</p>
     </div>
     <div class="im-statcard">
-      <p class="im-stat-label">SESSIONS THIS WEEK</p>
+      <p class="im-stat-label">{{ _('SESSIONS THIS WEEK') }}</p>
       <p class="im-stat-value im-accent">{{ week_sessions | default([]) | length }}</p>
     </div>
   </section>
 
-  <section aria-label="This week">
+  <section aria-label="{{ _('This week') }}">
     <h2 style="margin:0 0 12px;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">
-      THIS WEEK ON STAGE &amp; IN STUDIO
+      {{ _('THIS WEEK ON STAGE & IN STUDIO') }}
     </h2>
     <div class="im-weekstrip">
       {% for day in week_days | default([]) %}
       <div class="im-daycell {{ 'im-today' if day.is_today else '' }}">
-        <div class="im-day-label">{{ day.short | upper }} {{ day.date }}</div>
+        <div class="im-day-label">{{ (day.short | upper ~ ' ' ~ day.date) | loc_text }}</div>
         {% for s in week_sessions | default([]) if s.day == day.short %}
         <div class="im-classchip">{{ s.title }} &middot; {{ s.time }}</div>
         {% endfor %}
@@ -646,26 +648,26 @@
     </div>
   </section>
 
-  <section aria-label="Overview panels" class="grid" style="grid-template-columns:1fr 1fr;gap:16px;">
+  <section aria-label="{{ _('Overview panels') }}" class="grid" style="grid-template-columns:1fr 1fr;gap:16px;">
     <div class="im-panel">
-      <p class="im-eyebrow" style="margin:0;">SHOWS THIS WEEK</p>
+      <p class="im-eyebrow" style="margin:0;">{{ _('SHOWS THIS WEEK') }}</p>
       {% if this_week_shows %}
       {% for s in this_week_shows %}
       <h3 style="margin:8px 0 2px;font-family:var(--im-f-display);font-size:18px;color:var(--im-ink-900);">{{ s.title | default(s.name) }}</h3>
       <p style="margin:0 0 8px;font-size:13px;color:var(--im-ink-500);">{{ s.date }}</p>
       {% endfor %}
       {% else %}
-      <h3 style="margin:8px 0;font-family:var(--im-f-display);font-size:22px;color:var(--im-ink-900);">NONE BOOKED</h3>
-      <p style="margin:0;font-size:14px;color:var(--im-ink-700);">No shows booked for this week yet.</p>
+      <h3 style="margin:8px 0;font-family:var(--im-f-display);font-size:22px;color:var(--im-ink-900);">{{ _('NONE BOOKED') }}</h3>
+      <p style="margin:0;font-size:14px;color:var(--im-ink-700);">{{ _('A dark week: nothing on the stage.') }}</p>
       {% endif %}
     </div>
     <div class="im-panel">
-      <p class="im-eyebrow" style="margin:0;">TEACHING TOOLS</p>
-      <h3 style="margin:8px 0;font-family:var(--im-f-display);font-size:22px;color:var(--im-ink-900);">ACTIVITY BOX &amp; LIVE CHALLENGE</h3>
+      <p class="im-eyebrow" style="margin:0;">{{ _('TEACHING TOOLS') }}</p>
+      <h3 style="margin:8px 0;font-family:var(--im-f-display);font-size:22px;color:var(--im-ink-900);">{{ _('ACTIVITY BOX & LIVE CHALLENGE') }}</h3>
       <p style="margin:0 0 12px;font-size:14px;color:var(--im-ink-700);">
-        Warm-ups and challenge deployment live on the Ensemble Room page.
+        {{ _('Warm-ups and live challenges live in the Ensemble Room. Go play.') }}
       </p>
-      <a class="im-btn-primary" href="/ensemble-room" style="text-decoration:none;display:inline-block;">GO TO ENSEMBLE ROOM</a>
+      <a class="im-btn-primary" href="/ensemble-room" style="text-decoration:none;display:inline-block;">{{ _('GO TO ENSEMBLE ROOM') }}</a>
     </div>
   </section>
   {% endif %}
@@ -673,12 +675,33 @@
 
 </div>
   <script>
-    let _personActive = true;
+    let _personActive = true, _personAlias = '';
+    function renderPersonAlias() {
+      const box = document.getElementById('edit-person-alias'); box.textContent = '';
+      if (_personAlias) {
+        const t = document.createElement('span'); t.textContent = imT('Linked as') + ' “' + _personAlias + '”'; box.appendChild(t);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline'; b.style.cssText = 'padding:4px 10px;font-size:12px;'; b.textContent = imT('UNLINK');
+        b.addEventListener('click', unlinkPersonAlias); box.appendChild(b);
+      } else {
+        const t = document.createElement('span'); t.style.color = 'var(--im-ink-500)'; t.textContent = imT('Not linked to a Meetup name.'); box.appendChild(t);
+      }
+      const a = document.createElement('a'); a.className = 'im-btn-outline'; a.style.cssText = 'padding:4px 10px;font-size:12px;text-decoration:none;';
+      a.href = '/backstage/meetup-aliases?person=' + encodeURIComponent(document.getElementById('edit-person-id').value);
+      a.textContent = _personAlias ? imT('MANAGE') : imT('LINK…'); box.appendChild(a);
+    }
+    async function unlinkPersonAlias() {
+      const id = document.getElementById('edit-person-id').value;
+      if (!await imConfirm({ title: imT('Unlink from Meetup?'), message: imT('Their sign-ups go back to the review queue. You can link them again any time.'), okLabel: imT('UNLINK'), cancelLabel: imT('Keep it') })) return;
+      if (await _personPost('/api/person/meetup-name', { person_id: id, meetup_name: '' })) {
+        _personAlias = ''; renderPersonAlias();
+        const b = document.querySelector('button[data-id="' + id + '"]'); if (b) b.dataset.meetup = '';
+      }
+    }
     function openEditPerson(btn) {
       document.getElementById('edit-person-id').value = btn.dataset.id;
       document.getElementById('edit-person-name').value = btn.dataset.name;
       document.getElementById('edit-person-role').value = btn.dataset.identity;
-      document.getElementById('edit-person-meetup').value = btn.dataset.meetup || '';
+      _personAlias = btn.dataset.meetup || ''; renderPersonAlias();
       _personActive = btn.dataset.active === '1';
       document.getElementById('edit-person-toggle').textContent = _personActive ? 'Deactivate' : 'Reactivate';
       document.getElementById('edit-person-status').classList.add('hidden');
@@ -689,17 +712,16 @@
       try {
         const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
         const data = await res.json();
-        if (!data.ok) { st.textContent = data.error || 'Action failed.'; st.classList.remove('hidden'); return false; }
+        if (!data.ok) { st.textContent = data.error || imT('Action failed.'); st.classList.remove('hidden'); return false; }
         return true;
-      } catch (e) { st.textContent = 'Network error — try again.'; st.classList.remove('hidden'); return false; }
+      } catch (e) { st.textContent = imT('Lost the signal. Try again in a moment.'); st.classList.remove('hidden'); return false; }
     }
     async function savePerson() {
       const id = document.getElementById('edit-person-id').value;
       const name = document.getElementById('edit-person-name').value.trim();
       const st = document.getElementById('edit-person-status');
-      if (!name) { st.textContent = 'Name cannot be blank.'; st.classList.remove('hidden'); return; }
+      if (!name) { st.textContent = imT('Give them a name first.'); st.classList.remove('hidden'); return; }
       if (!await _personPost('/api/person/update-details', { person_id: id, name: name })) return;
-      if (!await _personPost('/api/person/meetup-name', { person_id: id, meetup_name: document.getElementById('edit-person-meetup').value })) return;
       if (!await _personPost('/api/person/set-role', { person_id: id, identity: document.getElementById('edit-person-role').value })) return;
       location.reload();
     }
@@ -710,8 +732,32 @@
     async function deletePerson() {
       const id = document.getElementById('edit-person-id').value;
       const name = document.getElementById('edit-person-name').value;
-      if (!confirm('Delete ' + name + '? They can be restored for 24 hours.')) return;
+      if (!await imConfirm({ title: imT('Send ') + name + ' offstage?', message: imT('They leave the roster. You can bring them back within 24 hours.'), okLabel: imT('Send offstage'), cancelLabel: imT('Keep them'), danger: true })) return;
       if (await _personPost('/api/person/delete', { person_id: id })) location.reload();
     }
+
+    // Paid / owes per performer (finance access only; other roles just keep the dash).
+    (async function imLoadBalances() {
+      const cells = document.querySelectorAll('.im-bal');
+      if (!cells.length) return;
+      try {
+        const res = await fetch('/api/backstage/balances');
+        if (!res.ok) { cells.forEach(c => c.closest('table').querySelectorAll('th:nth-child(4), td:nth-child(4)').forEach(x => x.style.display = 'none')); return; }
+        const data = await res.json();
+        cells.forEach(c => {
+          const b = (data.balances || {})[c.dataset.id];
+          if (!b) return;
+          const yen = n => '¥' + Math.round(Math.abs(n)).toLocaleString();
+          c.textContent = '';
+          const paid = document.createElement('span'); paid.textContent = yen(b.paid) + ' ' + imT('paid');
+          c.appendChild(paid);
+          if (Math.round(b.balance) > 0) {
+            const owe = document.createElement('div'); owe.style.cssText = 'color:var(--im-red-600);font-weight:600;'; owe.textContent = imT('owes') + ' ' + yen(b.balance); c.appendChild(owe);
+          } else if (Math.round(b.balance) < 0) {
+            const cr = document.createElement('div'); cr.style.cssText = 'color:var(--im-teal-600);'; cr.textContent = imT('ahead by') + ' ' + yen(b.balance); c.appendChild(cr);
+          }
+        });
+      } catch (e) { /* leave dashes */ }
+    })();
   </script>
 {% endblock %}

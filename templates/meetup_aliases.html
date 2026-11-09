@@ -1,0 +1,145 @@
+{#
+  meetup_aliases.html — Improvazilla "Meetup aliases": who is who on Meetup (admin only).
+  Route: vessel_engine/routes/meetup_signups.py::meetup_aliases_page(); data from GET /api/backstage/meetup-aliases.
+  Link = type their Meetup name; Unlink = clear it (their sign-ups go back to the review queue).
+#}
+{% extends "base.html" %}
+{% block title %}{{ _('Improvazilla — Meetup Aliases') }}{% endblock %}
+{% block content %}
+<h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('MEETUP ALIASES') }}</h1>
+<p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync.') }}</p>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+  <input id="al-search" type="search" class="im-input" style="max-width:280px;" placeholder="{{ _('Search by name…') }}" oninput="alRender()">
+  <select id="al-filter" class="im-select" style="max-width:200px;" onchange="alRender()">
+    <option value="all">{{ _('Everyone') }}</option><option value="linked">{{ _('Linked') }}</option><option value="unlinked">{{ _('Not linked') }}</option>
+  </select>
+</div>
+<p id="al-status" style="margin:0 0 10px;font-size:13px;font-weight:600;"></p>
+
+<table class="im-table">
+  <thead><tr><th>{{ _('Performer') }}</th><th>{{ _('Linked as') }}</th><th>{{ _('Sign-ups') }}</th><th></th></tr></thead>
+  <tbody id="al-body"></tbody>
+</table>
+
+<h2 class="im-display" style="font-size:20px;margin:28px 0 4px;">{{ _('SIGN-UPS NOBODY CLAIMED') }}</h2>
+<p style="margin:0 0 10px;font-size:12px;color:var(--im-ink-500);">{{ _('Pick the performer once and every session with that name is linked and remembered.') }}</p>
+<div id="al-unmatched"></div>
+
+<script>
+let alData = { people: [], unmatched: [] };
+const alWant = new URLSearchParams(location.search).get('person') || '';
+
+function alStatus(msg, ok) {
+  const el = document.getElementById('al-status');
+  el.textContent = msg || ''; el.style.color = ok ? 'var(--im-teal-600)' : 'var(--im-red-600)';
+}
+async function alPost(url, body) {
+  try {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.status === 404) { alStatus(imT('The crew hasn’t heard that cue yet. Restart the server, then reload this page.'), false); return null; }
+    return await res.json();
+  } catch (e) { alStatus(imT('Lost the signal. Try again in a moment.'), false); return null; }
+}
+async function alLoad() {
+  let data;
+  try {
+    const res = await fetch('/api/backstage/meetup-aliases');
+    if (res.status === 404) { alStatus(imT('The crew hasn’t heard that cue yet. Restart the server, then reload this page.'), false); return; }
+    data = await res.json();
+  } catch (e) { alStatus(imT('Lost the signal. Try again in a moment.'), false); return; }
+  if (!data.ok) { alStatus(data.error || imT('Something went wrong.'), false); return; }
+  alData = data; alRender();
+}
+function alCell(text, style) { const td = document.createElement('td'); if (style) td.style.cssText = style; td.textContent = text; return td; }
+function alRender() {
+  const q = document.getElementById('al-search').value.trim().toLowerCase();
+  const f = document.getElementById('al-filter').value;
+  const body = document.getElementById('al-body'); body.textContent = '';
+  const people = alData.people.filter(p => (!q || p.name.toLowerCase().includes(q) || (p.alias || '').toLowerCase().includes(q))
+    && (f === 'all' || (f === 'linked') === !!p.alias));
+  people.forEach(p => {
+    const tr = document.createElement('tr');
+    if (p.id === alWant) tr.style.background = 'var(--im-gold-300, #F2C869)';
+    tr.appendChild(alCell(p.name));
+    const act = document.createElement('td'); act.style.whiteSpace = 'nowrap';
+    if (p.alias) {
+      tr.appendChild(alCell('“' + p.alias + '”'));
+      tr.appendChild(alCell(String(p.signups)));
+      const un = document.createElement('button'); un.type = 'button'; un.className = 'im-btn-outline'; un.style.cssText = 'padding:4px 10px;font-size:12px;'; un.textContent = imT('UNLINK');
+      un.addEventListener('click', () => alUnlink(p));
+      const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'im-btn-outline'; ed.style.cssText = 'padding:4px 10px;font-size:12px;margin-left:6px;'; ed.textContent = imT('CHANGE');
+      ed.addEventListener('click', () => alLinkRow(p, tr));
+      act.appendChild(un); act.appendChild(ed);
+    } else {
+      tr.appendChild(alCell(imT('Not linked'), 'color:var(--im-ink-500);'));
+      tr.appendChild(alCell(String(p.signups)));
+      const ln = document.createElement('button'); ln.type = 'button'; ln.className = 'im-btn-primary'; ln.style.cssText = 'padding:4px 12px;font-size:12px;'; ln.textContent = imT('LINK');
+      ln.addEventListener('click', () => alLinkRow(p, tr));
+      act.appendChild(ln);
+    }
+    tr.appendChild(act); body.appendChild(tr);
+    if (p.id === alWant && !body.dataset.scrolled) { body.dataset.scrolled = '1'; setTimeout(() => tr.scrollIntoView({ block: 'center' }), 0); }
+  });
+  if (!people.length) {
+    const tr = document.createElement('tr'); const td = alCell(imT('Nobody matches that.'), 'text-align:center;color:var(--im-ink-300);'); td.colSpan = 4; tr.appendChild(td); body.appendChild(tr);
+  }
+  const box = document.getElementById('al-unmatched'); box.textContent = '';
+  const seen = new Set();
+  alData.unmatched.forEach(u => {
+    if (seen.has(u.name_key)) return; seen.add(u.name_key);
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid rgba(27,21,17,.15);';
+    const label = document.createElement('span'); label.style.cssText = 'flex:1;min-width:180px;font-size:14px;';
+    label.textContent = u.meetup_name + ' · ' + u.class_name + ' · ' + u.session_date;
+    const sel = document.createElement('select'); sel.className = 'im-select'; sel.style.maxWidth = '220px';
+    const blank = document.createElement('option'); blank.value = ''; blank.textContent = imT('Who is this?'); sel.appendChild(blank);
+    alData.people.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name; sel.appendChild(o); });
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'im-btn-outline'; btn.textContent = imT('LINK');
+    btn.addEventListener('click', async () => {
+      if (!sel.value) { alStatus(imT('Pick who this is first.'), false); return; }
+      const r = await alPost('/api/backstage/rsvp-link', { attendee_id: u.id, client_id: sel.value });
+      if (!r) return;
+      if (!r.ok) { alStatus(r.error || imT('That link didn’t take. Try again.'), false); return; }
+      alStatus(imT('Matched. Nice work.'), true); alLoad();
+    });
+    row.appendChild(label); row.appendChild(sel); row.appendChild(btn); box.appendChild(row);
+  });
+  if (!seen.size) {
+    const p = document.createElement('p'); p.style.cssText = 'margin:0;font-size:13px;color:var(--im-ink-500);';
+    p.textContent = imT('Everyone who signed up is matched to a member. Clean scene.'); box.appendChild(p);
+  }
+}
+function alLinkRow(p, tr) {
+  // Turn the row into an inline editor: type their Meetup name, SAVE.
+  tr.textContent = '';
+  tr.appendChild(alCell(p.name));
+  const td = document.createElement('td'); td.colSpan = 2;
+  const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'im-input'; inp.value = p.alias || '';
+  inp.placeholder = imT('Nickname they use on Meetup'); inp.maxLength = 80;
+  td.appendChild(inp); tr.appendChild(td);
+  const act = document.createElement('td'); act.style.whiteSpace = 'nowrap';
+  const save = document.createElement('button'); save.type = 'button'; save.className = 'im-btn-primary'; save.style.cssText = 'padding:4px 12px;font-size:12px;'; save.textContent = imT('SAVE');
+  const no = document.createElement('button'); no.type = 'button'; no.className = 'im-btn-outline'; no.style.cssText = 'padding:4px 10px;font-size:12px;margin-left:6px;'; no.textContent = imT('NEVER MIND');
+  save.addEventListener('click', async () => {
+    const alias = inp.value.trim();
+    if (!alias) { alStatus(imT('Type their Meetup name first.'), false); return; }
+    const r = await alPost('/api/person/meetup-name', { person_id: p.id, meetup_name: alias });
+    if (!r) return;
+    if (!r.ok) { alStatus(r.error || imT('Could not save.'), false); return; }
+    alStatus(p.name + ' → “' + alias + '”' + (r.matched ? ' · ' + r.matched + ' ' + imT('sign-ups matched') : ''), true); alLoad();
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') save.click(); if (e.key === 'Escape') alRender(); });
+  no.addEventListener('click', alRender);
+  act.appendChild(save); act.appendChild(no); tr.appendChild(act); inp.focus();
+}
+async function alUnlink(p) {
+  if (!await imConfirm({ title: imT('Unlink from Meetup?'), message: p.name + ': ' + imT('Their sign-ups go back to the review queue. You can link them again any time.'), okLabel: imT('UNLINK'), cancelLabel: imT('Keep it') })) return;
+  const r = await alPost('/api/person/meetup-name', { person_id: p.id, meetup_name: '' });
+  if (!r) return;
+  if (!r.ok) { alStatus(r.error || imT('Could not save.'), false); return; }
+  alStatus(p.name + ' ' + imT('unlinked.') + (r.detached ? ' ' + r.detached + ' ' + imT('sign-ups back in the review queue.') : ''), true); alLoad();
+}
+alLoad();
+</script>
+{% endblock %}

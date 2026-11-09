@@ -1,0 +1,1705 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-09 04:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid " View on Meetup"
+msgstr ""
+
+msgid "(optional)"
+msgstr ""
+
+msgid ""
+"(set it in Performers → Edit) or full name. Anyone we can’t match appears"
+" here: pick the member once and every session is linked and remembered."
+msgstr ""
+
+msgid "+ ADD CLASS"
+msgstr ""
+
+msgid "+ ADD PERFORMER"
+msgstr ""
+
+msgid "+ ADD PROMPT"
+msgstr ""
+
+msgid "+ ADD SHOW"
+msgstr ""
+
+msgid ".csv"
+msgstr ""
+
+msgid ""
+"= class note: other staff can read it; student note: the student can read"
+" it too."
+msgstr ""
+
+msgid "= only you (and stage managers)."
+msgstr ""
+
+msgid "A calmer stage — flip it off to go back to the full dashboard."
+msgstr ""
+
+msgid "A dark week: nothing on the stage."
+msgstr ""
+
+msgid "ACCOUNT + CONFIG"
+msgstr ""
+
+msgid "ACHIEVEMENTS"
+msgstr ""
+
+msgid "ACTIVE"
+msgstr ""
+
+msgid "ACTIVE CLASSES"
+msgstr ""
+
+msgid "ACTIVITY BOX & LIVE CHALLENGE"
+msgstr ""
+
+msgid "ACTIVITY BOX ·"
+msgstr ""
+
+msgid "ACTIVITY LOG"
+msgstr ""
+
+msgid "ADD NOTE"
+msgstr ""
+
+msgid "ALL CLASSES"
+msgstr ""
+
+msgid "AMOUNT (¥)"
+msgstr ""
+
+msgid "ATTENDANCE"
+msgstr ""
+
+msgid "ATTENDANCE RATE"
+msgstr ""
+
+msgid "AVATAR"
+msgstr ""
+
+msgid "Access Level"
+msgstr ""
+
+msgid "Account + Config"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Action failed."
+msgstr ""
+
+msgid "Activities / exercises used"
+msgstr ""
+
+msgid "Activities:"
+msgstr ""
+
+msgid "Activity Log"
+msgstr ""
+
+msgid "Add Class"
+msgstr ""
+
+msgid "Add Performer"
+msgstr ""
+
+msgid "Add Person"
+msgstr ""
+
+msgid "Add Prompt"
+msgstr ""
+
+msgid "Add Show"
+msgstr ""
+
+msgid "Add a class"
+msgstr ""
+
+msgid "Add a performer"
+msgstr ""
+
+msgid "Add a show"
+msgstr ""
+
+msgid "All Instructors"
+msgstr ""
+
+msgid "All Members"
+msgstr ""
+
+msgid "All Students"
+msgstr ""
+
+msgid "All roles"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid ""
+"Assigned by the Stage Manager — review and respond below. Once accepted, "
+"message the Stage Manager to make changes."
+msgstr ""
+
+msgid "Attendance, session notes, and per-student notes — in one place."
+msgstr ""
+
+msgid "Attendees"
+msgstr ""
+
+msgid "Avatar"
+msgstr ""
+
+msgid "BALANCE"
+msgstr ""
+
+msgid "BIO"
+msgstr ""
+
+msgid "BROADCAST TO"
+msgstr ""
+
+msgid "Backstage"
+msgstr ""
+
+msgid "Balance"
+msgstr ""
+
+msgid "Before you step on stage, you need to set your own password."
+msgstr ""
+
+msgid "Bio"
+msgstr ""
+
+msgid ""
+"Blank passwords use the vessel default initial passphrase; everyone must "
+"change it at first login. Emails that already exist are skipped."
+msgstr ""
+
+msgid ""
+"Break the news to everyone at once — one message, every inbox it needs, "
+"simultaneously."
+msgstr ""
+
+msgid "CANCELLED"
+msgstr ""
+
+msgid "CHALLENGES"
+msgstr ""
+
+msgid "CHANGE"
+msgstr ""
+
+msgid "CHANGE PASSWORD"
+msgstr ""
+
+msgid "CLASS"
+msgstr ""
+
+msgid "CLASS CONFIRMED"
+msgstr ""
+
+msgid "CLASS EXPENSES (¥)"
+msgstr ""
+
+msgid "CLASS NOTES"
+msgstr ""
+
+msgid "CLASS REPORTS"
+msgstr ""
+
+msgid "CLASSES & COHORTS"
+msgstr ""
+
+msgid "COMPED"
+msgstr ""
+
+msgid "CONFIRM NEW PASSWORD"
+msgstr ""
+
+msgid "CONFIRMATION PENDING"
+msgstr ""
+
+msgid "CONFIRMED"
+msgstr ""
+
+msgid "CURRENT PASSWORD"
+msgstr ""
+
+msgid "CUT"
+msgstr ""
+
+msgid "Callboard"
+msgstr ""
+
+msgid "Calmer visuals, step-by-step forms"
+msgstr ""
+
+msgid "Can View Finances"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Capacity"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Change Password"
+msgstr ""
+
+msgid "Check your messages"
+msgstr ""
+
+msgid "Class"
+msgstr ""
+
+msgid "Class Name"
+msgstr ""
+
+msgid "Class Reports"
+msgstr ""
+
+msgid "Class notes"
+msgstr ""
+
+msgid "Class reflection"
+msgstr ""
+
+msgid "Classes"
+msgstr ""
+
+msgid "Classes & Cohorts"
+msgstr ""
+
+msgid "Classes & Cohorts · Improvazilla"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Collected"
+msgstr ""
+
+msgid "Collected so far:"
+msgstr ""
+
+msgid "Comped (free session)"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Confirm New Password"
+msgstr ""
+
+msgid "Confirm Password"
+msgstr ""
+
+msgid "Cost-to-stage versus box office, per production."
+msgstr ""
+
+msgid "Could not add class."
+msgstr ""
+
+msgid "Could not add performer."
+msgstr ""
+
+msgid "Could not delete."
+msgstr ""
+
+msgid "Could not deploy (is the challenges module on for this vessel?)."
+msgstr ""
+
+msgid "Could not load notes."
+msgstr ""
+
+msgid "Could not save attendance."
+msgstr ""
+
+msgid "Could not save changes."
+msgstr ""
+
+msgid "Could not save show."
+msgstr ""
+
+msgid "Could not save — try again."
+msgstr ""
+
+msgid "Could not save."
+msgstr ""
+
+msgid "Could not send."
+msgstr ""
+
+msgid "Could not update password."
+msgstr ""
+
+msgid "Couldn’t pull up the sign-ups."
+msgstr ""
+
+msgid "Couldn’t pull up this class."
+msgstr ""
+
+msgid "Couldn’t pull up this class. Check the connection, or restart the server."
+msgstr ""
+
+msgid "Counted as takings:"
+msgstr ""
+
+msgid "Ctrl+Enter to send"
+msgstr ""
+
+msgid "Current Password"
+msgstr ""
+
+msgid "Cut it"
+msgstr ""
+
+msgid "Cut this note?"
+msgstr ""
+
+msgid "Cut this payment?"
+msgstr ""
+
+msgid "Cut this prompt?"
+msgstr ""
+
+msgid "Cut this scene from the log?"
+msgstr ""
+
+msgid "DELETE"
+msgstr ""
+
+msgid "DEPLOY A PROMPT"
+msgstr ""
+
+msgid "DEPLOY TO CLASS"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date & time"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "Deactivate class"
+msgstr ""
+
+msgid "Deploying…"
+msgstr ""
+
+msgid "Display Name"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Download template (.xlsx)"
+msgstr ""
+
+msgid "EDIT"
+msgstr ""
+
+msgid "EMAIL"
+msgstr ""
+
+msgid "ENSEMBLE"
+msgstr ""
+
+msgid "ENTER THE STAGE →"
+msgstr ""
+
+msgid "EXPENSE NOTE"
+msgstr ""
+
+msgid "EXPENSES"
+msgstr ""
+
+msgid "EXPORT CSV"
+msgstr ""
+
+msgid "EXPORT LEDGER CSV"
+msgstr ""
+
+msgid "EXPORT XLSX"
+msgstr ""
+
+msgid "Edit Class"
+msgstr ""
+
+msgid "Edit Person"
+msgstr ""
+
+msgid "Edit your profile"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Enrolled"
+msgstr ""
+
+msgid "Enter your bio…"
+msgstr ""
+
+msgid "Error saving."
+msgstr ""
+
+msgid "Every action, every stage — a live record of what's changed."
+msgstr ""
+
+msgid "Every class needs a name."
+msgstr ""
+
+msgid "Every session below belongs to"
+msgstr ""
+
+msgid "Every show needs a title."
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Everyone who signed up is matched to a member. Clean scene."
+msgstr ""
+
+msgid "Expected"
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "FILTER"
+msgstr ""
+
+msgid "FIRST NAME"
+msgstr ""
+
+msgid "FULLY STAFFED"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Fill in every field before you send."
+msgstr ""
+
+msgid "Finances"
+msgstr ""
+
+msgid "Forgot password? Ask your Stage Manager."
+msgstr ""
+
+msgid "Full Name"
+msgstr ""
+
+msgid "Full Profile Page"
+msgstr ""
+
+msgid "GO ROUND"
+msgstr ""
+
+msgid "GO TO ENSEMBLE ROOM"
+msgstr ""
+
+msgid "GROSS INCOME"
+msgstr ""
+
+msgid "Give them a name first."
+msgstr ""
+
+msgid "Give them something to play with: write a prompt first."
+msgstr ""
+
+msgid "Go"
+msgstr ""
+
+msgid "Gross"
+msgstr ""
+
+msgid "HIDE FULL MONTH ▴"
+msgstr ""
+
+msgid "HIGH"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "IMPORT"
+msgstr ""
+
+msgid "IMPROVAZILLA · Confirm"
+msgstr ""
+
+msgid ""
+"If the per-student payments are missing or incomplete, enter what the "
+"session took in total. Leave blank to use the payments above."
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Import Performers"
+msgstr ""
+
+msgid "Import an attendee list (CSV)"
+msgstr ""
+
+msgid "Import failed."
+msgstr ""
+
+msgid "Improvazilla"
+msgstr ""
+
+msgid "Improvazilla home"
+msgstr ""
+
+msgid "Improvazilla · Sign In"
+msgstr ""
+
+msgid "Improvazilla — Account + Config"
+msgstr ""
+
+msgid "Improvazilla — Activity Log"
+msgstr ""
+
+msgid "Improvazilla — Callboard"
+msgstr ""
+
+msgid "Improvazilla — Class Reports"
+msgstr ""
+
+msgid "Improvazilla — Ensemble Room"
+msgstr ""
+
+msgid "Improvazilla — Finances"
+msgstr ""
+
+msgid "Improvazilla — Meetup Aliases"
+msgstr ""
+
+msgid "Improvazilla — Profile"
+msgstr ""
+
+msgid "Improvazilla — Reports"
+msgstr ""
+
+msgid "Improvazilla — Scene Library"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "Inbox"
+msgstr ""
+
+msgid "Initial passphrase"
+msgstr ""
+
+msgid "Instructor"
+msgstr ""
+
+msgid "It did not go through. Give it another go."
+msgstr ""
+
+msgid "It leaves the ledger for good."
+msgstr ""
+
+msgid "It leaves the log for good."
+msgstr ""
+
+msgid "Keep it"
+msgstr ""
+
+msgid "Keep them"
+msgstr ""
+
+msgid "LAST NAME"
+msgstr ""
+
+msgid "LINK"
+msgstr ""
+
+msgid "LINK…"
+msgstr ""
+
+msgid "LIVE CHALLENGE"
+msgstr ""
+
+msgid "Last class"
+msgstr ""
+
+msgid "Last synced"
+msgstr ""
+
+msgid "Leave blank to use the vessel's default initial passphrase."
+msgstr ""
+
+msgid "Lifetime"
+msgstr ""
+
+msgid "Linked"
+msgstr ""
+
+msgid "Linked as"
+msgstr ""
+
+msgid "Lost the signal"
+msgstr ""
+
+msgid "Lost the signal. That did not save."
+msgstr ""
+
+msgid "Lost the signal. That roll call did not save, so mark it again."
+msgstr ""
+
+msgid "Lost the signal. The notes didn’t load."
+msgstr ""
+
+msgid "Lost the signal. Try again in a moment."
+msgstr ""
+
+msgid "MAINSTAGE SIGN-IN"
+msgstr ""
+
+msgid "MANAGE"
+msgstr ""
+
+msgid "MEETUP ALIASES"
+msgstr ""
+
+msgid "MEETUP SIGN-UPS"
+msgstr ""
+
+msgid "MESSAGE"
+msgstr ""
+
+msgid "MESSAGE STUDENTS"
+msgstr ""
+
+msgid "MONEY MAKES THE WORLD"
+msgstr ""
+
+msgid "MONTH"
+msgstr ""
+
+msgid "MONTH ›"
+msgstr ""
+
+msgid "MY CLASSES"
+msgstr ""
+
+msgid "MY PAYMENTS"
+msgstr ""
+
+msgid "MY VOLUNTEER SHIFTS"
+msgstr ""
+
+msgid "Mark all as read"
+msgstr ""
+
+msgid "Matched. Nice work."
+msgstr ""
+
+msgid "Meetup"
+msgstr ""
+
+msgid "Meetup Aliases"
+msgstr ""
+
+msgid "Meetup name"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Message to the whole class"
+msgstr ""
+
+msgid "Minimum sign-ups to run"
+msgstr ""
+
+msgid "Missing a line"
+msgstr ""
+
+msgid "More options"
+msgstr ""
+
+msgid "My Config"
+msgstr ""
+
+msgid "My Volunteer Shifts · Improvazilla"
+msgstr ""
+
+msgid "ND Mode"
+msgstr ""
+
+msgid "ND Mode: On"
+msgstr ""
+
+msgid "NET BALANCE"
+msgstr ""
+
+msgid "NEVER MIND"
+msgstr ""
+
+msgid "NEW PASSWORD"
+msgstr ""
+
+msgid "NEXT →"
+msgstr ""
+
+msgid "NO CLASSES TO REPORT ON YET"
+msgstr ""
+
+msgid "NO PROMPTS YET"
+msgstr ""
+
+msgid "NONE BOOKED"
+msgstr ""
+
+msgid "NOTE"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Net"
+msgstr ""
+
+msgid "Network error — please try again."
+msgstr ""
+
+msgid "Network error."
+msgstr ""
+
+msgid "Never mind"
+msgstr ""
+
+msgid "Never synced"
+msgstr ""
+
+msgid "New Password"
+msgstr ""
+
+msgid "New Password Required"
+msgstr ""
+
+msgid "New message"
+msgstr ""
+
+msgid "New passwords do not match."
+msgstr ""
+
+msgid "Next month"
+msgstr ""
+
+msgid "Next session"
+msgstr ""
+
+msgid "Next week"
+msgstr ""
+
+msgid "Nickname they use on Meetup"
+msgstr ""
+
+msgid "No active classes yet. The stage is quiet."
+msgstr ""
+
+msgid "No active classes, so nobody to call roll on."
+msgstr ""
+
+msgid "No classes on your call sheet yet."
+msgstr ""
+
+msgid "No classes yet."
+msgstr ""
+
+msgid "No classes yet. The stage is yours: add the first one."
+msgstr ""
+
+msgid "No library prompts yet: write your own"
+msgstr ""
+
+msgid "No messages yet"
+msgstr ""
+
+msgid "No payments or attendance yet. The till is quiet."
+msgstr ""
+
+msgid "No session notes yet."
+msgstr ""
+
+msgid "No shift slots for this show."
+msgstr ""
+
+msgid ""
+"No shows booked yet — volunteer shifts are created automatically when a "
+"show is added."
+msgstr ""
+
+msgid "No student notes yet."
+msgstr ""
+
+msgid "No student notes yet. Go notice someone."
+msgstr ""
+
+msgid "No students on this roster yet."
+msgstr ""
+
+msgid "No transmissions yet."
+msgstr ""
+
+msgid "No trophies yet — keep showing up!"
+msgstr ""
+
+msgid "No volunteer shifts assigned to you yet."
+msgstr ""
+
+msgid "Nobody is heading for the exit. Standing ovation."
+msgstr ""
+
+msgid "Nobody matches that."
+msgstr ""
+
+msgid "Nobody on the roster yet. Every ensemble starts with one brave soul."
+msgstr ""
+
+msgid "Not enrolled in any classes yet."
+msgstr ""
+
+msgid "Not linked"
+msgstr ""
+
+msgid "Not linked to a Meetup name."
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Note about this student"
+msgstr ""
+
+msgid "Note deleted."
+msgstr ""
+
+msgid "Notes are kept per session."
+msgstr ""
+
+msgid "Nothing else on the calendar yet."
+msgstr ""
+
+msgid "Nothing in the ledger yet."
+msgstr ""
+
+msgid "Nothing paid yet."
+msgstr ""
+
+msgid "OPEN SLOTS"
+msgstr ""
+
+msgid "OPEN SPOTS"
+msgstr ""
+
+msgid "Or try one of these"
+msgstr ""
+
+msgid "Overview panels"
+msgstr ""
+
+msgid "Overview stats"
+msgstr ""
+
+msgid "Owed"
+msgstr ""
+
+msgid ""
+"Owed = class fee × sessions attended. Record payments from a class "
+"session (Teaching Dashboard or Classes & Cohorts → click the class → "
+"PAY)."
+msgstr ""
+
+msgid "PAID ON"
+msgstr ""
+
+msgid "PASSWORD"
+msgstr ""
+
+msgid "PAST"
+msgstr ""
+
+msgid "PAY"
+msgstr ""
+
+msgid "PAYMENT LEDGER"
+msgstr ""
+
+msgid "PENDING"
+msgstr ""
+
+msgid "PERFORMER"
+msgstr ""
+
+msgid "PERFORMERS"
+msgstr ""
+
+msgid "PRODUCTION MARGIN & ROI"
+msgstr ""
+
+msgid "PROFILE"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Paid / owes"
+msgstr ""
+
+msgid "Paid on"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Password must be at least 6 characters."
+msgstr ""
+
+msgid "Password must be at least 8 characters."
+msgstr ""
+
+msgid "Payments logged:"
+msgstr ""
+
+msgid ""
+"People sign up on Meetup with nicknames. Link each performer to the name "
+"they use there, or unlink one if it was a mix-up. Linked names are "
+"matched automatically on every sync."
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Performer"
+msgstr ""
+
+msgid "Performers"
+msgstr ""
+
+msgid "Pick a class first. Every scene needs a stage."
+msgstr ""
+
+msgid "Pick a class, a date and a file first."
+msgstr ""
+
+msgid "Pick a session…"
+msgstr ""
+
+msgid "Pick from the library… or write your own"
+msgstr ""
+
+msgid ""
+"Pick or write a prompt. Challenge stays open 48 hours; students respond "
+"within 30 seconds."
+msgstr ""
+
+msgid ""
+"Pick the performer once and every session with that name is linked and "
+"remembered."
+msgstr ""
+
+msgid "Pick who this is first."
+msgstr ""
+
+msgid "Pick your look for the Callboard and Challenge feed."
+msgstr ""
+
+msgid ""
+"Plain rules, no crystal ball: no class in 21 days, two absences in a row,"
+" attendance falling off, or money owed. High = two or more signals."
+msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Previous week"
+msgstr ""
+
+msgid "Privacy Center"
+msgstr ""
+
+msgid "Private"
+msgstr ""
+
+msgid "Prompt"
+msgstr ""
+
+msgid "Prompt is live, open for 48 hours. Let the chaos begin."
+msgstr ""
+
+msgid "RECORD PAYMENT"
+msgstr ""
+
+msgid "RETURNING PATRONS"
+msgstr ""
+
+msgid "REVENUE"
+msgstr ""
+
+msgid "ROOM"
+msgstr ""
+
+msgid "RSVPs"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Reflection deleted."
+msgstr ""
+
+msgid "Reflection saved."
+msgstr ""
+
+msgid "Reports"
+msgstr ""
+
+msgid "Risk"
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "SAVE"
+msgstr ""
+
+msgid "SAVE CHANGES"
+msgstr ""
+
+msgid "SAVE REFLECTION"
+msgstr ""
+
+msgid "SAVE SESSION MONEY"
+msgstr ""
+
+msgid "SAVE TO SCENE LIBRARY"
+msgstr ""
+
+msgid "SCENE LIBRARY"
+msgstr ""
+
+msgid "SEATS SOLD"
+msgstr ""
+
+msgid "SEND TO CLASS"
+msgstr ""
+
+msgid "SESSION"
+msgstr ""
+
+msgid "SESSION DATE"
+msgstr ""
+
+msgid "SESSION MONEY"
+msgstr ""
+
+msgid "SESSION NOTES"
+msgstr ""
+
+msgid "SESSIONS THIS WEEK"
+msgstr ""
+
+msgid "SHOW FULL MONTH ▾"
+msgstr ""
+
+msgid "SHOWS"
+msgstr ""
+
+msgid "SHOWS BOOKED"
+msgstr ""
+
+msgid "SHOWS THIS WEEK"
+msgstr ""
+
+msgid "SHUFFLE"
+msgstr ""
+
+msgid "SIGN-UPS NOBODY CLAIMED"
+msgstr ""
+
+msgid "SOLD OUT"
+msgstr ""
+
+msgid "STAGE MANAGER"
+msgstr ""
+
+msgid "STUDENT NOTES"
+msgstr ""
+
+msgid "SUBJECT"
+msgstr ""
+
+msgid "SYNC FROM MEETUP"
+msgstr ""
+
+msgid "SYNCING…"
+msgstr ""
+
+msgid "Save Changes"
+msgstr ""
+
+msgid "Save Profile"
+msgstr ""
+
+msgid "Save Prompt"
+msgstr ""
+
+msgid "Save Show"
+msgstr ""
+
+msgid "Saved to the Scene Library."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Scene Library"
+msgstr ""
+
+msgid "Schedule"
+msgstr ""
+
+msgid "Scrap class"
+msgstr ""
+
+msgid "Scrap it"
+msgstr ""
+
+msgid "Scrap this scene?"
+msgstr ""
+
+msgid "Search by name…"
+msgstr ""
+
+msgid "Select a message"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Send "
+msgstr ""
+
+msgid "Send offstage"
+msgstr ""
+
+msgid "Sending…"
+msgstr ""
+
+msgid "Sent."
+msgstr ""
+
+msgid "Session"
+msgstr ""
+
+msgid "Session notes"
+msgstr ""
+
+msgid "Set My Password →"
+msgstr ""
+
+msgid "Shared"
+msgstr ""
+
+msgid "Shared with staff"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Show editing is coming. For now the lineup lives here."
+msgstr ""
+
+msgid "Show header"
+msgstr ""
+
+msgid "Show sidebar"
+msgstr ""
+
+msgid "Shows & Bookings"
+msgstr ""
+
+msgid "Sign Out"
+msgstr ""
+
+msgid "Sign-ups"
+msgstr ""
+
+msgid "Sign-ups are matched to members by their"
+msgstr ""
+
+msgid "Something went wrong."
+msgstr ""
+
+msgid "Stage"
+msgstr ""
+
+msgid "Stage Manager"
+msgstr ""
+
+msgid "Stage manager"
+msgstr ""
+
+msgid "Start Over"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Student"
+msgstr ""
+
+msgid "Student notes"
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Switch Role"
+msgstr ""
+
+msgid "Switch language"
+msgstr ""
+
+msgid "Sync failed"
+msgstr ""
+
+msgid "Synced"
+msgstr ""
+
+msgid "TEACHER"
+msgstr ""
+
+msgid "TEACHING TOOLS"
+msgstr ""
+
+msgid "THE CALLBOARD"
+msgstr ""
+
+msgid "THE DIRECTIVE COMPOSER"
+msgstr ""
+
+msgid "THE NUMBERS NEVER LIE."
+msgstr ""
+
+msgid "THE STAGE IS QUIET"
+msgstr ""
+
+msgid "THE STAGE MANAGER MIGHT."
+msgstr ""
+
+msgid "THIS WEEK"
+msgstr ""
+
+msgid "THIS WEEK ON STAGE & IN STUDIO"
+msgstr ""
+
+msgid "TO A NAME OR EMAIL (coming soon — use Broadcast To below)"
+msgstr ""
+
+msgid "TODAY"
+msgstr ""
+
+msgid "TOKYO COMEDY STORE PRESENTS"
+msgstr ""
+
+msgid "TOTAL CAPACITY"
+msgstr ""
+
+msgid "TOTAL CLASSES"
+msgstr ""
+
+msgid "TOTAL ENROLLED"
+msgstr ""
+
+msgid "TOTAL SHIFTS"
+msgstr ""
+
+msgid "TOTAL SHOWS"
+msgstr ""
+
+msgid "TOTAL TAKINGS (¥)"
+msgstr ""
+
+msgid "TRANSMISSION LOG"
+msgstr ""
+
+msgid "TRANSMIT"
+msgstr ""
+
+msgid "Taro Yamada"
+msgstr ""
+
+msgid "Teacher"
+msgstr ""
+
+msgid "Teaching Dashboard"
+msgstr ""
+
+msgid "That did not save."
+msgstr ""
+
+msgid "That didn’t land"
+msgstr ""
+
+msgid "That link didn’t take. Try again."
+msgstr ""
+
+msgid ""
+"The crew hasn’t heard that cue yet. Restart the server, then reload this "
+"page."
+msgstr ""
+
+msgid "The import fell flat."
+msgstr ""
+
+msgid "The message bombed"
+msgstr ""
+
+msgid "The network dropped the line. Try again in a moment."
+msgstr ""
+
+msgid "The note is blank. Write something first."
+msgstr ""
+
+msgid ""
+"The pool is empty. Add the first prompt and give the ensemble something "
+"to play with."
+msgstr ""
+
+msgid ""
+"The prompt pool for Live Challenges. Teachers can pick from it in the "
+"Teaching Dashboard."
+msgstr ""
+
+msgid "The reply bombed"
+msgstr ""
+
+msgid "The stage is dark. No shows booked yet."
+msgstr ""
+
+msgid ""
+"Their sign-ups go back to the review queue. You can link them again any "
+"time."
+msgstr ""
+
+msgid "They leave the roster. You can bring them back within 24 hours."
+msgstr ""
+
+msgid "This scene doesn't start until you do."
+msgstr ""
+
+msgid "This week"
+msgstr ""
+
+msgid "Tickets"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Top spenders, and who hasn't booked in 60 days."
+msgstr ""
+
+msgid "Try again."
+msgstr ""
+
+msgid "Tuesday Night Improv Jam"
+msgstr ""
+
+msgid "Type a name or email"
+msgstr ""
+
+msgid "Type it in, or pick one below."
+msgstr ""
+
+msgid "Type their Meetup name first."
+msgstr ""
+
+msgid "UNLINK"
+msgstr ""
+
+msgid "UPCOMING"
+msgstr ""
+
+msgid "UPDATE PASSWORD"
+msgstr ""
+
+msgid "Unlink from Meetup?"
+msgstr ""
+
+msgid "Update Password"
+msgstr ""
+
+msgid ""
+"Upload an .xlsx or .csv file. Columns: name, email (both required), "
+"identity (student / teacher / stage_manager), role_type, password (all "
+"optional). Older .xls files must be saved as .xlsx first."
+msgstr ""
+
+msgid ""
+"Use Meetup’s attendee export (a “Name” column) or one name per line. Used"
+" when Meetup doesn’t show names on the public page."
+msgstr ""
+
+msgid "VIP PATRONS & CHURN RISK"
+msgstr ""
+
+msgid "VOLUNTEER"
+msgstr ""
+
+msgid "VOLUNTEER SHIFTS"
+msgstr ""
+
+msgid "View Profile"
+msgstr ""
+
+msgid "View all logs →"
+msgstr ""
+
+msgid "View performers"
+msgstr ""
+
+msgid "Visible to student"
+msgstr ""
+
+msgid "Volunteer Shifts"
+msgstr ""
+
+msgid "Volunteer Shifts · Improvazilla"
+msgstr ""
+
+msgid "WATCH"
+msgstr ""
+
+msgid "WEEK"
+msgstr ""
+
+msgid "WEEK ›"
+msgstr ""
+
+msgid "WHO MIGHT WALK"
+msgstr ""
+
+msgid "WHO PAID WHAT"
+msgstr ""
+
+msgid "WHO'S ON STAGE?"
+msgstr ""
+
+msgid "Warm-ups and live challenges live in the Ensemble Room. Go play."
+msgstr ""
+
+msgid "Watch"
+msgstr ""
+
+msgid "We need a name and an email to cast someone."
+msgstr ""
+
+msgid "Week of"
+msgstr ""
+
+msgid "What do you want to do today?"
+msgstr ""
+
+msgid "What flopped"
+msgstr ""
+
+msgid "What flopped:"
+msgstr ""
+
+msgid "What worked"
+msgstr ""
+
+msgid "What worked:"
+msgstr ""
+
+msgid "Where to point the marketing"
+msgstr ""
+
+msgid "Who"
+msgstr ""
+
+msgid "Who is this?"
+msgstr ""
+
+msgid "Why"
+msgstr ""
+
+msgid "Write a prompt first, then save it."
+msgstr ""
+
+msgid "Write a reply…"
+msgstr ""
+
+msgid "YES, AND…"
+msgstr ""
+
+msgid "YES-AND POINTS"
+msgstr ""
+
+msgid "Yen in, yen out. Treat these numbers like the party's balance sheet."
+msgstr ""
+
+msgid "Yes, And"
+msgstr ""
+
+msgid "Yes, And…"
+msgstr ""
+
+msgid ""
+"Your reflection for this session will be gone for good. The class itself "
+"is untouched."
+msgstr ""
+
+msgid "Your reflection on a class session, and notes on individual students."
+msgstr ""
+
+msgid "absent"
+msgstr ""
+
+msgid "ahead by"
+msgstr ""
+
+msgid "class(es) back from the wings"
+msgstr ""
+
+msgid "e.g. \"add a performer\", \"check messages\""
+msgstr ""
+
+msgid "e.g. Level 2 Improv"
+msgstr ""
+
+msgid "e.g. Rehearsal moved to Room B — here we go"
+msgstr ""
+
+msgid "e.g. Rehearsal room change"
+msgstr ""
+
+msgid ""
+"e.g. Two strangers stuck in an elevator discover they are long-lost "
+"siblings"
+msgstr ""
+
+msgid ""
+"e.g. Two strangers stuck in an elevator discover they're long-lost "
+"siblings"
+msgstr ""
+
+msgid "e.g. paid in cash at the door"
+msgstr ""
+
+msgid "e.g. room rental, props"
+msgstr ""
+
+msgid "enrolled"
+msgstr ""
+
+msgid "late"
+msgstr ""
+
+msgid "owes"
+msgstr ""
+
+msgid "paid"
+msgstr ""
+
+msgid "present"
+msgstr ""
+
+msgid "pts"
+msgstr ""
+
+msgid "sessions"
+msgstr ""
+
+msgid "sign-ups back in the review queue."
+msgstr ""
+
+msgid "sign-ups matched"
+msgstr ""
+
+msgid "square"
+msgstr ""
+
+msgid "taro@example.com"
+msgstr ""
+
+msgid "unlinked."
+msgstr ""
+
+msgid "v0.1.0 \"Mainstage\""
+msgstr ""
+
+msgid "won"
+msgstr ""
+
+msgid "you@example.com"
+msgstr ""
+
+msgid "© 2026 Tokyo Comedy Store · IMPROVAZILLA"
+msgstr ""
+
+msgid "— make it something only you know. Minimum 6 characters."
+msgstr ""
+
+msgid "‹ MONTH"
+msgstr ""
+
+msgid "‹ WEEK"
+msgstr ""
+
+msgid "← PREV"
+msgstr ""
+

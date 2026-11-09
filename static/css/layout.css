@@ -23,22 +23,11 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 
-  /* Sitewide halftone-grunge wash, 2026-11-04 - Alex asked for the poster's
-     texture to read on admin/dashboard screens too, not just the Hero/
-     login moment. The Design Standards doc's own implementation note
-     ("a dot-grid overlay at multiply blend") is reused here at low
-     opacity so working screens stay legible - the Hero component on the
-     login screen gets the full-strength sunburst + halftone treatment;
-     this is the same device, turned way down, as a paper-grain backdrop
-     everywhere else. */
-  background-image: radial-gradient(circle, rgba(27, 21, 17, .09) 1px, transparent 1.3px);
-  background-size: 7px 7px;
-  background-blend-mode: multiply;
+  /* Plain colour background everywhere (owner, 2026-11-09: no mesh/dot textures). */
+  background-image: none;
 }
 [data-theme="night"] body {
-  background-image: radial-gradient(circle, rgba(243, 230, 200, .07) 1px, transparent 1.3px);
-  background-size: 7px 7px;
-  background-blend-mode: screen;
+  background-image: none;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -108,3 +97,24 @@ body {
   /* WHY: month cells are ~48px wide on a phone; clip chip text instead of widening the grid. */
   .im-monthrow .im-classchip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* ── Sidebar groups: Stage / Performance / Backstage (each its own colour block) ── */
+.im-navgroup {
+  --im-group: var(--im-gold-500);
+  margin: 0 0 14px; padding: 6px 6px 8px;
+  border: var(--im-bd); border-left: 5px solid var(--im-group); border-radius: 4px;
+  background: color-mix(in srgb, var(--im-group) 12%, var(--im-surface-100));
+}
+.im-navgroup--stage       { --im-group: var(--im-gold-500); }
+.im-navgroup--performance { --im-group: var(--im-teal-600, #2E7D6B); }
+.im-navgroup--backstage   { --im-group: var(--im-red-600, #B3261E); }
+.im-navgroup-title {
+  display: flex; align-items: center; gap: 8px; padding: 4px 8px 6px;
+  font-family: var(--im-f-mono); font-size: 11px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--im-ink-900);
+}
+.im-navgroup-title::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--im-group);
+  border: 1.5px solid var(--im-ink-900); flex-shrink: 0;
+}
+.im-navgroup .nav-item.active { box-shadow: inset 3px 0 0 var(--im-group); }
