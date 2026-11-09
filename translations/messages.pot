@@ -2219,3 +2219,223 @@ msgstr ""
 msgid "All classes"
 msgstr ""
 
+#: templates/partials/_i18n_js.html:1
+msgid "Answer a challenge"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Answer first, then you can read and vote on the others."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Answered and voted. A true scholar."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Answered. The crowd waits to judge."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "CLOSE VOTING"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Challenge answered"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Close voting"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Close voting?"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Democracy: achieved."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "First thing that comes to mind"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Look at you, collecting things."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Looking at the other answers…"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Looking for challenges…"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Message my teacher"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "My classes"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "My trophies and points"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "No classes yet"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "No open challenges right now. Check back soon."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "No other answers yet. You went first."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "No sessions yet for this class."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "No teacher to message yet."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "No trophies yet. Keep showing up!"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Nothing to vote on yet. Answer a challenge first, or wait for more answers."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Once you accept, you have 30 seconds. No pressure."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "One vote each. You can change it until voting closes."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Pick a challenge"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Pick a challenge to vote on"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Pick the one that made you laugh. Or skip."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Ready?"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Shiny. Very shiny."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "The first trophy is the easiest. Go get it."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Thirty seconds. You survived."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Tie: everyone tied gets the points."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Trophy check complete"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "VOTE"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "VOTING"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Vote counted"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Vote for an answer"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Vote for this answer"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Vote on answers"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Voting ends in"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Voting ends now. The answer with the most votes wins; answers that tie all win. This cannot be undone."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Which session?"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Which teacher?"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Who was here?"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Yes-and points, lifetime"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "You already accepted. The clock is ticking."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "You checked every class. Very responsible."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Your points"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Your trophies"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "Your vote is in. Tell no one."
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "challenges answered"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "points for the winner"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "points to your next 100"
+msgstr ""
+
+#: templates/partials/_i18n_js.html:1
+msgid "sessions attended"
+msgstr ""
+

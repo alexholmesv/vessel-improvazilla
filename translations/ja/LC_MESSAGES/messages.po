@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 14:03+0000\n"
+"POT-Creation-Date: 2026-11-09 14:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -2217,4 +2217,169 @@ msgstr "NDモード"
 
 msgid "All classes"
 msgstr "すべてのクラス"
+
+msgid "Answer a challenge"
+msgstr "チャレンジに答える"
+
+msgid "Answer first, then you can read and vote on the others."
+msgstr "先に答えると、ほかの回答を読んで投票できます。"
+
+msgid "Answered and voted. A true scholar."
+msgstr "回答して投票もしました。お見事です。"
+
+msgid "Answered. The crowd waits to judge."
+msgstr "回答しました。みんなの判定を待ちましょう。"
+
+msgid "CLOSE VOTING"
+msgstr "投票を締め切る"
+
+msgid "Challenge answered"
+msgstr "チャレンジに回答しました"
+
+msgid "Close voting"
+msgstr "投票を締め切る"
+
+msgid "Close voting?"
+msgstr "投票を締め切りますか?"
+
+msgid "Democracy: achieved."
+msgstr "民主主義、達成。"
+
+msgid "First thing that comes to mind"
+msgstr "最初に思いついたことを"
+
+msgid "Look at you, collecting things."
+msgstr "コレクションが増えていますね。"
+
+msgid "Looking at the other answers…"
+msgstr "ほかの回答を見ています…"
+
+msgid "Looking for challenges…"
+msgstr "チャレンジを探しています…"
+
+msgid "Message my teacher"
+msgstr "先生にメッセージ"
+
+msgid "My classes"
+msgstr "自分のクラス"
+
+msgid "My trophies and points"
+msgstr "トロフィーとポイント"
+
+msgid "No classes yet"
+msgstr "まだクラスがありません"
+
+msgid "No open challenges right now. Check back soon."
+msgstr "いま受付中のチャレンジはありません。またのぞいてください。"
+
+msgid "No other answers yet. You went first."
+msgstr "ほかの回答はまだありません。あなたが一番乗りです。"
+
+msgid "No sessions yet for this class."
+msgstr "このクラスにはまだセッションがありません。"
+
+msgid "No teacher to message yet."
+msgstr "メッセージを送れる先生がまだいません。"
+
+msgid "No trophies yet. Keep showing up!"
+msgstr "トロフィーはまだありません。参加し続けましょう!"
+
+msgid "Nothing to vote on yet. Answer a challenge first, or wait for more answers."
+msgstr "まだ投票できるものがありません。先にチャレンジに答えるか、ほかの回答を待ちましょう。"
+
+msgid "Once you accept, you have 30 seconds. No pressure."
+msgstr "挑戦すると30秒のカウントダウンが始まります。気楽にどうぞ。"
+
+msgid "One vote each. You can change it until voting closes."
+msgstr "1人1票です。投票が終わるまで変更できます。"
+
+msgid "Pick a challenge"
+msgstr "チャレンジを選ぶ"
+
+msgid "Pick a challenge to vote on"
+msgstr "投票するチャレンジを選ぶ"
+
+msgid "Pick the one that made you laugh. Or skip."
+msgstr "笑った回答を選びましょう。スキップもできます。"
+
+msgid "Ready?"
+msgstr "準備はいいですか?"
+
+msgid "Shiny. Very shiny."
+msgstr "ピカピカです。とてもピカピカです。"
+
+msgid "The first trophy is the easiest. Go get it."
+msgstr "最初のトロフィーが一番かんたんです。取りに行きましょう。"
+
+msgid "Thirty seconds. You survived."
+msgstr "30秒、乗り切りました。"
+
+msgid "Tie: everyone tied gets the points."
+msgstr "同点:同点の全員にポイントが入ります。"
+
+msgid "Trophy check complete"
+msgstr "トロフィー確認、完了"
+
+msgid "VOTE"
+msgstr "投票"
+
+msgid "VOTING"
+msgstr "投票中"
+
+msgid "Vote counted"
+msgstr "投票しました"
+
+msgid "Vote for an answer"
+msgstr "回答に投票する"
+
+msgid "Vote for this answer"
+msgstr "この回答に投票"
+
+msgid "Vote on answers"
+msgstr "回答に投票する"
+
+msgid "Voting ends in"
+msgstr "投票終了まで"
+
+msgid "Voting ends now. The answer with the most votes wins; answers that tie all win. This cannot be undone."
+msgstr "投票をいま終了します。最多得票の回答が優勝し、同票なら全員が優勝です。この操作は取り消せません。"
+
+msgid "Which session?"
+msgstr "どのセッションですか?"
+
+msgid "Which teacher?"
+msgstr "どの先生ですか?"
+
+msgid "Who was here?"
+msgstr "誰が来ていましたか?"
+
+msgid "Yes-and points, lifetime"
+msgstr "イエス・アンドポイント(通算)"
+
+msgid "You already accepted. The clock is ticking."
+msgstr "すでに挑戦中です。時計が進んでいます。"
+
+msgid "You checked every class. Very responsible."
+msgstr "全クラスを確認しました。とても頼もしいです。"
+
+msgid "Your points"
+msgstr "あなたのポイント"
+
+msgid "Your trophies"
+msgstr "あなたのトロフィー"
+
+msgid "Your vote is in. Tell no one."
+msgstr "投票完了。内緒ですよ。"
+
+msgid "challenges answered"
+msgstr "件のチャレンジに回答"
+
+msgid "points for the winner"
+msgstr "ポイント(優勝者)"
+
+msgid "points to your next 100"
+msgstr "ポイントで次の100に到達"
+
+msgid "sessions attended"
+msgstr "回の出席"
 
