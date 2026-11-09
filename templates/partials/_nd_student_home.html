@@ -152,7 +152,7 @@
               body.textContent = '';
               const open = ((d && d.challenges) || []).filter(function (c) { return c.open && !c.responded; });
               if (!open.length) { body.appendChild(el('p', 'im-ndt-big', imT('No open challenges right now. Check back soon.'))); return; }
-              choiceList(body, open.map(function (c) { return { id: c.id, label: c.title + ' · ' + (c.class_name || ''), c: c }; }), S.ch && S.ch.id, function (it) { S.ch = it.c; rf(); });
+              choiceList(body, open.map(function (c) { return { id: c.id, label: c.title + ' · ' + (c.class_name || imT('All classes')), c: c }; }), S.ch && S.ch.id, function (it) { S.ch = it.c; rf(); });
             });
           } },
         { title: imT('Ready?'), nextLabel: imT('ACCEPT (30 SECONDS)'),
@@ -263,7 +263,7 @@
               body.textContent = '';
               const list = ((d && d.challenges) || []).filter(function (c) { return c.voting_open && c.responded && c.answers.some(function (a) { return !a.mine; }); });
               if (!list.length) { body.appendChild(el('p', 'im-ndt-big', imT('Nothing to vote on yet. Answer a challenge first, or wait for more answers.'))); return; }
-              choiceList(body, list.map(function (c) { return { id: c.id, label: c.title + ' · ' + (c.class_name || ''), c: c }; }), S.ch && S.ch.id, function (it) { S.ch = it.c; S.fav = null; rf(); });
+              choiceList(body, list.map(function (c) { return { id: c.id, label: c.title + ' · ' + (c.class_name || imT('All classes')), c: c }; }), S.ch && S.ch.id, function (it) { S.ch = it.c; S.fav = null; rf(); });
             });
           } },
         { title: imT('Vote for an answer'), nextLabel: imT('VOTE'), ready: function (S) { return !!S.fav; },

@@ -2215,3 +2215,7 @@ msgstr ""
 msgid "ND mode"
 msgstr ""
 
+#: templates/ensemble_room.html:161
+msgid "All classes"
+msgstr ""
+

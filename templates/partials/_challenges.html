@@ -45,8 +45,11 @@
     const head = el('div', { style: 'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;' });
     head.appendChild(el('span', { class: 'im-badge ' + (ch.voting_open ? 'im-badge-teal' : '') }, ch.open ? imT('OPEN') : (ch.voting_open ? imT('VOTING') : imT('CLOSED'))));
     head.appendChild(el('span', { style: 'font-size:13px;color:var(--im-ink-500);font-family:var(--im-f-mono);' },
-      (ch.class_name || '') + ' · ' + (ch.open ? left(ch) : (ch.voting_open ? imT('Voting ends in') + ' ' + left(ch, ch.voting_ends_at) : imT('winner') + ': ' + (ch.winner_name || '—')))));
+      (ch.class_name || imT('All classes')) + ' · ' + (ch.open ? left(ch) : (ch.voting_open ? imT('Voting ends in') + ' ' + left(ch, ch.voting_ends_at) : imT('winner') + ': ' + (ch.winner_name || '—')))));
     box.appendChild(head);
+    if (!ch.open && !ch.voting_open && (ch.answers || []).filter(function (x) { return x.winner; }).length > 1) {
+      box.appendChild(el('p', { style: 'margin:6px 0 0;font-size:14px;' }, imT('Tie: everyone tied gets the points.')));
+    }
     box.appendChild(el('h3', { style: 'margin:8px 0;font-size:18px;' }, ch.title));
     const actions = el('div', { style: 'margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;' });
     if (!staff && ch.open && !ch.accepted) {

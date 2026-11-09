@@ -158,6 +158,7 @@
         {% for c in active_classes %}
         <option value="{{ c.id }}">{{ c.title }}</option>
         {% endfor %}
+        <option value="all">{{ _('All classes') }}</option>
       </select>
       <label class="im-form-label" for="im-ch-library">{{ _('PROMPT LIBRARY') }}</label>
       <select id="im-ch-library" class="im-select" style="margin-bottom:10px;" data-prompts="{{ scene_prompts_json | default('[]') | e }}" onchange="imPickLibraryPrompt()">
