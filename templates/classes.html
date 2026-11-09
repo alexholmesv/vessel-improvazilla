@@ -28,10 +28,19 @@
 <div style="max-width:1200px;margin:0 auto;">
   <div class="flex items-center justify-between flex-wrap" style="gap:12px;margin-bottom:20px;">
     <h1 class="im-display" style="font-size:28px;margin:0;">CLASSES &amp; COHORTS</h1>
-    {% if is_sm_user %}<button class="im-btn-primary" onclick="openModal('modal-add-class')">+ ADD CLASS</button>{% endif %}
+    {% if is_sm_user %}
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span id="im-sync-status" style="font-size:12px;color:var(--im-ink-500);">{% if last_synced %}{{ _('Last synced') }} {{ last_synced[:16] | replace('T', ' ') }} UTC{% else %}{{ _('Never synced') }}{% endif %}</span>
+      <button id="im-sync-btn" class="im-btn-outline" onclick="imSyncClasses()"
+              data-idle="{{ _('SYNC FROM MEETUP') }}" data-busy="{{ _('SYNCING…') }}"
+              data-fail="{{ _('Sync failed') }}" data-net="{{ _('Network error — try again.') }}"
+              data-done="{{ _('Synced') }}">{{ _('SYNC FROM MEETUP') }}</button>
+      <button class="im-btn-primary" onclick="openModal('modal-add-class')">+ ADD CLASS</button>
+    </div>
+    {% endif %}
   </div>
 
-  <section class="im-statgrid" style="margin-bottom:20px;">
+  <section class="im-statgrid nd-hide" style="margin-bottom:20px;">
     <div class="im-statcard">
       <p class="im-stat-label">TOTAL CLASSES</p>
       <p class="im-stat-value im-accent">{{ classes | length }}</p>
@@ -43,12 +52,12 @@
     <div class="im-statcard">
       <p class="im-stat-label">OPEN SPOTS</p>
       <p class="im-stat-value" style="color:var(--im-teal-600,#2E7D6B);">
-        {{ (active_classes | sum(attribute='capacity') | default(0)) - (total_enrolled | default(0)) }}
+        {{ open_spots | default(0) }}
       </p>
     </div>
   </section>
 
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+  <div class="nd-hide" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
     <p style="margin:0;font-size:13px;color:var(--im-ink-500);">
       {% if view_mode == 'month' %}{{ month_label | default('') }}{% else %}Week of {{ week_label | default('') }}{% endif %}
     </p>
@@ -66,14 +75,14 @@
   </div>
 
   {% if view_mode == 'month' %}
-  <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:28px;">
+  <div class="nd-hide" style="display:flex;flex-direction:column;gap:6px;margin-bottom:28px;">
     {% for week in month_weeks | default([]) %}
-    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">
+    <div class="im-monthrow" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;">
       {% for d in week %}
       <div style="background:var(--im-paper-100,#FBF0D2);border:1.5px solid var(--im-line-strong);border-radius:4px;padding:6px;min-height:80px;box-sizing:border-box;{% if d.is_today %}background:var(--im-gold-500);{% endif %}{% if not d.in_month %}opacity:.4;{% endif %}">
         <div style="font-family:var(--im-f-mono);font-size:10px;font-weight:700;color:{% if d.is_today %}var(--im-red-600);{% else %}var(--im-ink-300);{% endif %}">{{ d.label }}</div>
         {% for s in d.sessions %}
-        <div class="im-classchip" style="margin-top:4px;padding:3px 6px;font-size:10px;">{{ s.title }}</div>
+        <div class="im-classchip" style="margin-top:4px;padding:3px 6px;font-size:10px;">{{ s.title }}{% if s.cancelled %} &middot; X{% elif s.rsvp is not none %} &middot; {{ s.rsvp }}{% if s.min %}/{{ s.min }}{% endif %}{% if s.confirmed %} &#10003;{% endif %}{% endif %}</div>
         {% endfor %}
       </div>
       {% endfor %}
@@ -81,12 +90,12 @@
     {% endfor %}
   </div>
   {% else %}
-  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:28px;">
+  <div class="im-weekstrip nd-hide" style="margin-bottom:28px;">
     {% for d in calendar_days | default([]) %}
     <div style="background:var(--im-paper-100,#FBF0D2);border:1.5px solid var(--im-line-strong);border-radius:4px;padding:8px;min-height:220px;box-sizing:border-box;{% if d.is_today %}background:var(--im-gold-500);{% endif %}">
       <div style="font-family:var(--im-f-mono);font-size:10px;font-weight:700;color:{% if d.is_today %}var(--im-red-600);{% else %}var(--im-ink-300);{% endif %}">{{ d.short | upper }} {{ d.label }}</div>
       {% for s in d.sessions %}
-      <div class="im-classchip" style="margin-top:6px;padding:6px 8px;">{{ s.title }}<br>{{ s.time }}{% if s.count %} &middot; {{ s.count }} enrolled{% endif %}</div>
+      <div class="im-classchip" style="margin-top:6px;padding:6px 8px;">{{ s.title }}<br>{{ s.time }}{% if s.count %} &middot; {{ s.count }} enrolled{% endif %}{% if s.cancelled %}<br><strong>{{ _('CANCELLED') }}</strong>{% elif s.rsvp is not none %}<br>{{ s.rsvp }}{% if s.min %}/{{ s.min }}{% endif %} {{ _('RSVPs') }}{% if s.min %}<br><strong>{{ _('CONFIRMED') if s.confirmed else _('PENDING') }}</strong>{% endif %}{% endif %}</div>
       {% endfor %}
     </div>
     {% endfor %}
@@ -97,8 +106,8 @@
   {% if not classes %}
   <div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">No classes yet.</p></div>
   {% else %}
-  <table class="im-table">
-    <thead><tr><th>Class</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th><th>Status</th>{% if is_sm_user %}<th></th>{% endif %}</tr></thead>
+  <table class="im-table nd-t-classes">
+    <thead><tr><th>Class</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th><th>Next session</th><th>Status</th>{% if is_sm_user %}<th></th>{% endif %}</tr></thead>
     <tbody>
       {% for c in classes %}
       <tr>
@@ -106,12 +115,40 @@
         <td>{{ c.schedule }}</td>
         <td>{{ c.teacher_name }}</td>
         <td>{{ c.enrolled_count }}{% if c.capacity %}/{{ c.capacity }}{% endif %}</td>
+        <td>{% if c.next_session %}{% set cf = c.next_session.confirm %}
+          <div style="font-size:13px;">{{ c.next_session.date[5:] }} &middot; {{ c.next_session.rsvp or 0 }}{% if cf %}/{{ cf.min }}{% endif %} {{ _('RSVPs') }}</div>
+          {% if cf %}
+          <div class="im-progress{{ ' is-confirmed' if cf.confirmed }}" role="progressbar" aria-valuemin="0" aria-valuemax="{{ cf.min }}" aria-valuenow="{{ cf.rsvp }}"><span style="width:{{ cf.pct }}%;"></span></div>
+          <span class="im-badge {{ 'im-badge-teal' if cf.confirmed else 'im-badge-gold' }}">{{ _('CLASS CONFIRMED') if cf.confirmed else _('CONFIRMATION PENDING') }}</span>
+          {% endif %}
+        {% else %}&mdash;{% endif %}</td>
         <td><span class="im-badge {{ 'im-badge-teal' if c.is_active else 'im-badge-surface' }}">{{ 'ACTIVE' if c.is_active else 'PAST' }}</span></td>
         {% if is_sm_user %}<td><button class="im-btn-outline" style="padding:4px 10px;font-size:12px;" onclick="openEditClass('{{ c.id }}')">EDIT</button></td>{% endif %}
       </tr>
       {% endfor %}
     </tbody>
   </table>
+
+  {% if is_sm_user %}
+  <section id="im-signups" class="im-panel" style="margin-top:24px;">
+    <h2 class="im-display" style="font-size:20px;margin:0 0 4px;">MEETUP SIGN-UPS</h2>
+    <p style="margin:0 0 12px;font-size:12px;color:var(--im-ink-500);">Sign-ups are matched to members by their <strong>Meetup name</strong> (set it in Performers &rarr; Edit) or full name. Anyone we can&rsquo;t match appears here: pick the member once and every session is linked and remembered.</p>
+    <div id="im-su-list"></div>
+    <details style="margin-top:14px;">
+      <summary style="cursor:pointer;font-size:13px;font-weight:600;">Import an attendee list (CSV)</summary>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+        <select id="im-su-class" class="im-select" style="max-width:260px;">
+          {% for c in classes %}<option value="{{ c.id }}">{{ c.title or c.name }}</option>{% endfor %}
+        </select>
+        <input id="im-su-date" type="date" class="im-input" style="max-width:170px;">
+        <input id="im-su-file" type="file" accept=".csv,.txt" class="im-input" style="max-width:260px;">
+        <button type="button" class="im-btn-outline" onclick="imSuImport()">IMPORT</button>
+      </div>
+      <p style="margin:0;font-size:12px;color:var(--im-ink-500);">Use Meetup&rsquo;s attendee export (a &ldquo;Name&rdquo; column) or one name per line. Used when Meetup doesn&rsquo;t show names on the public page.</p>
+    </details>
+    <p id="im-su-status" style="margin:10px 0 0;font-size:12px;"></p>
+  </section>
+  {% endif %}
   {% endif %}
 
   {# ══ Add Class slide-over (2026-11-08, replacing the old /classes/new full-page form) ══ #}
@@ -206,6 +243,16 @@
           <input type="number" id="edit-class-capacity" min="0" class="im-input">
         </div>
 
+        <div class="im-field">
+          <label class="im-form-label" for="edit-class-min">Minimum sign-ups to run</label>
+          <input type="number" id="edit-class-min" min="1" class="im-input">
+        </div>
+
+        <div style="margin-top:22px;padding-top:16px;border-top:var(--im-bd);display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="edit-class-toggle" onclick="toggleClassActive()" class="im-btn-outline" style="flex:1;">Deactivate class</button>
+          <button type="button" onclick="removeClass()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">Delete class</button>
+        </div>
+
         <div id="edit-class-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
@@ -278,6 +325,9 @@
       document.getElementById('edit-class-day').value = c.schedule_day || '';
       document.getElementById('edit-class-time').value = c.schedule_time || '';
       document.getElementById('edit-class-capacity').value = c.capacity || '';
+      document.getElementById('edit-class-min').value = c.min_attendees || 6;
+      document.getElementById('edit-class-toggle').textContent = c.is_active ? 'Deactivate class' : 'Reactivate class';
+      document.getElementById('edit-class-toggle').dataset.active = c.is_active ? '1' : '0';
       document.getElementById('edit-class-status').classList.add('hidden');
       openModal('modal-edit-class');
     }
@@ -301,6 +351,8 @@
       try {
         const payload = { name, instructor, schedule_day: day, schedule_time: time };
         payload.capacity = capRaw ? Number(capRaw) : 0;
+        const minRaw = document.getElementById('edit-class-min').value.trim();
+        if (minRaw) payload.min_attendees = Number(minRaw);
         const res  = await fetch(`/api/class/${classId}/update`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -319,6 +371,117 @@
         status.textContent = 'Network error — try again.';
         status.style.color = 'var(--im-red-600)';
         status.classList.remove('hidden');
+      }
+    }
+
+    async function _classAction(url, body, doneMsg) {
+      const status = document.getElementById('edit-class-status');
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+        if (res.status === 404) {
+          status.textContent = 'This action is not available yet — restart the Kotodama server, then reload this page.';
+          status.style.color = 'var(--im-red-600)';
+          status.classList.remove('hidden');
+          return;
+        }
+        const data = await res.json();
+        if (!data.ok) {
+          status.textContent = data.error || 'Action failed.';
+          status.style.color = 'var(--im-red-600)';
+          status.classList.remove('hidden');
+          return;
+        }
+        closeModal('modal-edit-class');
+        if (typeof ndCelebrateOnReload === 'function') ndCelebrateOnReload(doneMsg);
+        location.reload();
+      } catch (e) {
+        status.textContent = 'Network error — try again.';
+        status.style.color = 'var(--im-red-600)';
+        status.classList.remove('hidden');
+      }
+    }
+
+    function toggleClassActive() {
+      const id = document.getElementById('edit-class-id').value;
+      const isActive = document.getElementById('edit-class-toggle').dataset.active === '1';
+      _classAction(`/api/class/${id}/set-active`, { active: !isActive }, isActive ? 'Class deactivated' : 'Class reactivated');
+    }
+
+    function removeClass() {
+      const id = document.getElementById('edit-class-id').value;
+      const name = document.getElementById('edit-class-name').value;
+      if (!confirm(`Delete "${name}"? It will disappear from the schedule. Past attendance and notes are kept.`)) return;
+      _classAction(`/api/class/${id}/remove`, {}, 'Class deleted');
+    }
+
+    // ── Meetup sign-ups: review queue (admin only) ──
+    function imSuStatus(msg, ok) {
+      const el = document.getElementById('im-su-status'); if (!el) return;
+      el.textContent = msg; el.style.color = ok ? 'var(--im-teal-600,#2E7D6B)' : 'var(--im-red-600)';
+    }
+    async function imSuLoad() {
+      const box = document.getElementById('im-su-list'); if (!box) return;
+      box.textContent = '';
+      let data;
+      try { data = await (await fetch('/api/backstage/rsvp-review')).json(); }
+      catch (e) { imSuStatus('Could not load sign-ups.', false); return; }
+      if (!data.ok) { imSuStatus(data.error || 'Could not load sign-ups.', false); return; }
+      const seen = new Set();
+      data.unmatched.forEach(u => {
+        if (seen.has(u.name_key)) return; seen.add(u.name_key);
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid rgba(27,21,17,.15);';
+        const label = document.createElement('span'); label.style.cssText = 'flex:1;min-width:180px;font-size:14px;';
+        label.textContent = u.meetup_name + ' · ' + u.class_name + ' · ' + u.session_date;
+        const sel = document.createElement('select'); sel.className = 'im-select'; sel.style.maxWidth = '220px';
+        const blank = document.createElement('option'); blank.value = ''; blank.textContent = 'Who is this?'; sel.appendChild(blank);
+        data.members.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name; sel.appendChild(o); });
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'im-btn-outline'; btn.textContent = 'LINK';
+        btn.addEventListener('click', async () => {
+          if (!sel.value) { imSuStatus('Choose a member first.', false); return; }
+          try {
+            const r = await (await fetch('/api/backstage/rsvp-link', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ attendee_id: u.id, client_id: sel.value }) })).json();
+            if (!r.ok) { imSuStatus(r.error || 'Could not link.', false); return; }
+            imSuStatus('Linked.', true); imSuLoad();
+          } catch (e) { imSuStatus('Network error.', false); }
+        });
+        row.appendChild(label); row.appendChild(sel); row.appendChild(btn); box.appendChild(row);
+      });
+      if (!seen.size) {
+        const p = document.createElement('p'); p.style.cssText = 'margin:0;font-size:13px;color:var(--im-ink-500);';
+        p.textContent = 'All sign-ups are matched to members.'; box.appendChild(p);
+      }
+    }
+    async function imSuImport() {
+      const file = document.getElementById('im-su-file').files[0];
+      const day = document.getElementById('im-su-date').value;
+      if (!file || !day) { imSuStatus('Choose a class date and a file.', false); return; }
+      try {
+        const r = await (await fetch('/api/backstage/rsvp-import', { method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ class_id: document.getElementById('im-su-class').value, date: day, csv: await file.text() }) })).json();
+        if (!r.ok) { imSuStatus(r.error || 'Import failed.', false); return; }
+        imSuStatus(r.matched + ' matched, ' + r.unmatched + ' to review.', true); imSuLoad();
+      } catch (e) { imSuStatus('Network error.', false); }
+    }
+    if (document.getElementById('im-su-list')) { imSuLoad(); }
+
+    // Pull classes, sessions and RSVP counts from Meetup (POST /api/backstage/sync-classes).
+    async function imSyncClasses() {
+      const btn = document.getElementById('im-sync-btn');
+      const status = document.getElementById('im-sync-status');
+      const L = btn.dataset;
+      btn.disabled = true; btn.textContent = L.busy;
+      try {
+        const res  = await fetch('/api/backstage/sync-classes', { method: 'POST' });
+        const data = await res.json().catch(() => ({ ok: false, error: 'HTTP ' + res.status }));
+        if (!data.ok) { status.textContent = L.fail + ': ' + (data.error || ''); status.style.color = 'var(--im-red-600)'; return; }
+        status.textContent = L.done + ' · ' + data.new_sessions + ' new / ' + data.updated_sessions + ' updated sessions';
+        status.style.color = 'var(--im-teal-600)';
+        setTimeout(() => location.reload(), 1200);
+      } catch (e) {
+        status.textContent = L.net; status.style.color = 'var(--im-red-600)';
+      } finally {
+        btn.disabled = false; btn.textContent = L.idle;
       }
     }
   </script>

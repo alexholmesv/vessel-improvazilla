@@ -72,16 +72,8 @@
 
     {# ── Teaching group (new, 14.4): the Ensemble-Room-only items,
          inserted between Stage and Backstage per the merged-home design ── #}
-    <div class="im-eyebrow px-2 pt-5 pb-1">Teaching</div>
-
-    <a href="/ensemble-room" class="nav-item {% if request.path == '/ensemble-room' %}active{% endif %}">
-      This Week
-    </a>
-    <a href="/ensemble-room#activity-box" class="nav-item">
-      Activity Box
-    </a>
-    <a href="/ensemble-room#message-students" class="nav-item">
-      Message Students
+    <a href="/ensemble-room" class="nav-item {% if request.path == '/ensemble-room' %}active{% endif %}" style="margin-top:14px;">
+      Teaching Dashboard
     </a>
 
     {% if show_backstage | default(true) %}

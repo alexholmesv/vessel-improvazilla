@@ -10,7 +10,7 @@
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">ACTIVITY LOG</h1>
 <p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">Every action, every stage &mdash; a live record of what's changed.</p>
 
-<form method="get" class="im-filterbar" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+<form method="get" class="im-filterbar nd-hide" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
   <input type="search" name="name" value="{{ filter_name }}" placeholder="Search by name&hellip;" style="flex:1;min-width:200px;">
   <select name="role">
     <option value="">All roles</option>
@@ -26,7 +26,7 @@
 {% if not entries %}
 <div class="im-empty"><div class="im-display" style="font-size:18px;">NO ACTIVITY YET</div></div>
 {% else %}
-<table class="im-table">
+<table class="im-table nd-t-log">
   <thead><tr><th>Date &amp; time</th><th>Who</th><th>Role</th><th>Action</th></tr></thead>
   <tbody>
     {% for e in entries %}

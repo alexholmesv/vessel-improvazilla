@@ -47,3 +47,12 @@ function closeModal(id) {
   }
   document.body.style.overflow = '';
 }
+
+/* Esc closes the top-most open slide-over, otherwise the inbox panel (2026-11-09). */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const open = document.querySelectorAll('.im-slideover.open');
+  if (open.length) { closeModal(open[open.length - 1].id); return; }
+  const backdrop = document.getElementById('inbox-backdrop');
+  if (backdrop && !backdrop.classList.contains('hidden') && typeof inboxClose === 'function') inboxClose();
+});

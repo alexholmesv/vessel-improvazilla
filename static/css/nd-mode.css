@@ -367,6 +367,11 @@ body[data-nd-declutter="1"][data-nd-navbar="visible"] #im-nd-chrome-controls {
   filter: blur(1.5px);
   pointer-events: none;
 }
+/* WHY: the fixed chrome strip (top 14px, 40px tall) covered each page's primary buttons
+   (+ ADD PERFORMER, + ADD CLASS). Reserve its height when the header is hidden. */
+body[data-nd-declutter="1"]:not([data-nd-navbar="visible"]) #im-main-shell > main {
+  padding-top: 64px;
+}
 body[data-nd-declutter="1"] footer {
   display: none;
 }

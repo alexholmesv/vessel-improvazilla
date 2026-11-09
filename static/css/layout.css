@@ -49,3 +49,62 @@ body {
 #role-menu { transition: opacity var(--im-snap), transform var(--im-snap); }
 #profile-menu.hidden,
 #role-menu.hidden { opacity: 0; pointer-events: none; transform: translateY(-4px); }
+
+/* ─────────────────────────────────────────────────────────────
+   Mobile navigation drawer + small-screen overflow (2026-11-09)
+   WHY: below the lg breakpoint the sidebar is display:none and there was
+   no control to open it, so no section was reachable on a phone.
+   ───────────────────────────────────────────────────────────── */
+#im-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+  border: var(--im-bd-thick);
+  background: var(--im-surface-100);
+  color: var(--im-ink-900);
+  cursor: pointer;
+  box-shadow: var(--im-shadow-sm);
+}
+#im-nav-backdrop { display: none; }
+
+@media (max-width: 1023px) {
+  #im-nav-toggle { display: flex; }
+  body[data-nav-open="1"] #main-sidebar {
+    display: flex !important;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    height: auto;
+    width: min(300px, 86vw);
+    z-index: 70;
+    box-shadow: var(--im-shadow-lg);
+  }
+  body[data-nav-open="1"] #im-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0 0;
+    z-index: 65;
+    background: rgba(20, 18, 16, .45);
+  }
+}
+
+@media (max-width: 640px) {
+  /* WHY: wide tables (Performers, Activity Log, Finances, Classes) pushed the
+     whole page sideways; let the table itself scroll instead. */
+  .im-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .im-btn-primary, .im-btn-outline, .im-btn-danger { max-width: 100%; white-space: normal; }
+}
+
+@media (max-width: 640px) {
+  /* WHY: the menu button added 52px to the header's right-hand group; compact it so
+     inbox / role / ND / profile all stay on screen at 390px. */
+  #im-sticky-header > div { padding-left: 12px; padding-right: 12px; }
+  #im-sticky-header .gap-6 { gap: 8px; }
+  #im-nav-toggle { margin-right: 8px; }
+  /* WHY: month cells are ~48px wide on a phone; clip chip text instead of widening the grid. */
+  .im-monthrow .im-classchip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

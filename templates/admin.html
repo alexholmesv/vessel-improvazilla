@@ -57,7 +57,9 @@
     </div>
     {% if show_roster %}
     <div style="display:flex;gap:10px;">
-      <button class="im-btn-outline" disabled title="CSV export isn't wired up yet.">EXPORT</button>
+      <button class="im-btn-outline" onclick="openModal('modal-import-people')">{{ _('IMPORT') }}</button>
+      <a class="im-btn-outline" href="/api/person/export?format=xlsx" style="text-decoration:none;display:inline-flex;align-items:center;" download>{{ _('EXPORT XLSX') }}</a>
+      <a class="im-btn-outline" href="/api/person/export?format=csv" style="text-decoration:none;display:inline-flex;align-items:center;" download>{{ _('EXPORT CSV') }}</a>
       <button id="addPerformerBtn" class="im-btn-primary" onclick="openModal('modal-add-person')">+ ADD PERFORMER</button>
     </div>
     {% endif %}
@@ -65,20 +67,24 @@
 
   {% if show_roster %}
   {# ── Performers roster table — real users/performers rows ── #}
-  <table class="im-table">
+  <table class="im-table nd-t-roster">
     <thead><tr><th>Name</th><th>Role</th><th>Classes</th><th>Status</th><th></th></tr></thead>
     <tbody>
       {% for u in performers %}
       <tr>
         <td>{{ u.name }}</td>
         <td>
-          {% if u.identity == 'teacher' %}<span class="im-badge im-badge-gold">TEACHER</span>
+          {% if u.identity == 'stage_manager' %}<span class="im-badge im-badge-red">{{ _('STAGE MANAGER') }}</span>
+          {% elif u.identity == 'teacher' %}<span class="im-badge im-badge-gold">TEACHER</span>
           {% elif u.is_volunteer %}<span class="im-badge im-badge-surface">VOLUNTEER</span>
           {% else %}<span class="im-badge im-badge-teal">PERFORMER</span>{% endif %}
         </td>
         <td>{{ u.enrolled_classes | length }}</td>
         <td><span class="im-status-dot" style="background:{{ 'var(--im-teal-600,#2E7D6B)' if u.is_active else 'var(--im-ink-300)' }};"></span>{{ 'Active' if u.is_active else 'Inactive' }}</td>
-        <td>{% if u.email %}<a href="mailto:{{ u.email }}">Message</a>{% endif %}</td>
+        <td style="white-space:nowrap;">{% if u.email %}<a href="mailto:{{ u.email }}">Message</a>{% endif %}
+          <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:12px;margin-left:8px;"
+                  data-id="{{ u.id }}" data-name="{{ u.name }}" data-identity="{{ u.identity or 'student' }}" data-meetup="{{ u.meetup_name or '' }}"
+                  data-active="{{ 1 if u.is_active else 0 }}" onclick="openEditPerson(this)">EDIT</button></td>
       </tr>
       {% else %}
       <tr><td colspan="5"><div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">No performers yet.</p></div></td></tr>
@@ -149,6 +155,67 @@
     </div>
   </div>
 
+  {# ══ Edit Performer slide-over (2026-11-09) — rename, role, deactivate, delete ══ #}
+  <div id="modal-edit-person" class="im-slideover hidden">
+    <div class="im-slideover-overlay" onclick="closeModal('modal-edit-person')"></div>
+    <div class="im-slideover-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">Edit Person</h3>
+        <button onclick="closeModal('modal-edit-person')" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px;">
+        <input type="hidden" id="edit-person-id">
+        <div class="im-field"><label class="im-form-label" for="edit-person-name">Name</label>
+          <input type="text" id="edit-person-name" class="im-input"></div>
+        <div class="im-field"><label class="im-form-label" for="edit-person-meetup">Meetup name (if different)</label>
+          <input type="text" id="edit-person-meetup" class="im-input" placeholder="Nickname they use on Meetup"></div>
+        <div class="im-field"><label class="im-form-label" for="edit-person-role">Role</label>
+          <select id="edit-person-role" class="im-select">
+            <option value="student">Performer</option><option value="teacher">Teacher</option><option value="stage_manager">Stage manager</option>
+          </select></div>
+        <div style="margin-top:22px;padding-top:16px;border-top:var(--im-bd);display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="edit-person-toggle" onclick="togglePersonActive()" class="im-btn-outline" style="flex:1;">Deactivate</button>
+          <button type="button" onclick="deletePerson()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">Delete</button>
+        </div>
+        <div id="edit-person-status" class="hidden" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--im-red-600);"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+        <button onclick="closeModal('modal-edit-person')" class="im-btn-outline" style="flex:1;">Cancel</button>
+        <button onclick="savePerson()" class="im-btn-primary" style="flex:1;">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  {# ══ Import Performers slide-over (2026-11-09) — .xlsx / .csv batch import ══ #}
+  <div id="modal-import-people" class="im-slideover hidden">
+    <div class="im-slideover-overlay" onclick="closeModal('modal-import-people')"></div>
+    <div class="im-slideover-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+        <h3 style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">{{ _('Import Performers') }}</h3>
+        <button onclick="closeModal('modal-import-people')" aria-label="{{ _('Close') }}" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px;">
+        <div class="im-field">
+          <p style="margin:0 0 8px;font-size:13px;color:var(--im-ink-700);">{{ _('Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password (all optional). Older .xls files must be saved as .xlsx first.') }}</p>
+          <a href="/api/person/import-template?format=xlsx" download style="font-size:13px;">{{ _('Download template (.xlsx)') }}</a>
+          &nbsp;&middot;&nbsp;
+          <a href="/api/person/import-template?format=csv" download style="font-size:13px;">{{ _('.csv') }}</a>
+        </div>
+        <div class="im-field">
+          <label class="im-form-label" for="import-people-file">{{ _('File') }}</label>
+          <input type="file" id="import-people-file" class="im-input" accept=".xlsx,.csv">
+          <p style="margin:6px 0 0;font-size:12px;color:var(--im-ink-500);">{{ _('Blank passwords use the vessel default initial passphrase; everyone must change it at first login. Emails that already exist are skipped.') }}</p>
+        </div>
+        <div id="import-people-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+        <ul id="import-people-skipped" style="margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--im-ink-700);"></ul>
+      </div>
+      <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+        <button onclick="closeModal('modal-import-people')" class="im-btn-outline" style="flex:1;">{{ _('Close') }}</button>
+        <button id="import-people-btn" onclick="importPeople()" class="im-btn-primary" style="flex:1;">{{ _('Import') }}</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     window.ND_WIZARD_BTN_CLASSES = { back: 'im-btn-outline h-10 px-4', next: 'im-btn-primary h-10 px-5' };
 
@@ -166,6 +233,44 @@
     // page-global now (static/js/im-slideover.js) so every CRUD entry
     // point on this vessel can use the same .im-slideover pattern,
     // not just whichever admin.html branch happened to define them.
+
+    async function importPeople() {
+      const input  = document.getElementById('import-people-file');
+      const status = document.getElementById('import-people-status');
+      const list   = document.getElementById('import-people-skipped');
+      const btn    = document.getElementById('import-people-btn');
+      const show = (msg, ok) => {
+        status.textContent = msg;
+        status.style.color = ok ? 'var(--im-teal-600,#2E7D6B)' : 'var(--im-red-600)';
+        status.classList.remove('hidden');
+      };
+      list.textContent = '';
+      if (!input.files.length) { show('Choose a .xlsx or .csv file first.', false); return; }
+      const fd = new FormData();
+      fd.append('file', input.files[0]);
+      btn.disabled = true;
+      try {
+        const res  = await fetch('/api/person/bulk-upload', { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({ ok: false, error: 'Unexpected server response (' + res.status + ').' }));
+        if (!data.ok) { show(data.error || 'Import failed.', false); return; }
+        const issues = (data.skipped || []).concat(data.warnings || []);
+        show('Imported ' + data.created.length + ' · skipped/flagged ' + issues.length + '.', issues.length === 0);
+        issues.forEach(function (s) {
+          const li = document.createElement('li');
+          const who = (s.row && (s.row.name || s.row.email)) || 'row';
+          li.textContent = who + ' — ' + s.reason;
+          list.appendChild(li);
+        });
+        if (data.created.length) {
+          btn.textContent = 'Done';
+          btn.onclick = function () { location.reload(); };
+        }
+      } catch (e) {
+        show('Network error — try again.', false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
 
     async function createPerson() {
       const name     = document.getElementById('new-person-name').value.trim();
@@ -269,11 +374,11 @@
     </div>
     <div class="im-statcard">
       <p class="im-stat-label">SEATS SOLD</p>
-      <p class="im-stat-value" style="color:var(--im-red-600);">{{ shows | sum(attribute='tickets_sold') | default(0) }}</p>
+      <p class="im-stat-value" style="color:var(--im-red-600);">{{ shows | map(attribute='tickets_sold') | select | sum }}</p>
     </div>
     <div class="im-statcard">
       <p class="im-stat-label">TOTAL CAPACITY</p>
-      <p class="im-stat-value">{{ shows | sum(attribute='capacity') | default(0) }}</p>
+      <p class="im-stat-value">{{ shows | map(attribute='capacity') | select | sum }}</p>
     </div>
   </section>
 
@@ -567,4 +672,46 @@
   {% endif %}
 
 </div>
+  <script>
+    let _personActive = true;
+    function openEditPerson(btn) {
+      document.getElementById('edit-person-id').value = btn.dataset.id;
+      document.getElementById('edit-person-name').value = btn.dataset.name;
+      document.getElementById('edit-person-role').value = btn.dataset.identity;
+      document.getElementById('edit-person-meetup').value = btn.dataset.meetup || '';
+      _personActive = btn.dataset.active === '1';
+      document.getElementById('edit-person-toggle').textContent = _personActive ? 'Deactivate' : 'Reactivate';
+      document.getElementById('edit-person-status').classList.add('hidden');
+      openModal('modal-edit-person');
+    }
+    async function _personPost(url, body) {
+      const st = document.getElementById('edit-person-status');
+      try {
+        const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+        const data = await res.json();
+        if (!data.ok) { st.textContent = data.error || 'Action failed.'; st.classList.remove('hidden'); return false; }
+        return true;
+      } catch (e) { st.textContent = 'Network error — try again.'; st.classList.remove('hidden'); return false; }
+    }
+    async function savePerson() {
+      const id = document.getElementById('edit-person-id').value;
+      const name = document.getElementById('edit-person-name').value.trim();
+      const st = document.getElementById('edit-person-status');
+      if (!name) { st.textContent = 'Name cannot be blank.'; st.classList.remove('hidden'); return; }
+      if (!await _personPost('/api/person/update-details', { person_id: id, name: name })) return;
+      if (!await _personPost('/api/person/meetup-name', { person_id: id, meetup_name: document.getElementById('edit-person-meetup').value })) return;
+      if (!await _personPost('/api/person/set-role', { person_id: id, identity: document.getElementById('edit-person-role').value })) return;
+      location.reload();
+    }
+    async function togglePersonActive() {
+      const id = document.getElementById('edit-person-id').value;
+      if (await _personPost('/api/person/set-active', { person_id: id, is_active: !_personActive })) location.reload();
+    }
+    async function deletePerson() {
+      const id = document.getElementById('edit-person-id').value;
+      const name = document.getElementById('edit-person-name').value;
+      if (!confirm('Delete ' + name + '? They can be restored for 24 hours.')) return;
+      if (await _personPost('/api/person/delete', { person_id: id })) location.reload();
+    }
+  </script>
 {% endblock %}

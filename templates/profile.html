@@ -21,7 +21,7 @@
      shifts feature entirely (per improvazilla-vessel.md), but this ribbon was ported
      verbatim from BigYes's profile.html and showed shifts_claimed unconditionally to
      every performer regardless of any feature flag. Reflowed 5→4 columns. #}
-  <section class="im-ribbon" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-bottom:24px;">
+  <section class="im-ribbon nd-hide" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-bottom:24px;">
     <div>
       <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">YES-AND POINTS</p>
       <p class="im-display" style="font-size:40px;margin:0;color:var(--im-gold-500);">{{ points_breakdown.total_pts }}</p>
@@ -58,7 +58,7 @@
     {% endif %}
   </section>
 
-  <section>
+  <section class="nd-hide">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">ACHIEVEMENTS</h2>
     {% if not trophies %}
     <p style="margin:0;color:var(--im-ink-500);font-size:14px;">No trophies yet &mdash; keep showing up!</p>
