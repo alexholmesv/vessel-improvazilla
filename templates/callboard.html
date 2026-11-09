@@ -17,7 +17,7 @@
 {% block title %}{{ _('Improvazilla — Callboard') }}{% endblock %}
 {% block content %}
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('THE CALLBOARD') }}</h1>
-<p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('Break the news to everyone at once — one message, every inbox it needs, simultaneously.') }}</p>
+<p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('Break the news to everyone at once — one message, every inbox it needs, simultaneously.') }}</p>
 
 <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;">
   <div class="im-panel">
@@ -39,20 +39,20 @@
       <label class="im-form-label" for="cb-msg">{{ _('MESSAGE') }}</label>
       <textarea class="im-textarea" id="cb-msg" name="message_body" rows="4" placeholder="{{ _('e.g. Rehearsal moved to Room B — here we go') }}" required></textarea>
       <button type="submit" class="im-btn-danger">{{ _('TRANSMIT') }}</button>
-      <div id="cb-status" style="margin-top:10px;font-size:13px;"></div>
+      <div id="cb-status" style="margin-top:10px;font-size:15px;"></div>
     </form>
   </div>
   <div class="im-panel nd-hide">
     <h2 class="im-display" style="font-size:18px;margin:0 0 16px;">{{ _('TRANSMISSION LOG') }}</h2>
     {% if not mail_logs %}
-    <div style="font-size:13px;color:var(--im-ink-300);">{{ _('No transmissions yet.') }}</div>
+    <div style="font-size:15px;color:var(--im-ink-300);">{{ _('No transmissions yet.') }}</div>
     {% endif %}
     {% for log in mail_logs %}
-    <div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--im-line);font-size:13px;">
+    <div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--im-line);font-size:15px;">
       <span>{{ log.subject | default('(no subject)') | truncate(48) }}</span>
       <span class="im-badge im-badge-teal">{{ log.status | default('SENT') | upper }}</span>
     </div>
-    <div style="font-size:11px;color:var(--im-ink-300);margin:-8px 0 8px;">{{ log.created_at | default('') }} &middot; to {{ log.recipient_count | default('?') }} inbox(es)</div>
+    <div style="font-size:13px;color:var(--im-ink-300);margin:-8px 0 8px;">{{ log.created_at | default('') }} &middot; to {{ log.recipient_count | default('?') }} inbox(es)</div>
     {% endfor %}
   </div>
 </div>

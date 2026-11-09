@@ -23,20 +23,20 @@
      every performer regardless of any feature flag. Reflowed 5→4 columns. #}
   <section class="im-ribbon nd-hide" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-bottom:24px;">
     <div>
-      <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('YES-AND POINTS') }}</p>
+      <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('YES-AND POINTS') }}</p>
       <p class="im-display" style="font-size:40px;margin:0;color:var(--im-gold-500);">{{ points_breakdown.total_pts }}</p>
-      <p style="font-size:12px;color:var(--im-ink-300);margin:0;">{{ _('Lifetime') }}</p>
+      <p style="font-size:14px;color:var(--im-ink-300);margin:0;">{{ _('Lifetime') }}</p>
     </div>
     <div>
-      <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('ATTENDANCE') }}</p>
+      <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('ATTENDANCE') }}</p>
       <p class="im-display" style="font-size:24px;margin:0;">{{ points_breakdown.attendance_count }} {{ _('sessions') }}</p>
     </div>
     <div>
-      <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('CHALLENGES') }}</p>
+      <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('CHALLENGES') }}</p>
       <p class="im-display" style="font-size:24px;margin:0;">{{ points_breakdown.challenges_wins }} {{ _('won') }}</p>
     </div>
     <div>
-      <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('BALANCE') }}</p>
+      <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('BALANCE') }}</p>
       <p class="im-display" style="font-size:24px;margin:0;">{{ points_breakdown.total_pts }} {{ _('pts') }}</p>
     </div>
   </section>
@@ -51,7 +51,7 @@
       <div class="im-panel">
         <span class="im-badge im-badge-teal">{{ _('ACTIVE') }}</span>
         <h3 style="margin:8px 0 4px;font-size:16px;">{{ c.title }}</h3>
-        <p style="margin:0;font-size:13px;color:var(--im-ink-500);">{{ c.schedule }} &middot; {{ c.teacher_name }}</p>
+        <p style="margin:0;font-size:15px;color:var(--im-ink-500);">{{ c.schedule }} &middot; {{ c.teacher_name }}</p>
       </div>
       {% endfor %}
     </div>
@@ -61,7 +61,7 @@
   {% if my_payments %}
   <section style="margin-bottom:24px;">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('MY PAYMENTS') }}</h2>
-    <p style="margin:0 0 8px;font-size:14px;">{{ _('Paid') }} <strong>&yen;{{ '{:,.0f}'.format(my_payments.paid) }}</strong> &middot;
+    <p style="margin:0 0 8px;font-size:16px;">{{ _('Paid') }} <strong>&yen;{{ '{:,.0f}'.format(my_payments.paid) }}</strong> &middot;
       {% if my_payments.balance > 0 %}<strong style="color:var(--im-red-600);">{{ _('owes') }} &yen;{{ '{:,.0f}'.format(my_payments.balance) }}</strong>
       {% elif my_payments.balance < 0 %}<strong style="color:var(--im-teal-600);">{{ _('ahead by') }} &yen;{{ '{:,.0f}'.format(-my_payments.balance) }}</strong>
       {% else %}<strong>{{ _('square') }}</strong>{% endif %}</p>
@@ -76,13 +76,13 @@
   <section class="nd-hide">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('ACHIEVEMENTS') }}</h2>
     {% if not trophies %}
-    <p style="margin:0;color:var(--im-ink-500);font-size:14px;">{{ _('No trophies yet — keep showing up!') }}</p>
+    <p style="margin:0;color:var(--im-ink-500);font-size:16px;">{{ _('No trophies yet — keep showing up!') }}</p>
     {% else %}
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       {% for t in trophies %}
       <div style="text-align:center;" title="{{ t.description }}">
         <div class="im-achv" aria-hidden="true">{{ t.icon }}</div>
-        <p style="margin:6px 0 0;font-size:11px;color:var(--im-ink-500);max-width:72px;">{{ t.name }}</p>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--im-ink-500);max-width:72px;">{{ t.name }}</p>
       </div>
       {% endfor %}
     </div>

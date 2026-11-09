@@ -30,7 +30,7 @@
         {{ _('Inbox') }}
       </span>
       <span id="inbox-unread-pill" class="px-2 py-0.5"
-            style="background:var(--im-red-600);font-family:var(--im-f-mono);font-size:10px;
+            style="background:var(--im-red-600);font-family:var(--im-f-mono);font-size:12px;
                    color:white;font-weight:700;display:none;"></span>
     </div>
     <div class="flex items-center gap-2">
@@ -77,7 +77,7 @@
          style="width:240px;border-right:1.5px solid var(--im-ink-900);background:var(--im-surface-200);">
       <div id="inbox-empty"
            class="flex flex-col items-center justify-center h-full px-6 text-center"
-           style="color:var(--im-ink-300);font-family:var(--im-f-mono);font-size:11px;
+           style="color:var(--im-ink-300);font-family:var(--im-f-mono);font-size:13px;
                   letter-spacing:.08em;text-transform:uppercase;">
         <svg class="h-8 w-8 mb-3 opacity-30" fill="none" stroke="currentColor"
              stroke-width="1.2" viewBox="0 0 24 24">
@@ -98,7 +98,7 @@
       <!-- Placeholder when no message selected -->
       <div id="inbox-placeholder"
            class="flex flex-1 items-center justify-center"
-           style="color:var(--im-ink-300);font-family:var(--im-f-mono);font-size:11px;
+           style="color:var(--im-ink-300);font-family:var(--im-f-mono);font-size:13px;
                   letter-spacing:.08em;text-transform:uppercase;">
         {{ _('Select a message') }}
       </div>
@@ -110,7 +110,7 @@
           <p id="inbox-thread-subject"
              style="font-family:var(--im-f-sans);font-weight:700;font-size:15px;color:var(--im-ink-900);"></p>
           <p id="inbox-thread-meta"
-             style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);margin-top:2px;"></p>
+             style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);margin-top:2px;"></p>
         </div>
         <!-- Message + reply bubbles -->
         <div id="inbox-thread-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
@@ -127,7 +127,7 @@
             <button id="inbox-send-btn" onclick="inboxSendReply()"
                     class="shrink-0 px-4 py-2 text-sm font-bold uppercase focus:outline-none"
                     style="background:var(--im-gold-500);border:var(--im-bd-thick);color:var(--im-ink-900);
-                           font-family:var(--im-f-display);font-size:11px;letter-spacing:.06em;
+                           font-family:var(--im-f-display);font-size:13px;letter-spacing:.06em;
                            box-shadow:3px 3px 0 0 var(--im-ink-900);transition:box-shadow 80ms,transform 80ms;
                            align-self:flex-end;cursor:pointer;"
                     onmouseover="this.style.boxShadow='1px 1px 0 0 var(--im-ink-900)';this.style.transform='translate(2px,2px)'"
@@ -135,7 +135,7 @@
               {{ _('Send') }}
             </button>
           </div>
-          <p id="inbox-reply-hint" class="mt-1" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);">
+          <p id="inbox-reply-hint" class="mt-1" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);">
             {{ _('Ctrl+Enter to send') }}
           </p>
         </div>
@@ -160,7 +160,7 @@
   var _THREAD_SKELETON =
     '<div class="shrink-0 px-5 py-3" style="border-bottom:1.5px solid var(--im-surface-300);">' +
       '<p id="inbox-thread-subject" style="font-family:var(--im-f-sans);font-weight:700;font-size:15px;color:var(--im-ink-900);"></p>' +
-      '<p id="inbox-thread-meta" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);margin-top:2px;"></p>' +
+      '<p id="inbox-thread-meta" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);margin-top:2px;"></p>' +
     '</div>' +
     '<div id="inbox-thread-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>' +
     '<div class="shrink-0 px-5 pb-4 pt-3" style="border-top:1.5px solid var(--im-surface-300);">' +
@@ -171,11 +171,11 @@
           'onkeydown="if(event.key===\'Enter\'&&(event.ctrlKey||event.metaKey))inboxSendReply();"></textarea>' +
         '<button id="inbox-send-btn" onclick="inboxSendReply()" ' +
           'class="shrink-0 px-4 py-2 text-sm font-bold uppercase focus:outline-none" ' +
-          'style="background:var(--im-gold-500);border:var(--im-bd-thick);color:var(--im-ink-900);font-family:var(--im-f-display);font-size:11px;letter-spacing:.06em;box-shadow:3px 3px 0 0 var(--im-ink-900);transition:box-shadow 80ms,transform 80ms;align-self:flex-end;cursor:pointer;" ' +
+          'style="background:var(--im-gold-500);border:var(--im-bd-thick);color:var(--im-ink-900);font-family:var(--im-f-display);font-size:13px;letter-spacing:.06em;box-shadow:3px 3px 0 0 var(--im-ink-900);transition:box-shadow 80ms,transform 80ms;align-self:flex-end;cursor:pointer;" ' +
           'onmouseover="this.style.boxShadow=\'1px 1px 0 0 var(--im-ink-900)\';this.style.transform=\'translate(2px,2px)\'" ' +
           'onmouseout="this.style.boxShadow=\'3px 3px 0 0 var(--im-ink-900)\';this.style.transform=\'\'">Send</button>' +
       '</div>' +
-      '<p id="inbox-reply-hint" class="mt-1" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);">Ctrl+Enter to send</p>' +
+      '<p id="inbox-reply-hint" class="mt-1" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);">Ctrl+Enter to send</p>' +
     '</div>';
 
   function _esc(s) {
@@ -232,10 +232,10 @@
         ? '→ ' + _esc(n.recipient_email)
         : 'from ' + _esc(n.sender_name);
       btn.innerHTML =
-        '<p class="inbox-row-subject" style="font-family:var(--im-f-sans);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--im-ink-900);font-weight:' + (!n.is_read && !n.is_sent ? '700' : '500') + ';">' +
+        '<p class="inbox-row-subject" style="font-family:var(--im-f-sans);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--im-ink-900);font-weight:' + (!n.is_read && !n.is_sent ? '700' : '500') + ';">' +
         dot + _esc(n.subject) + '</p>' +
-        '<p class="inbox-row-meta" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);margin-top:2px;">' + meta + '</p>' +
-        '<p class="inbox-row-meta" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);">' + _fmt(n.created_at) + '</p>';
+        '<p class="inbox-row-meta" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);margin-top:2px;">' + meta + '</p>' +
+        '<p class="inbox-row-meta" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);">' + _fmt(n.created_at) + '</p>';
       wrap.appendChild(btn);
 
       // New row (not present in the previous render) slides/fades in instead
@@ -286,7 +286,7 @@
     const orig = document.createElement('div');
     orig.style.cssText = 'background:var(--im-surface-200);border:1px solid var(--im-surface-300);padding:12px 14px;';
     orig.innerHTML =
-      '<p class="inbox-bubble-meta" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em;">' +
+      '<p class="inbox-bubble-meta" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em;">' +
       _esc(n.sender_name) + ' · ' + _fmt(n.created_at) + '</p>' +
       '<p class="inbox-bubble-body" style="font-family:var(--im-f-sans);font-size:13.5px;color:var(--im-ink-700);white-space:pre-wrap;line-height:1.6;">' + _esc(n.body) + '</p>';
     body.appendChild(orig);
@@ -299,7 +299,7 @@
         'padding:10px 14px;border:1px solid var(--im-surface-300);' +
         (mine ? 'background:var(--im-gold-300);margin-left:32px;' : 'background:var(--im-surface-100);margin-right:32px;');
       el.innerHTML =
-        '<p class="inbox-bubble-meta" style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;">' +
+        '<p class="inbox-bubble-meta" style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;">' +
         _esc(r.sender_name) + ' · ' + _fmt(r.created_at) + '</p>' +
         '<p class="inbox-bubble-body" style="font-family:var(--im-f-sans);font-size:13.5px;color:var(--im-ink-700);white-space:pre-wrap;line-height:1.6;">' + _esc(r.body) + '</p>';
       body.appendChild(el);
@@ -484,20 +484,20 @@ function composeMsg(preEmail) {
     </div>
     <div class="flex-1 overflow-y-auto px-5 py-4">
       <div class="mb-3">
-        <label style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);text-transform:uppercase;letter-spacing:.08em;">To</label>
+        <label style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);text-transform:uppercase;letter-spacing:.08em;">To</label>
         <select id="compose-recipient" class="w-full mt-1 px-3 py-2 text-sm"
                 style="border:var(--im-bd-thick);background:var(--im-surface-100);color:var(--im-ink-700);font-family:var(--im-f-sans);">
           <option value="">Loading…</option>
         </select>
       </div>
       <div class="mb-3">
-        <label style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);text-transform:uppercase;letter-spacing:.08em;">Subject</label>
+        <label style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);text-transform:uppercase;letter-spacing:.08em;">Subject</label>
         <input id="compose-subject" type="text" placeholder="What's this about?"
                class="w-full mt-1 px-3 py-2 text-sm"
                style="border:var(--im-bd-thick);background:var(--im-surface-100);color:var(--im-ink-700);font-family:var(--im-f-sans);">
       </div>
       <div>
-        <label style="font-family:var(--im-f-mono);font-size:10px;color:var(--im-ink-300);text-transform:uppercase;letter-spacing:.08em;">Message</label>
+        <label style="font-family:var(--im-f-mono);font-size:12px;color:var(--im-ink-300);text-transform:uppercase;letter-spacing:.08em;">Message</label>
         <textarea id="compose-body" rows="4" placeholder="Write your message…"
                   class="w-full mt-1 px-3 py-2 text-sm resize-none"
                   style="border:var(--im-bd-thick);background:var(--im-surface-100);color:var(--im-ink-700);font-family:var(--im-f-sans);line-height:1.5;"></textarea>

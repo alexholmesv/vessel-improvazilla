@@ -13,7 +13,7 @@
 {% block content %}
 <div style="max-width:480px;margin:0 auto;">
   <h1 class="im-display" style="font-size:26px;margin:0 0 4px;">{{ _('ACCOUNT + CONFIG') }}</h1>
-  <p style="margin:0 0 20px;font-size:12px;color:var(--im-ink-500);">{{ _('Pick your look for the Callboard and Challenge feed.') }}</p>
+  <p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('Pick your look for the Callboard and Challenge feed.') }}</p>
 
   <div class="im-panel">
     <label class="im-form-label">{{ _('AVATAR') }}</label>
@@ -31,7 +31,7 @@
     <label class="im-form-label" for="s-bio">{{ _('BIO') }}</label>
     <textarea class="im-textarea" id="s-bio" rows="3" placeholder="{{ _('Enter your bio…') }}">{{ current_user_bio | default('') }}</textarea>
 
-    <div id="s-profile-status" style="margin-bottom:10px;font-size:13px;"></div>
+    <div id="s-profile-status" style="margin-bottom:10px;font-size:15px;"></div>
     <button class="im-btn-primary" onclick="imSaveProfile()">{{ _('SAVE') }}</button>
   </div>
 
@@ -43,7 +43,7 @@
     <input class="im-input" id="s-pw-new" type="password" autocomplete="new-password">
     <label class="im-form-label" for="s-pw-confirm">{{ _('CONFIRM NEW PASSWORD') }}</label>
     <input class="im-input" id="s-pw-confirm" type="password" autocomplete="new-password">
-    <div id="s-pw-status" style="margin-bottom:10px;font-size:13px;"></div>
+    <div id="s-pw-status" style="margin-bottom:10px;font-size:15px;"></div>
     <button class="im-btn-primary" onclick="imSavePassword()">{{ _('UPDATE PASSWORD') }}</button>
   </div>
 </div>

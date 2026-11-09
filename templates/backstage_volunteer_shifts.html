@@ -40,10 +40,10 @@
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
       <div>
         <div style="font-weight:700;">{{ show.title }}</div>
-        <div style="font-size:13px;color:var(--im-ink-500);">{{ show.day }}{% if show.date %} &middot; {{ show.date }}{% endif %}{% if show.time %} &middot; {{ show.time }}{% endif %}</div>
+        <div style="font-size:15px;color:var(--im-ink-500);">{{ show.day }}{% if show.date %} &middot; {{ show.date }}{% endif %}{% if show.time %} &middot; {{ show.time }}{% endif %}</div>
       </div>
     </div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:15px;">
       {% for sh in shifts if sh.show_id == show.id %}
       <div><span class="im-badge {{ 'im-badge-teal' if sh.status == 'accepted' else 'im-badge-gold' }}">{{ sh.status | upper }}</span> {{ sh.role }}{% if sh.student_name %} &mdash; {{ sh.student_name }}{% endif %}</div>
       {% else %}

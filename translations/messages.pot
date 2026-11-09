@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 04:05+0000\n"
+"POT-Creation-Date: 2026-11-09 04:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,6 +61,9 @@ msgid "ACCOUNT + CONFIG"
 msgstr ""
 
 msgid "ACHIEVEMENTS"
+msgstr ""
+
+msgid "ACTING DRAW"
 msgstr ""
 
 msgid "ACTIVE"
@@ -261,6 +264,9 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+msgid "Cancelled on Meetup"
+msgstr ""
+
 msgid "Capacity"
 msgstr ""
 
@@ -295,6 +301,9 @@ msgid "Classes & Cohorts"
 msgstr ""
 
 msgid "Classes & Cohorts · Improvazilla"
+msgstr ""
+
+msgid "Click anywhere or press Esc to close."
 msgstr ""
 
 msgid "Close"
@@ -397,6 +406,9 @@ msgid "DEPLOY A PROMPT"
 msgstr ""
 
 msgid "DEPLOY TO CLASS"
+msgstr ""
+
+msgid "DRAW"
 msgstr ""
 
 msgid "Dashboard"
@@ -505,6 +517,9 @@ msgid "FILTER"
 msgstr ""
 
 msgid "FIRST NAME"
+msgstr ""
+
+msgid "FULL SCREEN"
 msgstr ""
 
 msgid "FULLY STAFFED"
@@ -925,6 +940,9 @@ msgstr ""
 msgid "Nothing else on the calendar yet."
 msgstr ""
 
+msgid "Nothing in the Scene Library yet for:"
+msgstr ""
+
 msgid "Nothing in the ledger yet."
 msgstr ""
 
@@ -983,6 +1001,9 @@ msgid "PRODUCTION MARGIN & ROI"
 msgstr ""
 
 msgid "PROFILE"
+msgstr ""
+
+msgid "PROMPT LIBRARY"
 msgstr ""
 
 msgid "Paid"
@@ -1458,6 +1479,11 @@ msgstr ""
 msgid "Tuesday Night Improv Jam"
 msgstr ""
 
+msgid ""
+"Two performers and a scene setup for the room. Nothing is sent to "
+"students."
+msgstr ""
+
 msgid "Type a name or email"
 msgstr ""
 
@@ -1533,6 +1559,9 @@ msgid "WHO MIGHT WALK"
 msgstr ""
 
 msgid "WHO PAID WHAT"
+msgstr ""
+
+msgid "WHO PLAYS WHAT, WHERE"
 msgstr ""
 
 msgid "WHO'S ON STAGE?"
@@ -1661,7 +1690,13 @@ msgstr ""
 msgid "pts"
 msgstr ""
 
+msgid "session"
+msgstr ""
+
 msgid "sessions"
+msgstr ""
+
+msgid "sign-ups"
 msgstr ""
 
 msgid "sign-ups back in the review queue."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 04:06+0000\n"
+"POT-Creation-Date: 2026-11-09 04:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -60,6 +60,9 @@ msgstr "アカウント+設定"
 
 msgid "ACHIEVEMENTS"
 msgstr "トロフィー"
+
+msgid "ACTING DRAW"
+msgstr "演技ドロー"
 
 msgid "ACTIVE"
 msgstr "稼働中"
@@ -253,6 +256,9 @@ msgstr "収支を見られる"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgid "Cancelled on Meetup"
+msgstr "Meetupで中止"
+
 msgid "Capacity"
 msgstr "定員"
 
@@ -288,6 +294,9 @@ msgstr "クラス&期"
 
 msgid "Classes & Cohorts · Improvazilla"
 msgstr "クラス&期 · Improvazilla"
+
+msgid "Click anywhere or press Esc to close."
+msgstr "どこかをクリックするかEscキーで閉じます。"
 
 msgid "Close"
 msgstr "閉じる"
@@ -390,6 +399,9 @@ msgstr "お題を出す"
 
 msgid "DEPLOY TO CLASS"
 msgstr "クラスに出す"
+
+msgid "DRAW"
+msgstr "ドロー"
 
 msgid "Dashboard"
 msgstr "ダッシュボード"
@@ -498,6 +510,9 @@ msgstr "絞り込み"
 
 msgid "FIRST NAME"
 msgstr "名"
+
+msgid "FULL SCREEN"
+msgstr "全画面"
 
 msgid "FULLY STAFFED"
 msgstr "スタッフ満員"
@@ -913,6 +928,9 @@ msgstr "ノートはセッションごとに保管されます。"
 msgid "Nothing else on the calendar yet."
 msgstr "ほかの予定はまだカレンダーにありません。"
 
+msgid "Nothing in the Scene Library yet for:"
+msgstr "シーンライブラリにまだ登録がありません:"
+
 msgid "Nothing in the ledger yet."
 msgstr "台帳にはまだ何もありません。"
 
@@ -969,6 +987,9 @@ msgstr "公演の利益率&ROI"
 
 msgid "PROFILE"
 msgstr "プロフィール"
+
+msgid "PROMPT LIBRARY"
+msgstr "お題ライブラリ"
 
 msgid "Paid"
 msgstr "支払済み"
@@ -1426,6 +1447,9 @@ msgstr "もう一度どうぞ。"
 msgid "Tuesday Night Improv Jam"
 msgstr "火曜ナイト インプロジャム"
 
+msgid "Two performers and a scene setup for the room. Nothing is sent to students."
+msgstr "ランダムな2人とシーン設定を教室向けに出します。生徒には何も送られません。"
+
 msgid "Type a name or email"
 msgstr "名前またはメールを入力"
 
@@ -1497,6 +1521,9 @@ msgstr "辞めそうな人"
 
 msgid "WHO PAID WHAT"
 msgstr "誰がいくら払った"
+
+msgid "WHO PLAYS WHAT, WHERE"
+msgstr "誰が・何を・どこで"
 
 msgid "WHO'S ON STAGE?"
 msgstr "ステージにいるのは誰?"
@@ -1618,8 +1645,14 @@ msgstr "出席"
 msgid "pts"
 msgstr "pt"
 
+msgid "session"
+msgstr "セッション"
+
 msgid "sessions"
 msgstr "セッション"
+
+msgid "sign-ups"
+msgstr "件の申込"
 
 msgid "sign-ups back in the review queue."
 msgstr "件の申込を確認待ちに戻しました。"

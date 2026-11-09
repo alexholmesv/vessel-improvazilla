@@ -8,7 +8,7 @@
 {% block title %}{{ _('Improvazilla — Activity Log') }}{% endblock %}
 {% block content %}
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('ACTIVITY LOG') }}</h1>
-<p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('Every action, every stage — a live record of what\'s changed.') }}</p>
+<p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('Every action, every stage — a live record of what\'s changed.') }}</p>
 
 <form method="get" class="im-filterbar nd-hide" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
   <input type="search" name="name" value="{{ filter_name }}" placeholder="{{ _('Search by name…') }}" style="flex:1;min-width:200px;">
@@ -31,10 +31,10 @@
   <tbody>
     {% for e in entries %}
     <tr>
-      <td style="font-family:var(--im-f-mono);font-size:12px;">{{ e.timestamp }}</td>
+      <td style="font-family:var(--im-f-mono);font-size:14px;">{{ e.timestamp }}</td>
       <td>{{ e.actor_name }}</td>
       <td>{{ e.actor_role | default('') | replace('_',' ') | title }}</td>
-      <td style="font-family:var(--im-f-mono);font-size:12px;">{{ e.message }}</td>
+      <td style="font-family:var(--im-f-mono);font-size:14px;">{{ e.message }}</td>
     </tr>
     {% endfor %}
   </tbody>

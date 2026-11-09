@@ -571,3 +571,14 @@ input[type="checkbox"]:not(.sr-only):hover:not(:checked) {
 .im-lang-opt + .im-lang-opt { border-left: var(--im-bd-thick); }
 .im-lang-opt:hover { background: var(--im-gold-300, #F2C869); }
 .im-lang-opt.is-active { background: var(--im-ink-900); color: var(--im-surface-100); }
+/* Session toggle under a class name: a real, bordered, tappable pill */
+.im-pillbtn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 6px 14px; min-height: 36px;
+  font-family: var(--im-f-mono); font-size: 13px; font-weight: 700; letter-spacing: .04em; cursor: pointer;
+  color: var(--im-ink-900); background: var(--im-surface-100); border: var(--im-bd-thick); border-radius: 999px; }
+.im-pillbtn:hover, .im-pillbtn:focus-visible { background: var(--im-gold-300, #F2C869); }
+.im-pillbtn[aria-expanded="true"] { background: var(--im-ink-900); color: var(--im-surface-100); }
+
+.im-pillbtn .im-chev { font-size: 18px; line-height: 1; font-weight: 700; }
+
+/* Buttons never get tiny: a floor on click/touch target size (text size is left as designed). */
+button, [role="button"], .im-btn-primary, .im-btn-outline { min-height: 32px; }

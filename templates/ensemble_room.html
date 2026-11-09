@@ -34,9 +34,9 @@
     <div class="im-weekstrip">
       {% for d in week_days %}
       <div style="background:var(--im-paper-100,#FBF0D2);border:1.5px solid var(--im-line-strong);border-radius:4px;padding:8px;min-height:90px;box-sizing:border-box;{% if d.is_today %}background:var(--im-gold-500);{% endif %}">
-        <div style="font-family:var(--im-f-mono);font-size:10px;font-weight:700;color:{% if d.is_today %}var(--im-red-600);{% else %}var(--im-ink-300);{% endif %}">{{ d.short|upper }} {{ d.date_num }}</div>
+        <div style="font-family:var(--im-f-mono);font-size:12px;font-weight:700;color:{% if d.is_today %}var(--im-red-600);{% else %}var(--im-ink-300);{% endif %}">{{ d.short|upper }} {{ d.date_num }}</div>
         {% for c in d.classes %}
-        <div style="background:var(--im-gold-300,#F2C869);border:1px solid var(--im-ink-900);border-radius:2px;padding:4px 6px;font-size:11px;margin-top:4px;">{{ c.title }} &middot; {{ c.time }}</div>
+        <div style="background:var(--im-gold-300,#F2C869);border:1px solid var(--im-ink-900);border-radius:2px;padding:4px 6px;font-size:13px;margin-top:4px;">{{ c.title }} &middot; {{ c.time }}</div>
         {% endfor %}
       </div>
       {% endfor %}
@@ -63,7 +63,7 @@
       <div class="im-panel">
         <span class="im-badge {% if c.is_active %}im-badge-teal{% else %}im-badge-surface{% endif %}">{{ _('ACTIVE') if c.is_active else _('PAST') }}</span>
         <h3 style="margin:8px 0 4px;font-size:16px;">{{ c.title }}</h3>
-        <p style="margin:0;font-size:13px;color:var(--im-ink-500);">{{ c.schedule | loc_text }} &middot; {{ c.students|length }}/{{ c.capacity }} {{ _('enrolled') }}</p>
+        <p style="margin:0;font-size:15px;color:var(--im-ink-500);">{{ c.schedule | loc_text }} &middot; {{ c.students|length }}/{{ c.capacity }} {{ _('enrolled') }}</p>
       </div>
       {% endfor %}
     </div>
@@ -92,16 +92,16 @@
         {% endfor %}
       </select>
       <div id="im-att-roster"></div>
-      <p id="im-att-status" style="margin:10px 0 0;font-size:12px;"></p>
+      <p id="im-att-status" style="margin:10px 0 0;font-size:14px;"></p>
     </div>
     {% endif %}
   </section>
 
   <section id="class-notes" class="im-panel" style="margin-bottom:28px;">
     <h2 class="im-display" style="font-size:20px;margin:0 0 4px;">{{ _('CLASS NOTES') }}</h2>
-    <p style="margin:0 0 12px;font-size:12px;color:var(--im-ink-500);">{{ _('Your reflection on a class session, and notes on individual students.') }} <strong>{{ _('Private') }}</strong> {{ _('= only you (and stage managers).') }} <strong>{{ _('Shared') }}</strong> {{ _('= class note: other staff can read it; student note: the student can read it too.') }}</p>
+    <p style="margin:0 0 12px;font-size:14px;color:var(--im-ink-500);">{{ _('Your reflection on a class session, and notes on individual students.') }} <strong>{{ _('Private') }}</strong> {{ _('= only you (and stage managers).') }} <strong>{{ _('Shared') }}</strong> {{ _('= class note: other staff can read it; student note: the student can read it too.') }}</p>
     {% if not active_classes %}
-    <p style="margin:0;color:var(--im-ink-500);font-size:13px;">{{ _('No active classes yet. The stage is quiet.') }}</p>
+    <p style="margin:0;color:var(--im-ink-500);font-size:15px;">{{ _('No active classes yet. The stage is quiet.') }}</p>
     {% else %}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
       <div style="flex:1;min-width:220px;"><label class="im-form-label" for="im-cn-class">{{ _('CLASS') }}</label>
@@ -113,7 +113,7 @@
       <div><label class="im-form-label" for="im-cn-date">{{ _('SESSION DATE') }}</label>
         <input id="im-cn-date" type="date" class="im-input" onchange="imCnLoad()"></div>
     </div>
-    <h3 style="margin:0 0 8px;font-size:14px;">{{ _('Class reflection') }}</h3>
+    <h3 style="margin:0 0 8px;font-size:16px;">{{ _('Class reflection') }}</h3>
     <textarea id="im-cn-well" class="im-textarea" rows="2" placeholder="{{ _('What worked') }}" style="margin-bottom:8px;"></textarea>
     <textarea id="im-cn-wrong" class="im-textarea" rows="2" placeholder="{{ _('What flopped') }}" style="margin-bottom:8px;"></textarea>
     <textarea id="im-cn-act" class="im-textarea" rows="2" placeholder="{{ _('Activities / exercises used') }}" style="margin-bottom:8px;"></textarea>
@@ -122,7 +122,7 @@
       <button type="button" class="im-btn-primary" onclick="imCnSaveClass()">{{ _('SAVE REFLECTION') }}</button>
       <button type="button" id="im-cn-del" class="im-btn-outline hidden" onclick="imCnDeleteClass()">{{ _('CUT') }}</button>
     </div>
-    <h3 style="margin:20px 0 8px;font-size:14px;">{{ _('Student notes') }}</h3>
+    <h3 style="margin:20px 0 8px;font-size:16px;">{{ _('Student notes') }}</h3>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
       <select id="im-cn-student" class="im-select" style="max-width:240px;"></select>
       <select id="im-cn-svis" class="im-select" style="max-width:220px;"><option value="private">{{ _('Private') }}</option><option value="shared">{{ _('Visible to student') }}</option></select>
@@ -131,17 +131,17 @@
     <button type="button" id="im-cn-sadd" class="im-btn-primary" onclick="imCnSaveStudent()">{{ _('ADD NOTE') }}</button>
     <button type="button" id="im-cn-scancel" class="im-btn-outline hidden" onclick="imCnCancelEdit()">{{ _('NEVER MIND') }}</button>
     <div id="im-cn-list" style="margin-top:14px;"></div>
-    <p id="im-cn-status" style="margin:10px 0 0;font-size:12px;"></p>
+    <p id="im-cn-status" style="margin:10px 0 0;font-size:14px;"></p>
     {% endif %}
   </section>
 
   <section style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
     <div class="im-panel" id="im-activity-box">
-      <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('ACTIVITY BOX ·') }} <span id="actCategory"></span> &middot; <span id="actCounter"></span></p>
+      <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('ACTIVITY BOX ·') }} <span id="actCategory"></span> &middot; <span id="actCounter"></span></p>
       <h3 id="actTitle" class="im-display" style="margin:8px 0;font-size:22px;"></h3>
-      <p id="actMeta" style="margin:0 0 8px;font-size:12px;color:var(--im-ink-500);"></p>
-      <p id="actDesc" style="margin:0 0 10px;font-size:14px;"></p>
-      <p id="actTip" style="margin:0 0 14px;font-size:13px;color:var(--im-ink-500);"></p>
+      <p id="actMeta" style="margin:0 0 8px;font-size:14px;color:var(--im-ink-500);"></p>
+      <p id="actDesc" style="margin:0 0 10px;font-size:16px;"></p>
+      <p id="actTip" style="margin:0 0 14px;font-size:15px;color:var(--im-ink-500);"></p>
       <div style="display:flex;gap:8px;">
         <button class="im-btn-outline" onclick="imActPrev()">{{ _('← PREV') }}</button>
         <button class="im-btn-outline" onclick="imActShuffle()">{{ _('SHUFFLE') }}</button>
@@ -149,25 +149,47 @@
       </div>
     </div>
     <div class="im-panel" style="border-color:var(--im-red-600);">
-      <p style="margin:0;font-family:var(--im-f-mono);font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--im-red-600);">{{ _('LIVE CHALLENGE') }}</p>
+      <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-red-600);">{{ _('LIVE CHALLENGE') }}</p>
       <h3 class="im-display" style="margin:8px 0;font-size:22px;">{{ _('DEPLOY A PROMPT') }}</h3>
-      <p style="margin:0 0 12px;font-size:14px;">{{ _('Pick or write a prompt. Challenge stays open 48 hours; students respond within 30 seconds.') }}</p>
+      <p style="margin:0 0 12px;font-size:16px;">{{ _('Pick or write a prompt. Challenge stays open 48 hours; students respond within 30 seconds.') }}</p>
       <label class="im-form-label" for="im-ch-class">{{ _('CLASS') }}</label>
       <select id="im-ch-class" class="im-select" style="margin-bottom:10px;">
         {% for c in active_classes %}
         <option value="{{ c.id }}">{{ c.title }}</option>
         {% endfor %}
       </select>
-      <label class="im-form-label" for="im-ch-library">{{ _('SCENE LIBRARY') }}</label>
+      <label class="im-form-label" for="im-ch-library">{{ _('PROMPT LIBRARY') }}</label>
       <select id="im-ch-library" class="im-select" style="margin-bottom:10px;" data-prompts="{{ scene_prompts_json | default('[]') | e }}" onchange="imPickLibraryPrompt()">
         <option value="">{{ _('Pick from the library… or write your own') }}</option>
       </select>
       <textarea id="im-ch-prompt" class="im-textarea" rows="2" placeholder="{{ _('e.g. Two strangers stuck in an elevator discover they\'re long-lost siblings') }}" style="margin-bottom:10px;"></textarea>
+      <button type="button" class="im-btn-outline" style="margin-right:8px;" onclick="imShuffleChallenge()">{{ _('SHUFFLE') }}</button>
       <button type="button" class="im-btn-outline" style="margin-right:8px;" onclick="imSavePromptToLibrary()">{{ _('SAVE TO SCENE LIBRARY') }}</button>
       <button class="im-btn-danger" onclick="imDeployChallenge()">{{ _('DEPLOY TO CLASS') }}</button>
-      <p id="im-ch-status" style="margin:8px 0 0;font-size:12px;"></p>
+      <p id="im-ch-status" style="margin:8px 0 0;font-size:14px;"></p>
     </div>
   </section>
+
+
+  <section id="im-draw" class="im-panel" style="margin-bottom:28px;" data-prompts="{{ scene_prompts_json | default('[]') | e }}">
+    <p style="margin:0;font-family:var(--im-f-mono);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--im-ink-300);">{{ _('ACTING DRAW') }}</p>
+    <h3 class="im-display" style="margin:8px 0;font-size:22px;">{{ _('WHO PLAYS WHAT, WHERE') }}</h3>
+    <p style="margin:0 0 12px;font-size:16px;">{{ _('Two performers and a scene setup for the room. Nothing is sent to students.') }}</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px;">
+      <div><label class="im-form-label" for="im-dr-class">{{ _('CLASS') }}</label>
+        <select id="im-dr-class" class="im-select" onchange="imDrawRoll(true)">
+          {% for c in active_classes %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}
+        </select></div>
+      <div id="im-dr-filters" style="display:flex;gap:14px;flex-wrap:wrap;font-size:15px;"></div>
+    </div>
+    <div id="im-dr-board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="im-btn-primary" onclick="imDrawRoll(true)">{{ _('DRAW') }}</button>
+      <button type="button" class="im-btn-outline" onclick="imDrawFull()">{{ _('FULL SCREEN') }}</button>
+    </div>
+    <p id="im-dr-status" style="margin:8px 0 0;font-size:14px;"></p>
+  </section>
+  <div id="im-dr-full" role="dialog" aria-modal="true" onclick="imDrawFullClose()" style="display:none;position:fixed;inset:0;z-index:200;background:var(--im-surface-100,#FFF8E7);flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px;text-align:center;"></div>
 
   <section id="message-students" class="im-panel" style="margin-bottom:28px;">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('MESSAGE STUDENTS') }}</h2>
@@ -183,7 +205,7 @@
       <input id="im-ms-subject" class="im-input" type="text" required style="margin-bottom:10px;" placeholder="{{ _('Subject') }}">
       <textarea id="im-ms-body" class="im-textarea" rows="3" required style="margin-bottom:10px;" placeholder="{{ _('Message to the whole class') }}"></textarea>
       <button type="submit" class="im-btn-primary">{{ _('SEND TO CLASS') }}</button>
-      <p id="im-ms-status" style="margin:8px 0 0;font-size:12px;"></p>
+      <p id="im-ms-status" style="margin:8px 0 0;font-size:14px;"></p>
     </form>
   </section>
 </div>
@@ -447,7 +469,7 @@ function imAttRenderRoster() {
   roster.textContent = '';
   if (!cls || !cls.students || !cls.students.length) {
     const p = document.createElement('p');
-    p.style.cssText = 'margin:0;color:var(--im-ink-500);font-size:13px;';
+    p.style.cssText = 'margin:0;color:var(--im-ink-500);font-size:15px;';
     p.textContent = imT('No students on this roster yet.');
     roster.appendChild(p);
     return;
@@ -518,13 +540,99 @@ async function imSavePromptToLibrary() {
   if (!sel) return;
   let list = [];
   try { list = JSON.parse(sel.dataset.prompts || '[]'); } catch (e) { /* no library prompts */ }
-  list.forEach(pr => { const o = document.createElement('option'); o.value = pr.text; o.textContent = '[' + pr.category + '] ' + pr.text; sel.appendChild(o); });
+  list = list.filter(pr => pr.category === 'Prompt');   // challenges draw only from full prompts
+  list.forEach(pr => { const o = document.createElement('option'); o.value = pr.text; o.textContent = pr.text; sel.appendChild(o); });
   if (!list.length) { sel.options[0].textContent = imT('No library prompts yet: write your own'); }
 })();
+function imShuffleChallenge() {
+  const sel = document.getElementById('im-ch-library'), box = document.getElementById('im-ch-prompt');
+  const opts = Array.from(sel.options).slice(1).map(o => o.value);
+  if (!opts.length) { const st = document.getElementById('im-ch-status'); st.textContent = imT('No library prompts yet: write your own'); st.style.color = 'var(--im-red-600)'; return; }
+  let pick, tries = 0;
+  do { pick = opts[Math.floor(Math.random() * opts.length)]; tries++; } while (pick === box.value && tries < 10 && opts.length > 1);
+  box.value = pick; sel.value = pick;
+}
 function imPickLibraryPrompt() {
   const v = document.getElementById('im-ch-library').value;
   if (v) document.getElementById('im-ch-prompt').value = v;
 }
+
+// ── Acting draw: two performers + Location / Relationship / Emotion / Object (+ optional full Prompt) ──
+const IM_DRAW_SLOTS = ['Location', 'Relationship', 'Emotion', 'Object', 'Prompt'];
+let _imDraw = { people: [], slots: {} };
+function imDrawPool(cat) {
+  let list = [];
+  try { list = JSON.parse(document.getElementById('im-draw').dataset.prompts || '[]'); } catch (e) { /* none */ }
+  return list.filter(x => x.category === cat).map(x => x.text);
+}
+function imDrawPick(arr, avoid) {
+  if (!arr.length) return '';
+  let v, t = 0;
+  do { v = arr[Math.floor(Math.random() * arr.length)]; t++; } while (v === avoid && t < 10 && arr.length > 1);
+  return v;
+}
+function imDrawFilters() {
+  const box = document.getElementById('im-dr-filters'); if (box.dataset.ready) return; box.dataset.ready = '1';
+  IM_DRAW_SLOTS.forEach(cat => {
+    const l = document.createElement('label'); l.style.cssText = 'display:inline-flex;gap:6px;align-items:center;cursor:pointer;';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.cat = cat; cb.checked = cat !== 'Prompt';
+    cb.addEventListener('change', () => imDrawRoll(false));
+    l.appendChild(cb); l.appendChild(document.createTextNode(imT(cat))); box.appendChild(l);
+  });
+}
+function imDrawOn(cat) { const cb = document.querySelector('#im-dr-filters input[data-cat="' + cat + '"]'); return !!(cb && cb.checked); }
+function imDrawRoll(people) {
+  imDrawFilters();
+  const sel = document.getElementById('im-dr-class');
+  if (people && sel) {
+    const cls = IM_CLASSES.find(c => c.id === sel.value);
+    const names = ((cls && cls.students) || []).map(s => s.name);
+    const a = imDrawPick(names, ''), b = imDrawPick(names.filter(n => n !== a), '');
+    _imDraw.people = names.length ? (b ? [a, b] : [a]) : [];
+  }
+  IM_DRAW_SLOTS.forEach(cat => {
+    if (!imDrawOn(cat)) { delete _imDraw.slots[cat]; return; }
+    if (people || !(cat in _imDraw.slots)) _imDraw.slots[cat] = imDrawPick(imDrawPool(cat), _imDraw.slots[cat]);
+  });
+  imDrawRender();
+}
+function imDrawReroll(cat) { _imDraw.slots[cat] = imDrawPick(imDrawPool(cat), _imDraw.slots[cat]); imDrawRender(); }
+function imDrawLines() {
+  const out = [];
+  if (_imDraw.people.length) out.push({ label: imT('Performers'), value: _imDraw.people.join(' & ') });
+  IM_DRAW_SLOTS.forEach(cat => { if (cat in _imDraw.slots) out.push({ label: imT(cat), value: _imDraw.slots[cat] || '—', cat }); });
+  return out;
+}
+function imDrawRender() {
+  const board = document.getElementById('im-dr-board'), st = document.getElementById('im-dr-status');
+  board.textContent = ''; st.textContent = '';
+  const empty = IM_DRAW_SLOTS.filter(c => imDrawOn(c) && !imDrawPool(c).length).map(c => imT(c));
+  if (empty.length) { st.textContent = imT('Nothing in the Scene Library yet for:') + ' ' + empty.join(', '); st.style.color = 'var(--im-red-600)'; }
+  imDrawLines().forEach(l => {
+    const cell = document.createElement('div'); cell.className = 'im-panel'; cell.style.cssText = 'padding:12px;';
+    const lab = document.createElement('div'); lab.className = 'im-form-label'; lab.textContent = l.label;
+    const val = document.createElement('div'); val.style.cssText = 'font-size:20px;font-weight:700;margin:4px 0 8px;'; val.textContent = l.value;
+    cell.appendChild(lab); cell.appendChild(val);
+    if (l.cat) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline'; b.textContent = '↻'; b.setAttribute('aria-label', imT('DRAW') + ' ' + l.label);
+      b.addEventListener('click', () => imDrawReroll(l.cat)); cell.appendChild(b);
+    }
+    board.appendChild(cell);
+  });
+}
+function imDrawFull() {
+  const f = document.getElementById('im-dr-full'); f.textContent = '';
+  imDrawLines().forEach(l => {
+    const lab = document.createElement('div'); lab.className = 'im-form-label'; lab.style.fontSize = '18px'; lab.textContent = l.label;
+    const val = document.createElement('div'); val.className = 'im-display'; val.style.fontSize = 'clamp(32px,6vw,72px)'; val.textContent = l.value;
+    const wrap = document.createElement('div'); wrap.appendChild(lab); wrap.appendChild(val); f.appendChild(wrap);
+  });
+  const hint = document.createElement('div'); hint.style.cssText = 'font-size:16px;color:var(--im-ink-500);'; hint.textContent = imT('Click anywhere or press Esc to close.');
+  f.appendChild(hint); f.style.display = 'flex';
+}
+function imDrawFullClose() { document.getElementById('im-dr-full').style.display = 'none'; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') imDrawFullClose(); });
+if (document.getElementById('im-draw')) { imDrawRoll(true); }
 
 // ── Dashboard calendar: week strip (default) + collapsible month grid; prev/next for both ──
 (function () {
@@ -556,8 +664,8 @@ function imPickLibraryPrompt() {
     el.setAttribute('role', 'button'); el.tabIndex = 0;
     el.addEventListener('click', () => imClassSummary(e.c.id, iso(d)));
     el.addEventListener('keydown', ev => { if (ev.key === 'Enter') el.click(); });
-    el.style.cssText = 'cursor:pointer;background:var(--im-gold-300,#F2C869);border:1px solid var(--im-ink-900);border-radius:2px;padding:4px 6px;font-size:11px;margin-top:4px;' + (e.cancelled ? 'opacity:.55;text-decoration:line-through;' : '');
-    el.textContent = e.c.title + ' · ' + (e.c.time || '') + (e.rsvp != null ? ' · ' + e.rsvp : '') + (e.cancelled ? ' (' + imT('CANCELLED') + ')' : '');
+    el.style.cssText = 'cursor:pointer;background:var(--im-gold-300,#F2C869);border:1px solid var(--im-ink-900);border-radius:2px;padding:4px 6px;font-size:13px;margin-top:4px;' + (e.cancelled ? 'opacity:.55;text-decoration:line-through;' : '');
+    el.textContent = e.c.title + ' · ' + (e.c.time || '') + (e.rsvp != null ? ' · ' + e.rsvp : '') + (e.cancelled ? ' (' + imT('Cancelled on Meetup') + ')' : '');
     return el;
   }
   function cell(d, extra, sessionsOnly) {
@@ -565,7 +673,7 @@ function imPickLibraryPrompt() {
     const isToday = iso(d) === todayIso;
     box.style.cssText = 'background:' + (isToday ? 'var(--im-gold-500)' : 'var(--im-paper-100,#FBF0D2)') + ';border:1.5px solid var(--im-line-strong);border-radius:4px;padding:8px;min-height:90px;box-sizing:border-box;' + (extra || '');
     const label = document.createElement('div');
-    label.style.cssText = 'font-family:var(--im-f-mono);font-size:10px;font-weight:700;color:' + (isToday ? 'var(--im-red-600)' : 'var(--im-ink-300)') + ';';
+    label.style.cssText = 'font-family:var(--im-f-mono);font-size:12px;font-weight:700;color:' + (isToday ? 'var(--im-red-600)' : 'var(--im-ink-300)') + ';';
     label.textContent = d.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { weekday: 'short' }).toUpperCase() + ' ' + d.getDate();
     box.appendChild(label);
     entries(d, sessionsOnly).forEach(e => box.appendChild(chip(e, d)));
@@ -590,7 +698,7 @@ function imPickLibraryPrompt() {
     grid.textContent = '';
     document.getElementById('im-cal-mtitle').textContent = monthAnchor.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric' }).toUpperCase();
     const head = document.createElement('div'); head.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;';
-    DAYS.forEach(n => { const h = document.createElement('div'); h.style.cssText = 'font-family:var(--im-f-mono);font-size:10px;font-weight:700;color:var(--im-ink-500);'; h.textContent = n.slice(0, 3).toUpperCase(); head.appendChild(h); });
+    DAYS.forEach(n => { const h = document.createElement('div'); h.style.cssText = 'font-family:var(--im-f-mono);font-size:12px;font-weight:700;color:var(--im-ink-500);'; h.textContent = n.slice(0, 3).toUpperCase(); head.appendChild(h); });
     grid.appendChild(head);
     const body = document.createElement('div'); body.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;';
     let d = mondayOf(monthAnchor);
@@ -647,7 +755,7 @@ function imCnFillSessions() {
   const mine = sessions.filter(x => x.class_id === cid).sort((a, b) => (a.date < b.date ? 1 : -1));
   sel.innerHTML = '<option value="">' + imT('Pick a session…') + '</option>' + mine.map(x =>
     '<option value="' + x.date + '"' + (x.date === cur ? ' selected' : '') + '>' + x.date +
-    (x.status === 'cancelled' ? ' · ' + imT('CANCELLED') : '') + '</option>').join('');
+    (x.status === 'cancelled' ? ' · ' + imT('Cancelled on Meetup') : '') + '</option>').join('');
 }
 function imCnClassId() { return document.getElementById('im-cn-class').value; }
 function imCnDate() { return document.getElementById('im-cn-date').value; }
@@ -684,10 +792,10 @@ function imCnRenderStudents() {
       const row = document.createElement('div');
       row.style.cssText = 'padding:10px 0;border-bottom:1px solid rgba(27,21,17,.15);';
       const head = document.createElement('div');
-      head.style.cssText = 'font-size:12px;color:var(--im-ink-500);margin-bottom:4px;';
+      head.style.cssText = 'font-size:14px;color:var(--im-ink-500);margin-bottom:4px;';
       head.textContent = imCnStudentName(sid) + ' · ' + (n.session_date || '') + ' · ' + (n.visibility === 'shared' ? 'Visible to student' : 'Private');
       const body = document.createElement('div');
-      body.style.cssText = 'font-size:14px;white-space:pre-wrap;';
+      body.style.cssText = 'font-size:16px;white-space:pre-wrap;';
       body.textContent = n.note_text;
       row.appendChild(head); row.appendChild(body);
       if (n.mine) {
@@ -703,7 +811,7 @@ function imCnRenderStudents() {
     });
   });
   if (!box.childNodes.length) {
-    const p = document.createElement('p'); p.style.cssText = 'margin:0;font-size:13px;color:var(--im-ink-500);'; p.textContent = imT('No student notes yet. Go notice someone.'); box.appendChild(p);
+    const p = document.createElement('p'); p.style.cssText = 'margin:0;font-size:15px;color:var(--im-ink-500);'; p.textContent = imT('No student notes yet. Go notice someone.'); box.appendChild(p);
   }
 }
 async function imCnLoad() {

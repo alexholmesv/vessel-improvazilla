@@ -8,13 +8,13 @@
       <button type="button" onclick="closeModal('modal-class-summary')" aria-label="{{ _('Close') }}" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
     </div>
     <div style="flex:1;overflow-y:auto;padding:20px;">
-      <div id="cs-info" style="font-size:14px;line-height:1.7;"></div>
+      <div id="cs-info" style="font-size:16px;line-height:1.7;"></div>
       <div id="cs-session" style="margin-top:14px;"></div>
-      <h4 style="margin:18px 0 6px;font-size:14px;">{{ _('Attendees') }} <span id="cs-count" style="color:var(--im-ink-500);font-weight:400;"></span></h4>
-      <div id="cs-attendees" style="font-size:14px;"></div>
+      <h4 style="margin:18px 0 6px;font-size:16px;">{{ _('Attendees') }} <span id="cs-count" style="color:var(--im-ink-500);font-weight:400;"></span></h4>
+      <div id="cs-attendees" style="font-size:16px;"></div>
       <div id="cs-fin" class="hidden" style="margin-top:14px;padding:12px;border:var(--im-bd);border-radius:4px;">
-        <h4 style="margin:0 0 4px;font-size:14px;">{{ _('SESSION MONEY') }}</h4>
-        <p style="margin:0 0 8px;font-size:12px;color:var(--im-ink-500);">{{ _('If the per-student payments are missing or incomplete, enter what the session took in total. Leave blank to use the payments above.') }} <span id="cs-fin-sum"></span></p>
+        <h4 style="margin:0 0 4px;font-size:16px;">{{ _('SESSION MONEY') }}</h4>
+        <p style="margin:0 0 8px;font-size:14px;color:var(--im-ink-500);">{{ _('If the per-student payments are missing or incomplete, enter what the session took in total. Leave blank to use the payments above.') }} <span id="cs-fin-sum"></span></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <div><label class="im-form-label" for="cs-fin-rev">{{ _('TOTAL TAKINGS (¥)') }}</label><input id="cs-fin-rev" type="number" min="0" step="1" class="im-input" style="width:140px;"></div>
           <div><label class="im-form-label" for="cs-fin-exp">{{ _('CLASS EXPENSES (¥)') }}</label><input id="cs-fin-exp" type="number" min="0" step="1" class="im-input" style="width:140px;"></div>
@@ -24,21 +24,21 @@
         <button type="button" class="im-btn-primary" style="margin-top:10px;" onclick="imFinSave()">{{ _('SAVE SESSION MONEY') }}</button>
       </div>
       <div id="cs-pay-form" class="hidden" style="margin-top:14px;padding:12px;border:var(--im-bd);border-radius:4px;">
-        <h4 id="cs-pay-title" style="margin:0 0 8px;font-size:14px;"></h4>
-        <div id="cs-pay-list" style="font-size:13px;margin-bottom:8px;"></div>
+        <h4 id="cs-pay-title" style="margin:0 0 8px;font-size:16px;"></h4>
+        <div id="cs-pay-list" style="font-size:15px;margin-bottom:8px;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <div><label class="im-form-label" for="cs-pay-amount">{{ _('AMOUNT (¥)') }}</label><input id="cs-pay-amount" type="number" min="0" step="1" class="im-input" style="width:120px;"></div>
           <div><label class="im-form-label" for="cs-pay-date">{{ _('PAID ON') }}</label><input id="cs-pay-date" type="date" class="im-input"></div>
         </div>
         <label class="im-form-label" for="cs-pay-note" style="margin-top:8px;">{{ _('NOTE') }}</label>
         <input id="cs-pay-note" type="text" class="im-input" maxlength="300" placeholder="{{ _('e.g. paid in cash at the door') }}">
-        <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;"><input id="cs-pay-comp" type="checkbox"> {{ _('Comped (free session)') }}</label>
+        <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:15px;"><input id="cs-pay-comp" type="checkbox"> {{ _('Comped (free session)') }}</label>
         <div style="display:flex;gap:8px;margin-top:10px;">
           <button type="button" class="im-btn-outline" onclick="imPayClose()">{{ _('Never mind') }}</button>
           <button type="button" class="im-btn-primary" onclick="imPaySave()">{{ _('RECORD PAYMENT') }}</button>
         </div>
       </div>
-      <p id="cs-status" style="margin:12px 0 0;font-size:12px;color:var(--im-red-600);"></p>
+      <p id="cs-status" style="margin:12px 0 0;font-size:14px;color:var(--im-red-600);"></p>
     </div>
     <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
       <button type="button" onclick="closeModal('modal-class-summary')" class="im-btn-outline" style="flex:1;">{{ _('Close') }}</button>
@@ -76,7 +76,7 @@ async function imClassSummary(classId, day) {
   info.appendChild(row('Minimum to run', c.min_attendees ? String(c.min_attendees) : '—'));
   if (!c.is_active) info.appendChild(row('Status', 'Inactive'));
   const box = el('cs-session');
-  if (day) box.appendChild(row('Date', day + (s && s.status === 'cancelled' ? ' (cancelled)' : '')));
+  if (day) box.appendChild(row('Date', day + (s && s.status === 'cancelled' ? ' (' + imT('Cancelled on Meetup') + ')' : '')));
   if (s && s.rsvp != null) {
     box.appendChild(row('Meetup sign-ups', s.rsvp + (s.limit ? ' / ' + s.limit : '')));
     if (s.confirm) {
@@ -113,13 +113,13 @@ async function imClassSummary(classId, day) {
     r.style.cssText = 'display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(27,21,17,.15);';
     const n = document.createElement('span');
     n.textContent = a.name + (a.handle ? ' (' + a.handle + ')' : '') + (a.matched ? '' : ' — not matched');
-    const st = document.createElement('span'); st.style.cssText = 'font-size:12px;color:var(--im-ink-500);'; st.textContent = a.status ? a.status.toUpperCase() : '';
+    const st = document.createElement('span'); st.style.cssText = 'font-size:14px;color:var(--im-ink-500);'; st.textContent = a.status ? a.status.toUpperCase() : '';
     r.appendChild(n); r.appendChild(st);
     const pay = (window.imPayData || {}).by_client && window.imPayData.by_client[a.client_id];
     if (window.imPayData && a.client_id) {
       const fee = window.imPayData.fee || 0, paid = pay ? pay.paid : 0;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline';
-      b.style.cssText = 'padding:2px 8px;font-size:11px;white-space:nowrap;';
+      b.style.cssText = 'padding:2px 8px;font-size:13px;white-space:nowrap;';
       b.textContent = (pay && pay.comp ? imT('COMPED') : '¥' + Math.round(paid).toLocaleString() + (fee ? ' / ¥' + Math.round(fee).toLocaleString() : '')) + ' · ' + imT('PAY');
       b.addEventListener('click', () => imPayOpen(classId, day, a));
       r.appendChild(b);
@@ -148,7 +148,7 @@ function imPayOpen(classId, day, a) {
     const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;gap:8px;padding:3px 0;';
     const t = document.createElement('span');
     t.textContent = (p.is_comp ? imT('COMPED') : '¥' + Math.round(p.amount).toLocaleString()) + ' · ' + (p.paid_on || '') + (p.note ? ' · ' + p.note : '');
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'im-btn-outline'; x.style.cssText = 'padding:0 8px;font-size:11px;'; x.textContent = imT('CUT');
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'im-btn-outline'; x.style.cssText = 'padding:0 8px;font-size:13px;'; x.textContent = imT('CUT');
     x.addEventListener('click', () => imPayDelete(p.id));
     row.appendChild(t); row.appendChild(x); list.appendChild(row);
   });

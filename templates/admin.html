@@ -81,10 +81,10 @@
           {% else %}<span class="im-badge im-badge-teal">{{ _('PERFORMER') }}</span>{% endif %}
         </td>
         <td>{{ u.enrolled_classes | length }}</td>
-        <td class="im-bal" data-id="{{ u.id }}" style="white-space:nowrap;font-size:13px;">&mdash;</td>
+        <td class="im-bal" data-id="{{ u.id }}" style="white-space:nowrap;font-size:15px;">&mdash;</td>
         <td><span class="im-status-dot" style="background:{{ 'var(--im-teal-600,#2E7D6B)' if u.is_active else 'var(--im-ink-300)' }};"></span>{{ 'Active' if u.is_active else 'Inactive' }}</td>
         <td style="white-space:nowrap;">{% if u.email %}<a href="mailto:{{ u.email }}">{{ _('Message') }}</a>{% endif %}
-          <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:12px;margin-left:8px;"
+          <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:14px;margin-left:8px;"
                   data-id="{{ u.id }}" data-name="{{ u.name }}" data-identity="{{ u.identity or 'student' }}" data-meetup="{{ u.meetup_name or '' }}"
                   data-active="{{ 1 if u.is_active else 0 }}" onclick="openEditPerson(this)">{{ _('EDIT') }}</button></td>
       </tr>
@@ -125,7 +125,7 @@
         <div class="im-field">
           <label class="im-form-label" for="new-person-password">{{ _('Password') }} <span style="color:var(--im-ink-300);font-weight:400;">{{ _('(optional)') }}</span></label>
           <input type="password" id="new-person-password" class="im-input" placeholder="{{ _('Initial passphrase') }}">
-          <p style="margin:-8px 0 14px;font-size:12px;color:var(--im-ink-500);">{{ _('Leave blank to use the vessel\'s default initial passphrase.') }}</p>
+          <p style="margin:-8px 0 14px;font-size:14px;color:var(--im-ink-500);">{{ _('Leave blank to use the vessel\'s default initial passphrase.') }}</p>
         </div>
 
         <div>
@@ -141,12 +141,12 @@
         <div id="fin-section" style="margin-top:16px;">
           <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
             <input type="checkbox" id="new-person-fin" style="width:16px;height:16px;">
-            <span style="font-size:13px;color:var(--im-ink-900);">{{ _('Can View Finances') }}</span>
+            <span style="font-size:15px;color:var(--im-ink-900);">{{ _('Can View Finances') }}</span>
           </label>
         </div>
         {% endif %}
 
-        <div id="add-person-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+        <div id="add-person-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:15px;font-weight:600;border-radius:var(--im-r-sm);"></div>
       </div>
 
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
@@ -170,7 +170,7 @@
         <div class="im-field"><label class="im-form-label" for="edit-person-name">{{ _('Name') }}</label>
           <input type="text" id="edit-person-name" class="im-input"></div>
         <div class="im-field"><span class="im-form-label">{{ _('Meetup') }}</span>
-          <div id="edit-person-alias" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;"></div></div>
+          <div id="edit-person-alias" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;"></div></div>
         <div class="im-field"><label class="im-form-label" for="edit-person-role">{{ _('Role') }}</label>
           <select id="edit-person-role" class="im-select">
             <option value="student">{{ _('Performer') }}</option><option value="teacher">{{ _('Teacher') }}</option><option value="stage_manager">{{ _('Stage manager') }}</option>
@@ -179,7 +179,7 @@
           <button type="button" id="edit-person-toggle" onclick="togglePersonActive()" class="im-btn-outline" style="flex:1;">{{ _('Deactivate') }}</button>
           <button type="button" onclick="deletePerson()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">{{ _('Send offstage') }}</button>
         </div>
-        <div id="edit-person-status" class="hidden" style="margin-top:14px;font-size:13px;font-weight:600;color:var(--im-red-600);"></div>
+        <div id="edit-person-status" class="hidden" style="margin-top:14px;font-size:15px;font-weight:600;color:var(--im-red-600);"></div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
         <button onclick="closeModal('modal-edit-person')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
@@ -198,18 +198,18 @@
       </div>
       <div style="flex:1;overflow-y:auto;padding:20px;">
         <div class="im-field">
-          <p style="margin:0 0 8px;font-size:13px;color:var(--im-ink-700);">{{ _('Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password (all optional). Older .xls files must be saved as .xlsx first.') }}</p>
-          <a href="/api/person/import-template?format=xlsx" download style="font-size:13px;">{{ _('Download template (.xlsx)') }}</a>
+          <p style="margin:0 0 8px;font-size:15px;color:var(--im-ink-700);">{{ _('Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password (all optional). Older .xls files must be saved as .xlsx first.') }}</p>
+          <a href="/api/person/import-template?format=xlsx" download style="font-size:15px;">{{ _('Download template (.xlsx)') }}</a>
           &nbsp;&middot;&nbsp;
-          <a href="/api/person/import-template?format=csv" download style="font-size:13px;">{{ _('.csv') }}</a>
+          <a href="/api/person/import-template?format=csv" download style="font-size:15px;">{{ _('.csv') }}</a>
         </div>
         <div class="im-field">
           <label class="im-form-label" for="import-people-file">{{ _('File') }}</label>
           <input type="file" id="import-people-file" class="im-input" accept=".xlsx,.csv">
-          <p style="margin:6px 0 0;font-size:12px;color:var(--im-ink-500);">{{ _('Blank passwords use the vessel default initial passphrase; everyone must change it at first login. Emails that already exist are skipped.') }}</p>
+          <p style="margin:6px 0 0;font-size:14px;color:var(--im-ink-500);">{{ _('Blank passwords use the vessel default initial passphrase; everyone must change it at first login. Emails that already exist are skipped.') }}</p>
         </div>
-        <div id="import-people-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
-        <ul id="import-people-skipped" style="margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--im-ink-700);"></ul>
+        <div id="import-people-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:15px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+        <ul id="import-people-skipped" style="margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--im-ink-700);"></ul>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
         <button onclick="closeModal('modal-import-people')" class="im-btn-outline" style="flex:1;">{{ _('Close') }}</button>
@@ -359,7 +359,7 @@
         <input id="sh-time" type="time" class="im-input">
         <label class="im-form-label" for="sh-cap">{{ _('Capacity') }}</label>
         <input id="sh-cap" type="number" min="0" class="im-input" placeholder="0">
-        <div id="im-show-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:13px;font-weight:600;border-radius:var(--im-r-sm);"></div>
+        <div id="im-show-status" class="hidden" style="margin-top:14px;padding:10px 14px;font-size:15px;font-weight:600;border-radius:var(--im-r-sm);"></div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
         <button onclick="closeModal('modal-add-show')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
@@ -392,7 +392,7 @@
     <div class="im-shiftcard" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
       <div>
         <div style="font-weight:700;">{{ show.title }}</div>
-        <div style="font-size:13px;color:var(--im-ink-500);">{{ show.day }}{% if show.date %} &middot; {{ show.date }}{% endif %}{% if show.time %} &middot; {{ show.time }}{% endif %}</div>
+        <div style="font-size:15px;color:var(--im-ink-500);">{{ show.day }}{% if show.date %} &middot; {{ show.date }}{% endif %}{% if show.time %} &middot; {{ show.time }}{% endif %}</div>
       </div>
       {% if show.capacity and show.tickets_sold >= show.capacity %}
       <span class="im-badge" style="background:var(--im-red-600);color:var(--im-on-red);">{{ _('SOLD OUT') }}</span>
@@ -466,7 +466,7 @@
 
       <div id="im-nd-action-result" class="hidden" style="border:var(--im-bd-thick);background:var(--im-surface-100);padding:16px 18px;text-align:left;max-width:560px;margin:0 auto 18px;"></div>
       <div id="im-nd-start-over-wrap">
-        <button type="button" onclick="imNdReset()" class="im-btn-outline" style="font-size:12px;">{{ _('Start Over') }}</button>
+        <button type="button" onclick="imNdReset()" class="im-btn-outline" style="font-size:14px;">{{ _('Start Over') }}</button>
       </div>
     </div>
   </div>
@@ -569,7 +569,7 @@
       var intent = matches.length ? matches[0] : null;
       if (!intent) return;
       ndShowResult(
-        '<div style="font-size:14px;color:var(--im-ink-900);margin-bottom:10px;">Got it — ' + intent.label + '?</div>' +
+        '<div style="font-size:16px;color:var(--im-ink-900);margin-bottom:10px;">Got it — ' + intent.label + '?</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
         '<button type="button" class="im-btn-outline" onclick="imNdConfirm(\'' + id + '\')">Yes, do it</button>' +
         '<button type="button" class="im-btn-outline" onclick="imNdReset()">No, something else</button>' +
@@ -599,7 +599,7 @@
         window.imNdActionRun(intent.id);
       } else {
         ndShowResult(
-          '<div style="font-size:14px;color:var(--im-ink-900);margin-bottom:10px;">I\'m not sure what you mean. Try one of these:</div>' +
+          '<div style="font-size:16px;color:var(--im-ink-900);margin-bottom:10px;">I\'m not sure what you mean. Try one of these:</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
           intentsForRole().map(function (i) {
             return '<button type="button" class="im-btn-outline" onclick="imNdActionRun(\'' + i.id + '\')">' + i.label + '</button>';
@@ -628,7 +628,7 @@
     </div>
     <div class="im-statcard">
       <p class="im-stat-label">{{ _('SESSIONS THIS WEEK') }}</p>
-      <p class="im-stat-value im-accent">{{ week_sessions | default([]) | length }}</p>
+      <p class="im-stat-value im-accent">{{ week_sessions | default([]) | rejectattr('cancelled') | list | length }}</p>
     </div>
   </section>
 
@@ -641,7 +641,12 @@
       <div class="im-daycell {{ 'im-today' if day.is_today else '' }}">
         <div class="im-day-label">{{ (day.short | upper ~ ' ' ~ day.date) | loc_text }}</div>
         {% for s in week_sessions | default([]) if s.day == day.short %}
+        {% if s.cancelled %}
+        <div class="im-classchip" style="opacity:.6;text-decoration:line-through;" title="{{ _('Cancelled on Meetup') }}">{{ s.title }} &middot; {{ s.time }}</div>
+        <div style="font-size:12px;font-weight:700;color:var(--im-red-600);">{{ _('Cancelled on Meetup') }}</div>
+        {% else %}
         <div class="im-classchip">{{ s.title }} &middot; {{ s.time }}</div>
+        {% endif %}
         {% endfor %}
       </div>
       {% endfor %}
@@ -654,17 +659,17 @@
       {% if this_week_shows %}
       {% for s in this_week_shows %}
       <h3 style="margin:8px 0 2px;font-family:var(--im-f-display);font-size:18px;color:var(--im-ink-900);">{{ s.title | default(s.name) }}</h3>
-      <p style="margin:0 0 8px;font-size:13px;color:var(--im-ink-500);">{{ s.date }}</p>
+      <p style="margin:0 0 8px;font-size:15px;color:var(--im-ink-500);">{{ s.date }}</p>
       {% endfor %}
       {% else %}
       <h3 style="margin:8px 0;font-family:var(--im-f-display);font-size:22px;color:var(--im-ink-900);">{{ _('NONE BOOKED') }}</h3>
-      <p style="margin:0;font-size:14px;color:var(--im-ink-700);">{{ _('A dark week: nothing on the stage.') }}</p>
+      <p style="margin:0;font-size:16px;color:var(--im-ink-700);">{{ _('A dark week: nothing on the stage.') }}</p>
       {% endif %}
     </div>
     <div class="im-panel">
       <p class="im-eyebrow" style="margin:0;">{{ _('TEACHING TOOLS') }}</p>
       <h3 style="margin:8px 0;font-family:var(--im-f-display);font-size:22px;color:var(--im-ink-900);">{{ _('ACTIVITY BOX & LIVE CHALLENGE') }}</h3>
-      <p style="margin:0 0 12px;font-size:14px;color:var(--im-ink-700);">
+      <p style="margin:0 0 12px;font-size:16px;color:var(--im-ink-700);">
         {{ _('Warm-ups and live challenges live in the Ensemble Room. Go play.') }}
       </p>
       <a class="im-btn-primary" href="/ensemble-room" style="text-decoration:none;display:inline-block;">{{ _('GO TO ENSEMBLE ROOM') }}</a>
@@ -680,12 +685,12 @@
       const box = document.getElementById('edit-person-alias'); box.textContent = '';
       if (_personAlias) {
         const t = document.createElement('span'); t.textContent = imT('Linked as') + ' “' + _personAlias + '”'; box.appendChild(t);
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline'; b.style.cssText = 'padding:4px 10px;font-size:12px;'; b.textContent = imT('UNLINK');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'im-btn-outline'; b.style.cssText = 'padding:4px 10px;font-size:14px;'; b.textContent = imT('UNLINK');
         b.addEventListener('click', unlinkPersonAlias); box.appendChild(b);
       } else {
         const t = document.createElement('span'); t.style.color = 'var(--im-ink-500)'; t.textContent = imT('Not linked to a Meetup name.'); box.appendChild(t);
       }
-      const a = document.createElement('a'); a.className = 'im-btn-outline'; a.style.cssText = 'padding:4px 10px;font-size:12px;text-decoration:none;';
+      const a = document.createElement('a'); a.className = 'im-btn-outline'; a.style.cssText = 'padding:4px 10px;font-size:14px;text-decoration:none;';
       a.href = '/backstage/meetup-aliases?person=' + encodeURIComponent(document.getElementById('edit-person-id').value);
       a.textContent = _personAlias ? imT('MANAGE') : imT('LINK…'); box.appendChild(a);
     }

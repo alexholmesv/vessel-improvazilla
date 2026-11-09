@@ -7,7 +7,7 @@
 {% block title %}{{ _('Improvazilla — Meetup Aliases') }}{% endblock %}
 {% block content %}
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('MEETUP ALIASES') }}</h1>
-<p style="margin:0 0 20px;font-size:14px;color:var(--im-ink-500);">{{ _('People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync.') }}</p>
+<p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync.') }}</p>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
   <input id="al-search" type="search" class="im-input" style="max-width:280px;" placeholder="{{ _('Search by name…') }}" oninput="alRender()">
@@ -15,7 +15,7 @@
     <option value="all">{{ _('Everyone') }}</option><option value="linked">{{ _('Linked') }}</option><option value="unlinked">{{ _('Not linked') }}</option>
   </select>
 </div>
-<p id="al-status" style="margin:0 0 10px;font-size:13px;font-weight:600;"></p>
+<p id="al-status" style="margin:0 0 10px;font-size:15px;font-weight:600;"></p>
 
 <table class="im-table">
   <thead><tr><th>{{ _('Performer') }}</th><th>{{ _('Linked as') }}</th><th>{{ _('Sign-ups') }}</th><th></th></tr></thead>
@@ -23,7 +23,7 @@
 </table>
 
 <h2 class="im-display" style="font-size:20px;margin:28px 0 4px;">{{ _('SIGN-UPS NOBODY CLAIMED') }}</h2>
-<p style="margin:0 0 10px;font-size:12px;color:var(--im-ink-500);">{{ _('Pick the performer once and every session with that name is linked and remembered.') }}</p>
+<p style="margin:0 0 10px;font-size:14px;color:var(--im-ink-500);">{{ _('Pick the performer once and every session with that name is linked and remembered.') }}</p>
 <div id="al-unmatched"></div>
 
 <script>
@@ -66,15 +66,15 @@ function alRender() {
     if (p.alias) {
       tr.appendChild(alCell('“' + p.alias + '”'));
       tr.appendChild(alCell(String(p.signups)));
-      const un = document.createElement('button'); un.type = 'button'; un.className = 'im-btn-outline'; un.style.cssText = 'padding:4px 10px;font-size:12px;'; un.textContent = imT('UNLINK');
+      const un = document.createElement('button'); un.type = 'button'; un.className = 'im-btn-outline'; un.style.cssText = 'padding:4px 10px;font-size:14px;'; un.textContent = imT('UNLINK');
       un.addEventListener('click', () => alUnlink(p));
-      const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'im-btn-outline'; ed.style.cssText = 'padding:4px 10px;font-size:12px;margin-left:6px;'; ed.textContent = imT('CHANGE');
+      const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'im-btn-outline'; ed.style.cssText = 'padding:4px 10px;font-size:14px;margin-left:6px;'; ed.textContent = imT('CHANGE');
       ed.addEventListener('click', () => alLinkRow(p, tr));
       act.appendChild(un); act.appendChild(ed);
     } else {
       tr.appendChild(alCell(imT('Not linked'), 'color:var(--im-ink-500);'));
       tr.appendChild(alCell(String(p.signups)));
-      const ln = document.createElement('button'); ln.type = 'button'; ln.className = 'im-btn-primary'; ln.style.cssText = 'padding:4px 12px;font-size:12px;'; ln.textContent = imT('LINK');
+      const ln = document.createElement('button'); ln.type = 'button'; ln.className = 'im-btn-primary'; ln.style.cssText = 'padding:4px 12px;font-size:14px;'; ln.textContent = imT('LINK');
       ln.addEventListener('click', () => alLinkRow(p, tr));
       act.appendChild(ln);
     }
@@ -90,7 +90,7 @@ function alRender() {
     if (seen.has(u.name_key)) return; seen.add(u.name_key);
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid rgba(27,21,17,.15);';
-    const label = document.createElement('span'); label.style.cssText = 'flex:1;min-width:180px;font-size:14px;';
+    const label = document.createElement('span'); label.style.cssText = 'flex:1;min-width:180px;font-size:16px;';
     label.textContent = u.meetup_name + ' · ' + u.class_name + ' · ' + u.session_date;
     const sel = document.createElement('select'); sel.className = 'im-select'; sel.style.maxWidth = '220px';
     const blank = document.createElement('option'); blank.value = ''; blank.textContent = imT('Who is this?'); sel.appendChild(blank);
@@ -106,7 +106,7 @@ function alRender() {
     row.appendChild(label); row.appendChild(sel); row.appendChild(btn); box.appendChild(row);
   });
   if (!seen.size) {
-    const p = document.createElement('p'); p.style.cssText = 'margin:0;font-size:13px;color:var(--im-ink-500);';
+    const p = document.createElement('p'); p.style.cssText = 'margin:0;font-size:15px;color:var(--im-ink-500);';
     p.textContent = imT('Everyone who signed up is matched to a member. Clean scene.'); box.appendChild(p);
   }
 }
@@ -119,8 +119,8 @@ function alLinkRow(p, tr) {
   inp.placeholder = imT('Nickname they use on Meetup'); inp.maxLength = 80;
   td.appendChild(inp); tr.appendChild(td);
   const act = document.createElement('td'); act.style.whiteSpace = 'nowrap';
-  const save = document.createElement('button'); save.type = 'button'; save.className = 'im-btn-primary'; save.style.cssText = 'padding:4px 12px;font-size:12px;'; save.textContent = imT('SAVE');
-  const no = document.createElement('button'); no.type = 'button'; no.className = 'im-btn-outline'; no.style.cssText = 'padding:4px 10px;font-size:12px;margin-left:6px;'; no.textContent = imT('NEVER MIND');
+  const save = document.createElement('button'); save.type = 'button'; save.className = 'im-btn-primary'; save.style.cssText = 'padding:4px 12px;font-size:14px;'; save.textContent = imT('SAVE');
+  const no = document.createElement('button'); no.type = 'button'; no.className = 'im-btn-outline'; no.style.cssText = 'padding:4px 10px;font-size:14px;margin-left:6px;'; no.textContent = imT('NEVER MIND');
   save.addEventListener('click', async () => {
     const alias = inp.value.trim();
     if (!alias) { alStatus(imT('Type their Meetup name first.'), false); return; }
