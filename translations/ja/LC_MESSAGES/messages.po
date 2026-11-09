@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 14:12+0000\n"
+"POT-Creation-Date: 2026-11-09 14:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -2382,4 +2382,112 @@ msgstr "ポイントで次の100に到達"
 
 msgid "sessions attended"
 msgstr "回の出席"
+
+msgid "Amount (yen)"
+msgstr "金額(円)"
+
+msgid "By class"
+msgstr "クラス別"
+
+msgid "Change it"
+msgstr "内容を直す"
+
+msgid "Collected so far"
+msgstr "これまでの入金"
+
+msgid "Comp recorded for"
+msgstr "無料扱いを記録しました:"
+
+msgid "Comped: no charge for this session"
+msgstr "無料扱い(この回は請求しません)"
+
+msgid "DELETE PAYMENT"
+msgstr "入金を削除"
+
+msgid "Delete a payment"
+msgstr "入金を削除する"
+
+msgid "Delete this payment?"
+msgstr "この入金を削除しますか?"
+
+msgid "Fix a payment"
+msgstr "入金を修正する"
+
+msgid "How are we doing?"
+msgstr "収支はどうですか?"
+
+msgid "How much?"
+msgstr "いくらですか?"
+
+msgid "Left over"
+msgstr "残り"
+
+msgid "Money in"
+msgstr "入金"
+
+msgid "Money in and out"
+msgstr "収入と支出"
+
+msgid "Money out"
+msgstr "支出"
+
+msgid "No classes with students yet."
+msgstr "生徒のいるクラスがまだありません。"
+
+msgid "Note (optional)"
+msgstr "メモ(任意)"
+
+msgid "Payment deleted"
+msgstr "入金を削除しました"
+
+msgid "Payment recorded"
+msgstr "入金を記録しました"
+
+msgid "Payment updated"
+msgstr "入金を更新しました"
+
+msgid "RECORD"
+msgstr "記録する"
+
+msgid "Record a payment"
+msgstr "入金を記録する"
+
+msgid "Recorded"
+msgstr "記録しました:"
+
+msgid "That is the picture"
+msgstr "以上が現状です"
+
+msgid "That is who might walk"
+msgstr "以上が辞めそうな人です"
+
+msgid "That is who owes what"
+msgstr "以上が未払いの状況です"
+
+msgid "This removes the payment from the ledger. It cannot be undone."
+msgstr "この入金は台帳から消えます。取り消せません。"
+
+msgid "Which payment?"
+msgstr "どの入金ですか?"
+
+msgid "Who might walk"
+msgstr "辞めそうな人"
+
+msgid "Who owes what"
+msgstr "誰がいくら未払いか"
+
+msgid "Who paid?"
+msgstr "誰が払いましたか?"
+
+msgid "Whose payment?"
+msgstr "誰の入金ですか?"
+
+msgid "from"
+msgstr "支払者:"
+
+msgid "students flagged"
+msgstr "人が要注意"
+
+msgid "Nothing matches. Try “payment”, “owes” or “walk”."
+msgstr "どれも一致しません。「入金」「未払い」などで試してください。"
 

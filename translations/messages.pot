@@ -2439,3 +2439,147 @@ msgstr ""
 msgid "sessions attended"
 msgstr ""
 
+#: templates/partials/_nd_finance_home.html:1
+msgid "Amount (yen)"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "By class"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Change it"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Collected so far"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Comp recorded for"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Comped: no charge for this session"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "DELETE PAYMENT"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Delete a payment"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Delete this payment?"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Fix a payment"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "How are we doing?"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "How much?"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Left over"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Money in"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Money in and out"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Money out"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "No classes with students yet."
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Note (optional)"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Payment deleted"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Payment recorded"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Payment updated"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "RECORD"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Record a payment"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Recorded"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "That is the picture"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "That is who might walk"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "That is who owes what"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "This removes the payment from the ledger. It cannot be undone."
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Which payment?"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Who might walk"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Who owes what"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Who paid?"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Whose payment?"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "from"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "students flagged"
+msgstr ""
+
+#: templates/partials/_nd_finance_home.html:1
+msgid "Nothing matches. Try “payment”, “owes” or “walk”."
+msgstr ""
+
