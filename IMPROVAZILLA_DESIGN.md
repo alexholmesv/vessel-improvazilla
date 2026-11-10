@@ -36,8 +36,35 @@
 - Layout rule: the full-screen `.im-ndt` container aligns to the top (clear of the fixed ND header) and the card
   uses `margin:auto`, so short cards centre and tall ones scroll. Never centre with `align-items:center`.
 - Phone rule: no text is cut off. Select labels, history lines and reel results wrap; only table cells scroll.
+- Finance home (`partials/_nd_finance_home.html`, `/backstage/finances` in ND, owner/finance access only): same card and
+  engine. Main buttons: How are we doing?, Record a payment, Who owes what, Who might walk. "Fix a payment" and
+  "Delete a payment" are search-only; delete ends on a confirm card (who, amount, date). Money copy is plain. The page data
+  is read once at render, so returning home after any change reloads it. The step engine is currently copied in the
+  teacher, student and finance partials (shared include queued).
+- Chrome: ND always starts with the header and sidebar hidden (sessionStorage keys cleared on toggle). Students have no
+  sidebar in any mode (their dashboard is the Profile page).
 - Wizard for slide-over forms: `static/js/nd-wizard.js`; toasts and confetti: `static/js/nd-celebrate.js`.
+
+## Header on small screens
+Up to 1023px the header is logo plus a hamburger only; language, inbox, ND, role and profile controls live in the drawer
+(`#im-nav-toggle`, `body[data-nav-open="1"]`). Students get a drawer with controls only.
+
+## Live challenges (voting model, same as BigYes)
+- Teachers post a challenge to one class or to "All classes" (empty `class_id`; every student enrolled in any class sees it).
+- Students answer within 30 seconds of accepting; the answer window is 48 hours. Everyone (students and teachers) sees all
+  answers after answering and gets one changeable vote, never for their own answer. Teachers do not pick winners.
+- Voting stays open until a teacher closes it or 24 hours after the answer window. Most votes wins; ties all win and all get
+  the points; no votes means no winner. Closed ties show "Tie: everyone tied gets the points."
+- Code: `vessel_engine/modules/challenges/voting.py` (rules), `feed.py` (what each viewer sees).
+
+## Translations
+Every JS string (`imT`) also has to exist in `translations/messages.pot`, or it stays English in Japanese. After
+`wrap_vessel_strings.py --apply`, add the new msgids to the `.pot`, translate them in `scripts/i18n/improvazilla_ja.py`
+and run `build_ja_catalog.py`; `tests/test_i18n_js_catalog.py` fails if one is missing. A new `.mo` needs a server restart.
 
 ## Roles
 Owner can preview Teacher and Student via the role switcher; the preview shows exactly that role's
 sidebar and pages. Money is admin-only. No volunteers and no terms at this school.
+
+## Background
+Login uses the sunburst stage (`.im-stage`). On desktop (>=1024px, standard mode) the same sunburst is a fixed far background on `html`; sidebar and main are plain-colour panels on top. ND mode and phones stay plain.

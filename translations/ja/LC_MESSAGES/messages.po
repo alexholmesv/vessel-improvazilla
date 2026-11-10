@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 14:23+0000\n"
+"POT-Creation-Date: 2026-11-09 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -55,6 +55,18 @@ msgstr "静かなステージ。オフにすると通常のダッシュボード
 msgid "A dark week: nothing on the stage."
 msgstr "暗転の一週間。ステージには何もありません。"
 
+msgid "A prompt to throw at them"
+msgstr "みんなに投げるお題"
+
+msgid "A scene to cast"
+msgstr "配役するシーン"
+
+msgid "ABSENT"
+msgstr "欠席"
+
+msgid "ACCEPT (30 SECONDS)"
+msgstr "受ける(30秒)"
+
 msgid "ACCOUNT + CONFIG"
 msgstr "アカウント+設定"
 
@@ -75,6 +87,9 @@ msgstr "アクティビティボックス ·"
 
 msgid "ACTIVITY LOG"
 msgstr "活動ログ"
+
+msgid "ADD A STUDENT"
+msgstr "生徒を追加"
 
 msgid "ADD NOTE"
 msgstr "ノートを追加"
@@ -102,6 +117,9 @@ msgstr "操作"
 
 msgid "Action failed."
 msgstr "うまくいきませんでした。"
+
+msgid "Active"
+msgstr "アクティブ"
 
 msgid "Activities / exercises used"
 msgstr "使ったアクティビティ/エクササイズ"
@@ -136,6 +154,9 @@ msgstr "パフォーマーを追加"
 msgid "Add a show"
 msgstr "ショーを追加"
 
+msgid "Add a subject and a message first."
+msgstr "先に件名とメッセージを入力してください。"
+
 msgid "All"
 msgstr "すべて"
 
@@ -148,14 +169,32 @@ msgstr "全メンバー"
 msgid "All Students"
 msgstr "全生徒"
 
+msgid "All caught up on your classes"
+msgstr "クラスの確認、完了です"
+
+msgid "All classes"
+msgstr "すべてのクラス"
+
 msgid "All roles"
 msgstr "すべての役割"
 
 msgid "Amount"
 msgstr "金額"
 
-msgid "Assigned by the Stage Manager — review and respond below. Once accepted, message the Stage Manager to make changes."
-msgstr "ステージマネージャーからの割り当てです。下で確認して返事をしてください。承諾後に変更したいときはステージマネージャーにメッセージを。"
+msgid "Amount (yen)"
+msgstr "金額(円)"
+
+msgid "Answer a challenge"
+msgstr "チャレンジに答える"
+
+msgid "Answer first, then you can read and vote on the others."
+msgstr "先に答えると、ほかの回答を読んで投票できます。"
+
+msgid "Answered and voted. A true scholar."
+msgstr "回答して投票もしました。お見事です。"
+
+msgid "Answered. The crowd waits to judge."
+msgstr "回答しました。みんなの判定を待ちましょう。"
 
 msgid "Attendance, session notes, and per-student notes — in one place."
 msgstr "出席、セッションノート、生徒ごとのノートをひとまとめに。"
@@ -166,8 +205,20 @@ msgstr "参加者"
 msgid "Avatar"
 msgstr "アバター"
 
+msgid "BACK"
+msgstr "戻る"
+
+msgid "BACK TO HOME"
+msgstr "ホームに戻る"
+
 msgid "BALANCE"
 msgstr "収支"
+
+msgid "BENCH"
+msgstr "ベンチへ"
+
+msgid "BENCHED"
+msgstr "ベンチ中"
 
 msgid "BIO"
 msgstr "自己紹介"
@@ -190,8 +241,14 @@ msgstr "自己紹介"
 msgid "Blank passwords use the vessel default initial passphrase; everyone must change it at first login. Emails that already exist are skipped."
 msgstr "パスワードが空欄の場合は初期パスフレーズが使われ、初回ログイン時に全員変更が必要です。すでに登録済みのメールはスキップされます。"
 
+msgid "Break the news"
+msgstr "お知らせを送る"
+
 msgid "Break the news to everyone at once — one message, every inbox it needs, simultaneously."
 msgstr "全員に一度にお知らせ。メッセージ1通が必要な受信箱すべてに同時に届きます。"
+
+msgid "By class"
+msgstr "クラス別"
 
 msgid "CANCELLED"
 msgstr "中止"
@@ -225,6 +282,12 @@ msgstr "クラス&期"
 
 msgid "CLEAR"
 msgstr "クリア"
+
+msgid "CLOSE VOTING"
+msgstr "投票を締め切る"
+
+msgid "CLOSED"
+msgstr "終了"
 
 msgid "COMPED"
 msgstr "無料招待"
@@ -265,8 +328,23 @@ msgstr "定員"
 msgid "Category"
 msgstr "カテゴリ"
 
+msgid "Challenge answered"
+msgstr "チャレンジに回答しました"
+
+msgid "Challenge answers"
+msgstr "チャレンジの回答"
+
+msgid "Challenge deployed"
+msgstr "チャレンジを配信しました"
+
+msgid "Challenges reviewed"
+msgstr "チャレンジを確認しました"
+
 msgid "Change Password"
 msgstr "パスワード変更"
+
+msgid "Change it"
+msgstr "内容を直す"
 
 msgid "Check your messages"
 msgstr "メッセージを確認"
@@ -286,6 +364,9 @@ msgstr "クラスノート"
 msgid "Class reflection"
 msgstr "クラスの振り返り"
 
+msgid "Class reports"
+msgstr "クラスレポート"
+
 msgid "Classes"
 msgstr "クラス"
 
@@ -294,6 +375,9 @@ msgstr "クラス&期"
 
 msgid "Classes & Cohorts · Improvazilla"
 msgstr "クラス&期 · Improvazilla"
+
+msgid "Classes: viewed. Brain: warmed up."
+msgstr "クラス確認済み。頭もあったまりました。"
 
 msgid "Clear it"
 msgstr "クリアする"
@@ -307,11 +391,26 @@ msgstr "どこかをクリックするかEscキーで閉じます。"
 msgid "Close"
 msgstr "閉じる"
 
+msgid "Close voting"
+msgstr "投票を締め切る"
+
+msgid "Close voting?"
+msgstr "投票を締め切りますか?"
+
 msgid "Collected"
 msgstr "回収額"
 
+msgid "Collected so far"
+msgstr "これまでの入金"
+
 msgid "Collected so far:"
 msgstr "これまでの回収額:"
+
+msgid "Comp recorded for"
+msgstr "無料扱いを記録しました:"
+
+msgid "Comped: no charge for this session"
+msgstr "無料扱い(この回は請求しません)"
 
 msgid "Confirm"
 msgstr "確認"
@@ -325,11 +424,17 @@ msgstr "パスワード(確認)"
 msgid "Cost-to-stage versus box office, per production."
 msgstr "公演ごとの制作費と興行収入の比較。"
 
+msgid "Could not accept."
+msgstr "受けられませんでした。"
+
 msgid "Could not add class."
 msgstr "クラスを追加できませんでした。"
 
 msgid "Could not add performer."
 msgstr "パフォーマーを追加できませんでした。"
+
+msgid "Could not close."
+msgstr "締め切れませんでした。"
 
 msgid "Could not delete."
 msgstr "削除できませんでした。"
@@ -349,6 +454,9 @@ msgstr "変更を保存できませんでした。"
 msgid "Could not save show."
 msgstr "ショーを保存できませんでした。"
 
+msgid "Could not save that."
+msgstr "保存できませんでした。"
+
 msgid "Could not save — try again."
 msgstr "保存できませんでした。もう一度どうぞ。"
 
@@ -356,6 +464,9 @@ msgid "Could not save."
 msgstr "保存できませんでした。"
 
 msgid "Could not send."
+msgstr "送信できませんでした。"
+
+msgid "Could not submit."
 msgstr "送信できませんでした。"
 
 msgid "Could not update password."
@@ -394,11 +505,26 @@ msgstr "このシーンをログからカットしますか?"
 msgid "DELETE"
 msgstr "削除"
 
+msgid "DELETE PAYMENT"
+msgstr "入金を削除"
+
+msgid "DEPLOY"
+msgstr "配信する"
+
 msgid "DEPLOY A PROMPT"
 msgstr "お題を出す"
 
 msgid "DEPLOY TO CLASS"
 msgstr "クラスに出す"
+
+msgid "DEPLOYED CHALLENGES"
+msgstr "配信中のチャレンジ"
+
+msgid "DONE"
+msgstr "完了"
+
+msgid "DOWNLOAD MY DATA"
+msgstr "自分のデータをダウンロード"
 
 msgid "Dashboard"
 msgstr "ダッシュボード"
@@ -417,6 +543,27 @@ msgstr "休止にする"
 
 msgid "Deactivate class"
 msgstr "クラスを休止にする"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete a payment"
+msgstr "入金を削除する"
+
+msgid "Delete this challenge?"
+msgstr "このチャレンジを削除しますか?"
+
+msgid "Delete this payment?"
+msgstr "この入金を削除しますか?"
+
+msgid "Delivered. Communication: achieved."
+msgstr "届きました。コミュニケーション達成。"
+
+msgid "Democracy: achieved."
+msgstr "民主主義、達成。"
+
+msgid "Deploy a challenge to a class"
+msgstr "クラスにチャレンジを配信"
 
 msgid "Deploying…"
 msgstr "配信中…"
@@ -478,6 +625,9 @@ msgstr "感情"
 msgid "Enrolled"
 msgstr "登録数"
 
+msgid "Ensemble Room"
+msgstr "アンサンブルルーム"
+
 msgid "Enter your bio…"
 msgstr "自己紹介を入力…"
 
@@ -499,6 +649,9 @@ msgstr "ショーにはタイトルが必要です。"
 msgid "Everyone"
 msgstr "全員"
 
+msgid "Everyone is accounted for."
+msgstr "全員の出欠がそろいました。"
+
 msgid "Everyone who signed up is matched to a member. Clean scene."
 msgstr "申込者は全員メンバーと照合済み。きれいなシーンです。"
 
@@ -510,6 +663,9 @@ msgstr "経費"
 
 msgid "FILTER"
 msgstr "絞り込み"
+
+msgid "FINISH"
+msgstr "終了"
 
 msgid "FIRST NAME"
 msgstr "名"
@@ -526,9 +682,6 @@ msgstr "無料セッション"
 msgid "FULL SCREEN"
 msgstr "全画面"
 
-msgid "FULLY STAFFED"
-msgstr "スタッフ満員"
-
 msgid "File"
 msgstr "ファイル"
 
@@ -537,6 +690,24 @@ msgstr "送信前にすべての欄を埋めてください。"
 
 msgid "Finances"
 msgstr "収支"
+
+msgid "Find a class"
+msgstr "クラスを探す"
+
+msgid "Find a class…"
+msgstr "クラスを探す…"
+
+msgid "Find a performer"
+msgstr "出演者を探す"
+
+msgid "Find a performer…"
+msgstr "出演者を探す…"
+
+msgid "First thing that comes to mind"
+msgstr "最初に思いついたことを"
+
+msgid "Fix a payment"
+msgstr "入金を修正する"
 
 msgid "Forgot password? Ask your Stage Manager."
 msgstr "パスワードを忘れた?ステージマネージャーに聞いてください。"
@@ -547,6 +718,9 @@ msgstr "氏名"
 msgid "Full Profile Page"
 msgstr "プロフィールページ全体"
 
+msgid "Future you says thanks."
+msgstr "未来のあなたが感謝しています。"
+
 msgid "GO ROUND"
 msgstr "ひと回り"
 
@@ -555,6 +729,12 @@ msgstr "アンサンブルルームへ"
 
 msgid "GROSS INCOME"
 msgstr "総収入"
+
+msgid "Games or exercises you used?"
+msgstr "使ったゲームやエクササイズは?"
+
+msgid "Get ideas for a class"
+msgstr "クラスのアイデアをもらう"
 
 msgid "Give them a name first."
 msgstr "まず名前をつけてあげてください。"
@@ -565,8 +745,14 @@ msgstr "遊べる材料を渡しましょう。まずお題を書いてくださ
 msgid "Go"
 msgstr "行く"
 
+msgid "Go be a genius."
+msgstr "天才になってきてください。"
+
 msgid "Gross"
 msgstr "総額"
+
+msgid "HERE"
+msgstr "出席"
 
 msgid "HIDE FULL MONTH ▴"
 msgstr "月全体を隠す ▴"
@@ -577,11 +763,23 @@ msgstr "要注意"
 msgid "High"
 msgstr "要注意"
 
+msgid "Hmm"
+msgstr "おや?"
+
+msgid "How are we doing?"
+msgstr "収支はどうですか?"
+
+msgid "How much?"
+msgstr "いくらですか?"
+
 msgid "IMPORT"
 msgstr "取り込む"
 
 msgid "IMPROVAZILLA · Confirm"
 msgstr "IMPROVAZILLA · 確認"
+
+msgid "IN PLAY"
+msgstr "使用中"
 
 msgid "If the per-student payments are missing or incomplete, enter what the session took in total. Leave blank to use the payments above."
 msgstr "生徒ごとの支払いが未入力または不完全な場合は、セッション全体の売上を入力してください。空欄なら上の支払いを使います。"
@@ -628,6 +826,9 @@ msgstr "Improvazilla — 収支"
 msgid "Improvazilla — Meetup Aliases"
 msgstr "Improvazilla — Meetupエイリアス"
 
+msgid "Improvazilla — Privacy Center"
+msgstr "Improvazilla — プライバシーセンター"
+
 msgid "Improvazilla — Profile"
 msgstr "Improvazilla — プロフィール"
 
@@ -655,6 +856,9 @@ msgstr "届きませんでした。もう一回どうぞ。"
 msgid "It leaves the log for good."
 msgstr "ログから完全に消えます。"
 
+msgid "Its answers and ratings go with it. This cannot be undone."
+msgstr "回答と評価も一緒に消えます。元に戻せません。"
+
 msgid "Keep it"
 msgstr "残す"
 
@@ -664,6 +868,9 @@ msgstr "残す"
 msgid "LAST NAME"
 msgstr "姓"
 
+msgid "LATE"
+msgstr "遅刻"
+
 msgid "LINK"
 msgstr "紐づける"
 
@@ -671,6 +878,9 @@ msgid "LINK…"
 msgstr "紐づける…"
 
 msgid "LIVE CHALLENGE"
+msgstr "ライブチャレンジ"
+
+msgid "LIVE CHALLENGES"
 msgstr "ライブチャレンジ"
 
 msgid "Last class"
@@ -682,6 +892,15 @@ msgstr "最終同期"
 msgid "Leave blank to use the vessel's default initial passphrase."
 msgstr "空欄なら初期パスフレーズが使われます。"
 
+msgid "Left over"
+msgstr "残り"
+
+msgid "Lesson plan spark: lit"
+msgstr "レッスンのひらめき、点火"
+
+msgid "Let the chaos begin."
+msgstr "カオスの始まりです。"
+
 msgid "Lifetime"
 msgstr "通算"
 
@@ -691,8 +910,23 @@ msgstr "紐づけ済み"
 msgid "Linked as"
 msgstr "紐づけ先:"
 
+msgid "Live for 48 hours in"
+msgstr "48時間公開:"
+
+msgid "Loading challenges…"
+msgstr "チャレンジを読み込み中…"
+
 msgid "Location"
 msgstr "場所"
+
+msgid "Look at you, collecting things."
+msgstr "コレクションが増えていますね。"
+
+msgid "Looking at the other answers…"
+msgstr "ほかの回答を見ています…"
+
+msgid "Looking for challenges…"
+msgstr "チャレンジを探しています…"
 
 msgid "Lost the signal"
 msgstr "電波が途切れました"
@@ -742,8 +976,8 @@ msgstr "自分のクラス"
 msgid "MY PAYMENTS"
 msgstr "自分の支払い"
 
-msgid "MY VOLUNTEER SHIFTS"
-msgstr "自分のボランティアシフト"
+msgid "Mark / view attendance"
+msgstr "出欠を記録・確認"
 
 msgid "Mark all as read"
 msgstr "すべて既読にする"
@@ -766,6 +1000,18 @@ msgstr "メニュー"
 msgid "Message"
 msgstr "メッセージ"
 
+msgid "Message a class"
+msgstr "クラスにメッセージ"
+
+msgid "Message a student"
+msgstr "生徒にメッセージ"
+
+msgid "Message my teacher"
+msgstr "先生にメッセージ"
+
+msgid "Message sent"
+msgstr "メッセージを送りました"
+
 msgid "Message to the whole class"
 msgstr "クラス全員へのメッセージ"
 
@@ -775,20 +1021,35 @@ msgstr "開催に必要な最低申込数"
 msgid "Missing a line"
 msgstr "セリフ抜け"
 
+msgid "Money in"
+msgstr "入金"
+
+msgid "Money in and out"
+msgstr "収入と支出"
+
+msgid "Money out"
+msgstr "支出"
+
 msgid "More options"
 msgstr "その他"
 
 msgid "My Config"
 msgstr "自分の設定"
 
-msgid "My Volunteer Shifts · Improvazilla"
-msgstr "自分のボランティアシフト · Improvazilla"
+msgid "My classes"
+msgstr "自分のクラス"
+
+msgid "My trophies and points"
+msgstr "トロフィーとポイント"
 
 msgid "ND Mode"
 msgstr "NDモード"
 
 msgid "ND Mode: On"
 msgstr "NDモード:オン"
+
+msgid "ND mode"
+msgstr "NDモード"
 
 msgid "NET BALANCE"
 msgstr "純収支"
@@ -798,6 +1059,15 @@ msgstr "やめておく"
 
 msgid "NEW PASSWORD"
 msgstr "新しいパスワード"
+
+msgid "NEWER"
+msgstr "新しい順へ"
+
+msgid "NEXT"
+msgstr "次へ"
+
+msgid "NEXT CLASS"
+msgstr "次のクラス"
 
 msgid "NEXT →"
 msgstr "次へ →"
@@ -859,8 +1129,17 @@ msgstr "開講中のクラスはまだありません。静かなステージで
 msgid "No active classes, so nobody to call roll on."
 msgstr "開講中のクラスがないので、出欠をとる相手もいません。"
 
+msgid "No challenges right now. Stretch your brain while you wait."
+msgstr "今はチャレンジがありません。待つ間に脳をストレッチしましょう。"
+
 msgid "No classes on your call sheet yet."
 msgstr "コールシートにクラスはまだありません。"
+
+msgid "No classes with students yet."
+msgstr "生徒のいるクラスがまだありません。"
+
+msgid "No classes yet"
+msgstr "まだクラスがありません"
 
 msgid "No classes yet."
 msgstr "クラスはまだありません。"
@@ -874,17 +1153,20 @@ msgstr "ライブラリにお題はまだありません。自分で書いてみ
 msgid "No messages yet"
 msgstr "メッセージはまだありません"
 
+msgid "No open challenges right now. Check back soon."
+msgstr "いま受付中のチャレンジはありません。またのぞいてください。"
+
+msgid "No other answers yet. You went first."
+msgstr "ほかの回答はまだありません。あなたが一番乗りです。"
+
 msgid "No payments or attendance yet. The till is quiet."
 msgstr "支払いも出席もまだありません。レジは静かです。"
 
 msgid "No session notes yet."
 msgstr "セッションノートはまだありません。"
 
-msgid "No shift slots for this show."
-msgstr "このショーにシフト枠はありません。"
-
-msgid "No shows booked yet — volunteer shifts are created automatically when a show is added."
-msgstr "ショーはまだ決まっていません。ショーを追加するとボランティアシフトが自動で作られます。"
+msgid "No sessions yet for this class."
+msgstr "このクラスにはまだセッションがありません。"
 
 msgid "No student notes yet."
 msgstr "生徒ノートはまだありません。"
@@ -895,20 +1177,26 @@ msgstr "生徒ノートはまだありません。誰かに気づいてあげま
 msgid "No students on this roster yet."
 msgstr "この名簿に生徒はまだいません。"
 
+msgid "No teacher to message yet."
+msgstr "メッセージを送れる先生がまだいません。"
+
 msgid "No transmissions yet."
 msgstr "送信履歴はまだありません。"
 
 msgid "No trophies yet — keep showing up!"
 msgstr "トロフィーはまだありません。通い続けましょう!"
 
-msgid "No volunteer shifts assigned to you yet."
-msgstr "割り当てられたボランティアシフトはまだありません。"
+msgid "No trophies yet. Keep showing up!"
+msgstr "トロフィーはまだありません。参加し続けましょう!"
 
 msgid "Nobody is heading for the exit. Standing ovation."
 msgstr "出口に向かっている人はいません。スタンディングオベーション。"
 
 msgid "Nobody matches that."
 msgstr "該当者がいません。"
+
+msgid "Nobody matches. Try another name."
+msgstr "該当者がいません。別の名前を試してください。"
 
 msgid "Nobody on the roster yet. Every ensemble starts with one brave soul."
 msgstr "名簿はまだ空っぽ。どんなアンサンブルも、勇気ある一人から始まります。"
@@ -925,14 +1213,23 @@ msgstr "Meetupの名前には紐づいていません。"
 msgid "Note"
 msgstr "メモ"
 
+msgid "Note (optional)"
+msgstr "メモ(任意)"
+
 msgid "Note about this student"
 msgstr "この生徒についてのノート"
 
 msgid "Note deleted."
 msgstr "ノートを削除しました。"
 
+msgid "Note saved"
+msgstr "ノートを保存しました"
+
 msgid "Notes are kept per session."
 msgstr "ノートはセッションごとに保管されます。"
+
+msgid "Nothing done yet today. Easy win waiting."
+msgstr "今日はまだ何も完了していません。簡単な一勝が待っています。"
 
 msgid "Nothing else on the calendar yet."
 msgstr "ほかの予定はまだカレンダーにありません。"
@@ -943,14 +1240,47 @@ msgstr "シーンライブラリにまだ登録がありません:"
 msgid "Nothing in the ledger yet."
 msgstr "台帳にはまだ何もありません。"
 
-msgid "OPEN SLOTS"
-msgstr "空き枠"
+msgid "Nothing matches. Try another word."
+msgstr "該当なし。別の言葉を試してください。"
+
+msgid "Nothing matches. Try “attendance”, “note” or “message”."
+msgstr "見つかりません。「出欠」「ノート」「メッセージ」を試してください。"
+
+msgid "Nothing matches. Try “challenge”, “classes” or “trophies”."
+msgstr "見つかりません。「チャレンジ」「クラス」「トロフィー」を試してください。"
+
+msgid "Nothing matches. Try “payment”, “owes” or “walk”."
+msgstr "どれも一致しません。「入金」「未払い」などで試してください。"
+
+msgid "Nothing to vote on yet. Answer a challenge first, or wait for more answers."
+msgstr "まだ投票できるものがありません。先にチャレンジに答えるか、ほかの回答を待ちましょう。"
+
+msgid "OLDER"
+msgstr "古い方へ"
+
+msgid "OPEN"
+msgstr "受付中"
 
 msgid "OPEN SPOTS"
 msgstr "空き席"
 
 msgid "Object"
 msgstr "小道具"
+
+msgid "Once you accept, you have 30 seconds. No pressure."
+msgstr "挑戦すると30秒のカウントダウンが始まります。気楽にどうぞ。"
+
+msgid "One line is plenty"
+msgstr "一行で十分です"
+
+msgid "One vote each. You can change it until voting closes."
+msgstr "1人1票です。投票が終わるまで変更できます。"
+
+msgid "Only to run your classes and the school. We do not sell your data."
+msgstr "クラスとスクールの運営のためだけに使います。データを販売することはありません。"
+
+msgid "Optional"
+msgstr "任意"
 
 msgid "Or try one of these"
 msgstr "こちらもどうぞ"
@@ -985,11 +1315,17 @@ msgstr "支払い台帳"
 msgid "PENDING"
 msgstr "保留中"
 
+msgid "PEOPLE"
+msgstr "メンバー"
+
 msgid "PERFORMER"
 msgstr "パフォーマー"
 
 msgid "PERFORMERS"
 msgstr "パフォーマー"
+
+msgid "PRIVACY CENTER"
+msgstr "プライバシーセンター"
 
 msgid "PRODUCTION MARGIN & ROI"
 msgstr "公演の利益率&ROI"
@@ -999,6 +1335,9 @@ msgstr "プロフィール"
 
 msgid "PROMPT LIBRARY"
 msgstr "お題ライブラリ"
+
+msgid "PUT IN PLAY"
+msgstr "使用中に戻す"
 
 msgid "Paid"
 msgstr "支払済み"
@@ -1018,6 +1357,15 @@ msgstr "パスワードは6文字以上にしてください。"
 msgid "Password must be at least 8 characters."
 msgstr "パスワードは8文字以上にしてください。"
 
+msgid "Payment deleted"
+msgstr "入金を削除しました"
+
+msgid "Payment recorded"
+msgstr "入金を記録しました"
+
+msgid "Payment updated"
+msgstr "入金を更新しました"
+
 msgid "Payments logged:"
 msgstr "記録済みの支払い:"
 
@@ -1033,6 +1381,12 @@ msgstr "パフォーマー"
 msgid "Performers"
 msgstr "パフォーマー"
 
+msgid "Pick a challenge"
+msgstr "チャレンジを選ぶ"
+
+msgid "Pick a challenge to vote on"
+msgstr "投票するチャレンジを選ぶ"
+
 msgid "Pick a class first. Every scene needs a stage."
 msgstr "まずクラスを選んでください。シーンにはステージが必要です。"
 
@@ -1047,6 +1401,9 @@ msgstr "ライブラリから選ぶ…または自分で書く"
 
 msgid "Pick or write a prompt. Challenge stays open 48 hours; students respond within 30 seconds."
 msgstr "お題を選ぶか書いてください。チャレンジは48時間オープン、生徒は30秒以内に返答します。"
+
+msgid "Pick the one that made you laugh. Or skip."
+msgstr "笑った回答を選びましょう。スキップもできます。"
 
 msgid "Pick the performer once and every session with that name is linked and remembered."
 msgstr "パフォーマーを一度選べば、その名前のセッションすべてに紐づいて記憶されます。"
@@ -1081,6 +1438,12 @@ msgstr "お題を配信しました。48時間オープン。カオスの始ま�
 msgid "Prompts feed the Live Challenge shuffle. Locations, relationships, emotions and objects feed the Spontaneity Engine in the Ensemble Room."
 msgstr "お題はライブチャレンジのシャッフルに使われます。場所・関係性・感情・小道具は、アンサンブルルームの即興エンジンに使われます。"
 
+msgid "RECORD"
+msgstr "記録する"
+
+msgid "REMOVE"
+msgstr "外す"
+
 msgid "RETURNING PATRONS"
 msgstr "リピーター"
 
@@ -1093,11 +1456,23 @@ msgstr "ルーム"
 msgid "RSVPs"
 msgstr "申込"
 
+msgid "Ready to deploy?"
+msgstr "配信しますか?"
+
+msgid "Ready?"
+msgstr "準備はいいですか?"
+
 msgid "Recent activity"
 msgstr "最近の動き"
 
 msgid "Recent draws"
 msgstr "最近のドロー"
+
+msgid "Record a payment"
+msgstr "入金を記録する"
+
+msgid "Recorded"
+msgstr "記録しました:"
 
 msgid "Reflection deleted."
 msgstr "振り返りを削除しました。"
@@ -1108,8 +1483,17 @@ msgstr "振り返りを保存しました。"
 msgid "Relationship"
 msgstr "関係性"
 
+msgid "Remove"
+msgstr "外す"
+
+msgid "Remove from class?"
+msgstr "クラスから外しますか?"
+
 msgid "Reports"
 msgstr "レポート"
+
+msgid "Review challenge answers"
+msgstr "チャレンジの回答を確認"
 
 msgid "Risk"
 msgstr "リスク"
@@ -1117,11 +1501,17 @@ msgstr "リスク"
 msgid "Role"
 msgstr "役割"
 
+msgid "Roll call done"
+msgstr "出欠確認、完了"
+
 msgid "SAVE"
 msgstr "保存"
 
 msgid "SAVE CHANGES"
 msgstr "変更を保存"
+
+msgid "SAVE NOTE"
+msgstr "ノートを保存"
 
 msgid "SAVE REFLECTION"
 msgstr "振り返りを保存"
@@ -1137,6 +1527,9 @@ msgstr "シーンライブラリ"
 
 msgid "SEATS SOLD"
 msgstr "販売席数"
+
+msgid "SEND"
+msgstr "送信"
 
 msgid "SEND TO CLASS"
 msgstr "クラスに送る"
@@ -1171,8 +1564,17 @@ msgstr "今週のショー"
 msgid "SHUFFLE"
 msgstr "シャッフル"
 
+msgid "SHUFFLE FROM LIBRARY"
+msgstr "ライブラリからシャッフル"
+
+msgid "SIGN IN TO DOWNLOAD"
+msgstr "ログインしてダウンロード"
+
 msgid "SIGN-UPS NOBODY CLAIMED"
 msgstr "持ち主のいない申込"
+
+msgid "SKIP"
+msgstr "スキップ"
 
 msgid "SOLD OUT"
 msgstr "完売"
@@ -1186,11 +1588,20 @@ msgstr "即興エンジン"
 msgid "STAGE MANAGER"
 msgstr "ステージマネージャー"
 
+msgid "START OVER"
+msgstr "最初からやり直す"
+
+msgid "STEP"
+msgstr "ステップ"
+
 msgid "STUDENT NOTES"
 msgstr "生徒ノート"
 
 msgid "SUBJECT"
 msgstr "件名"
+
+msgid "SUBMIT"
+msgstr "送信"
 
 msgid "SYNC FROM MEETUP"
 msgstr "MEETUPから同期"
@@ -1222,6 +1633,9 @@ msgstr "保存中…"
 msgid "Scene Library"
 msgstr "シーンライブラリ"
 
+msgid "Scene library"
+msgstr "シーンライブラリ"
+
 msgid "Schedule"
 msgstr "スケジュール"
 
@@ -1234,8 +1648,23 @@ msgstr "ボツにする"
 msgid "Scrap this scene?"
 msgstr "このシーンをボツにしますか?"
 
+msgid "Search actions"
+msgstr "操作を検索"
+
 msgid "Search by name…"
 msgstr "名前で検索…"
+
+msgid "Search prompts"
+msgstr "お題を検索"
+
+msgid "Search prompts…"
+msgstr "お題を検索…"
+
+msgid "Search the log"
+msgstr "ログを検索"
+
+msgid "Search the log…"
+msgstr "ログを検索…"
 
 msgid "Select a message"
 msgstr "メッセージを選択"
@@ -1255,6 +1684,9 @@ msgstr "送信中…"
 msgid "Sent."
 msgstr "送信しました。"
 
+msgid "Sent. Now you can stop thinking about it."
+msgstr "送信しました。もう考えなくて大丈夫です。"
+
 msgid "Session"
 msgstr "セッション"
 
@@ -1269,6 +1701,12 @@ msgstr "共有"
 
 msgid "Shared with staff"
 msgstr "スタッフと共有"
+
+msgid "Shiny. Very shiny."
+msgstr "ピカピカです。とてもピカピカです。"
+
+msgid "Short and clear"
+msgstr "短くわかりやすく"
 
 msgid "Show"
 msgstr "ショー"
@@ -1294,6 +1732,9 @@ msgstr "申込数"
 msgid "Sign-ups are matched to members by their"
 msgstr "申込者は次の項目でメンバーと照合されます:"
 
+msgid "Something answerable in 30 seconds, in one line"
+msgstr "30秒で一行で答えられるもの"
+
 msgid "Something went wrong."
 msgstr "何かがうまくいきませんでした。"
 
@@ -1308,6 +1749,12 @@ msgstr "ステージマネージャー"
 
 msgid "Start Over"
 msgstr "最初から"
+
+msgid "Start over"
+msgstr "やり直す"
+
+msgid "Start over?"
+msgstr "最初からやり直しますか?"
 
 msgid "Status"
 msgstr "状態"
@@ -1378,9 +1825,6 @@ msgstr "クラス総数"
 msgid "TOTAL ENROLLED"
 msgstr "総登録数"
 
-msgid "TOTAL SHIFTS"
-msgstr "シフト総数"
-
 msgid "TOTAL SHOWS"
 msgstr "ショー総数"
 
@@ -1399,8 +1843,8 @@ msgstr "山田 太郎"
 msgid "Teacher"
 msgstr "講師"
 
-msgid "Ensemble Room"
-msgstr "アンサンブルルーム"
+msgid "That did not go through."
+msgstr "うまくいきませんでした。"
 
 msgid "That did not save."
 msgstr "保存できませんでした。"
@@ -1408,11 +1852,29 @@ msgstr "保存できませんでした。"
 msgid "That didn’t land"
 msgstr "届きませんでした"
 
+msgid "That is the picture"
+msgstr "以上が現状です"
+
+msgid "That is who might walk"
+msgstr "以上が辞めそうな人です"
+
+msgid "That is who owes what"
+msgstr "以上が未払いの状況です"
+
 msgid "That link didn’t take. Try again."
 msgstr "紐づけできませんでした。もう一度どうぞ。"
 
+msgid "The 30 seconds ran out. That one is gone."
+msgstr "30秒が過ぎました。このチャレンジはもう答えられません。"
+
+msgid "The challenge"
+msgstr "チャレンジ"
+
 msgid "The crew hasn’t heard that cue yet. Restart the server, then reload this page."
 msgstr "クルーにその合図はまだ届いていません。サーバーを再起動してから、このページを再読み込みしてください。"
+
+msgid "The first trophy is the easiest. Go get it."
+msgstr "最初のトロフィーが一番かんたんです。取りに行きましょう。"
 
 msgid "The import fell flat."
 msgstr "取り込みがすべってしまいました。"
@@ -1444,8 +1906,14 @@ msgstr "申込は確認待ちに戻ります。いつでも紐づけ直せます
 msgid "They leave the roster. You can bring them back within 24 hours."
 msgstr "名簿から外れます。24時間以内なら呼び戻せます。"
 
+msgid "Thirty seconds. You survived."
+msgstr "30秒、乗り切りました。"
+
 msgid "This class has no fee set. Mark it free or set a fee on the class."
 msgstr "このクラスには料金が設定されていません。無料にするか、クラスに料金を設定してください。"
+
+msgid "This removes the payment from the ledger. It cannot be undone."
+msgstr "この入金は台帳から消えます。取り消せません。"
 
 msgid "This scene doesn't start until you do."
 msgstr "あなたが始めるまで、このシーンは始まりません。"
@@ -1453,17 +1921,32 @@ msgstr "あなたが始めるまで、このシーンは始まりません。"
 msgid "This week"
 msgstr "今週"
 
+msgid "Three ideas. You only need one. Overachiever."
+msgstr "アイデア3つ。必要なのは1つだけ。頑張りすぎです。"
+
+msgid "Three quick steps and it lands in every inbox that needs it."
+msgstr "3ステップで、必要な全員の受信箱に届きます。"
+
 msgid "Tickets"
 msgstr "チケット"
 
+msgid "Tie: everyone tied gets the points."
+msgstr "同点:同点の全員にポイントが入ります。"
+
 msgid "Time"
 msgstr "時間"
+
+msgid "Time to be announced"
+msgstr "時間は未定"
 
 msgid "Title"
 msgstr "タイトル"
 
 msgid "Top spenders, and who hasn't booked in 60 days."
 msgstr "よく使ってくれる人と、60日来ていない人。"
+
+msgid "Trophy check complete"
+msgstr "トロフィー確認、完了"
 
 msgid "Try again."
 msgstr "もう一度どうぞ。"
@@ -1482,6 +1965,9 @@ msgstr "入力するか、下から選んでください。"
 
 msgid "Type their Meetup name first."
 msgstr "まずMeetupでの名前を入力してください。"
+
+msgid "Type what you want to do…"
+msgstr "やりたいことを入力…"
 
 msgid "UNLINK"
 msgstr "解除"
@@ -1510,11 +1996,11 @@ msgstr "Meetupの参加者エクスポート(「Name」列)か、1行1名のリ�
 msgid "VIP PATRONS & CHURN RISK"
 msgstr "VIPのお客様&離脱リスク"
 
-msgid "VOLUNTEER"
-msgstr "ボランティア"
+msgid "VOTE"
+msgstr "投票"
 
-msgid "VOLUNTEER SHIFTS"
-msgstr "ボランティアシフト"
+msgid "VOTING"
+msgstr "投票中"
 
 msgid "View Profile"
 msgstr "プロフィールを見る"
@@ -1522,17 +2008,32 @@ msgstr "プロフィールを見る"
 msgid "View all logs →"
 msgstr "すべてのログを見る →"
 
+msgid "View my classes"
+msgstr "自分のクラスを見る"
+
 msgid "View performers"
 msgstr "パフォーマーを見る"
 
 msgid "Visible to student"
 msgstr "生徒に見える"
 
-msgid "Volunteer Shifts"
-msgstr "ボランティアシフト"
+msgid "Vote counted"
+msgstr "投票しました"
 
-msgid "Volunteer Shifts · Improvazilla"
-msgstr "ボランティアシフト · Improvazilla"
+msgid "Vote for an answer"
+msgstr "回答に投票する"
+
+msgid "Vote for this answer"
+msgstr "この回答に投票"
+
+msgid "Vote on answers"
+msgstr "回答に投票する"
+
+msgid "Voting ends in"
+msgstr "投票終了まで"
+
+msgid "Voting ends now. The answer with the most votes wins; answers that tie all win. This cannot be undone."
+msgstr "投票をいま終了します。最多得票の回答が優勝し、同票なら全員が優勝です。この操作は取り消せません。"
 
 msgid "WARM-UP DRAW"
 msgstr "ウォームアップ・ドロー"
@@ -1546,6 +2047,9 @@ msgstr "週"
 msgid "WEEK ›"
 msgstr "週 ›"
 
+msgid "WHAT WE KEEP"
+msgstr "保存している情報"
+
 msgid "WHO MIGHT WALK"
 msgstr "辞めそうな人"
 
@@ -1554,6 +2058,15 @@ msgstr "誰がいくら払った"
 
 msgid "WHO'S ON STAGE?"
 msgstr "ステージにいるのは誰?"
+
+msgid "WHY"
+msgstr "目的"
+
+msgid "WINNER"
+msgstr "優勝"
+
+msgid "WRITE A MESSAGE"
+msgstr "メッセージを書く"
 
 msgid "Warm-ups and live challenges live in the Ensemble Room. Go play."
 msgstr "ウォームアップとライブチャレンジはアンサンブルルームにあります。さあ、遊びに行きましょう。"
@@ -1576,20 +2089,62 @@ msgstr "すべったところ"
 msgid "What flopped:"
 msgstr "すべったところ:"
 
+msgid "What went well?"
+msgstr "うまくいったことは?"
+
 msgid "What worked"
 msgstr "うまくいったところ"
 
 msgid "What worked:"
 msgstr "うまくいったところ:"
 
+msgid "What would you change?"
+msgstr "変えたいことは?"
+
+msgid "What you typed on this screen will be lost."
+msgstr "この画面で入力した内容は失われます。"
+
 msgid "Where to point the marketing"
 msgstr "マーケティングの狙い目"
+
+msgid "Which class is the student in?"
+msgstr "生徒はどのクラス?"
+
+msgid "Which class?"
+msgstr "どのクラス?"
+
+msgid "Which payment?"
+msgstr "どの入金ですか?"
+
+msgid "Which session?"
+msgstr "どのセッションですか?"
+
+msgid "Which student?"
+msgstr "どの生徒?"
+
+msgid "Which teacher?"
+msgstr "どの先生ですか?"
 
 msgid "Who"
 msgstr "誰"
 
 msgid "Who is this?"
 msgstr "どなたですか?"
+
+msgid "Who might walk"
+msgstr "辞めそうな人"
+
+msgid "Who owes what"
+msgstr "誰がいくら未払いか"
+
+msgid "Who paid?"
+msgstr "誰が払いましたか?"
+
+msgid "Who was here?"
+msgstr "誰が来ていましたか?"
+
+msgid "Whose payment?"
+msgstr "誰の入金ですか?"
 
 msgid "Why"
 msgstr "理由"
@@ -1600,11 +2155,17 @@ msgstr "まずお題を書いてから保存してください。"
 msgid "Write a reply…"
 msgstr "返信を書く…"
 
+msgid "Written down before you forget. Rare talent."
+msgstr "忘れる前に書きました。貴重な才能です。"
+
 msgid "YES, AND…"
 msgstr "YES, AND…"
 
 msgid "YES-AND POINTS"
 msgstr "YES-ANDポイント"
+
+msgid "YOUR RIGHTS"
+msgstr "あなたの権利"
 
 msgid "Yen in, yen out. Treat these numbers like the party's balance sheet."
 msgstr "入る円、出る円。この数字はパーティーの帳簿だと思ってください。"
@@ -1615,20 +2176,107 @@ msgstr "Yes, And"
 msgid "Yes, And…"
 msgstr "Yes, And…"
 
+msgid "Yes-and points, lifetime"
+msgstr "イエス・アンドポイント(通算)"
+
+msgid "You already accepted. The clock is ticking."
+msgstr "すでに挑戦中です。時計が進んでいます。"
+
+msgid "You can download your data at any time. To correct or delete it, ask the school."
+msgstr "データはいつでもダウンロードできます。訂正や削除はスクールにご連絡ください。"
+
+msgid "You checked every class. Very responsible."
+msgstr "全クラスを確認しました。とても頼もしいです。"
+
+msgid "You have seen the answers. You have opinions now."
+msgstr "回答を見ました。もう意見があるはず。"
+
+msgid "You looked at every class. Very responsible."
+msgstr "全クラスを確認しました。とても頼もしいです。"
+
+msgid "Your answer"
+msgstr "あなたの回答"
+
+msgid "Your message"
+msgstr "メッセージ"
+
+msgid "Your name, email, profile details, class sign-ups, attendance, payments recorded by the school, and what you post in challenges."
+msgstr "お名前、メールアドレス、プロフィール情報、クラスへの申込、出席、スクールが記録した入金、チャレンジへの投稿内容。"
+
+msgid "Your points"
+msgstr "あなたのポイント"
+
 msgid "Your reflection for this session will be gone for good. The class itself is untouched."
 msgstr "このセッションの振り返りは完全に消えます。クラス自体はそのままです。"
 
 msgid "Your reflection on a class session, and notes on individual students."
 msgstr "クラスセッションの振り返りと、生徒ごとのノート。"
 
+msgid "Your trophies"
+msgstr "あなたのトロフィー"
+
+msgid "Your vote is in. Tell no one."
+msgstr "投票完了。内緒ですよ。"
+
+msgid "Your warm-up"
+msgstr "ウォームアップ"
+
 msgid "absent"
 msgstr "欠席"
+
+msgid "added a Scene Library item"
+msgstr "がシーンライブラリに項目を追加しました"
+
+msgid "added a performer"
+msgstr "が出演者を追加しました"
 
 msgid "ahead by"
 msgstr "前払い"
 
+msgid "already marked"
+msgstr "記録済み"
+
+msgid "answer"
+msgstr "件の回答"
+
+msgid "answers"
+msgstr "件の回答"
+
+msgid "challenges answered"
+msgstr "件のチャレンジに回答"
+
+msgid "changed ND mode"
+msgstr "がNDモードを変更しました"
+
+msgid "changed a role"
+msgstr "が役割を変更しました"
+
+msgid "changed a status"
+msgstr "がステータスを変更しました"
+
+msgid "class"
+msgstr "クラス"
+
 msgid "class(es) back from the wings"
 msgstr "件のクラスが袖から復帰"
+
+msgid "classes"
+msgstr "クラス"
+
+msgid "closing now"
+msgstr "まもなく終了"
+
+msgid "created a class"
+msgstr "がクラスを作成しました"
+
+msgid "deactivated a class"
+msgstr "がクラスを無効にしました"
+
+msgid "deleted a Scene Library item"
+msgstr "がシーンライブラリの項目を削除しました"
+
+msgid "deleted a class"
+msgstr "がクラスを削除しました"
 
 msgid "e.g. \"add a performer\", \"check messages\""
 msgstr "例:「パフォーマーを追加」「メッセージを確認」"
@@ -1657,8 +2305,29 @@ msgstr "名登録"
 msgid "free"
 msgstr "回無料"
 
+msgid "from"
+msgstr "支払者:"
+
+msgid "joined the class"
+msgstr "がクラスに参加しました"
+
 msgid "late"
 msgstr "遅刻"
+
+msgid "left"
+msgstr "残り"
+
+msgid "linked a Meetup sign-up"
+msgstr "がMeetupの申込みを紐づけました"
+
+msgid "logged in"
+msgstr "がログインしました"
+
+msgid "marked attendance"
+msgstr "が出欠を記録しました"
+
+msgid "marked. The register is in your debt."
+msgstr "件記録。出席簿はあなたに借りができました。"
 
 msgid "owes"
 msgstr "未払い"
@@ -1666,17 +2335,53 @@ msgstr "未払い"
 msgid "paid"
 msgstr "支払済み"
 
+msgid "points for the winner"
+msgstr "ポイント(優勝者)"
+
+msgid "points to your next 100"
+msgstr "ポイントで次の100に到達"
+
 msgid "present"
 msgstr "出席"
 
 msgid "pts"
 msgstr "pt"
 
+msgid "reactivated a class"
+msgstr "がクラスを再開しました"
+
+msgid "recorded a class payment"
+msgstr "がクラスの支払いを記録しました"
+
+msgid "removed a class"
+msgstr "がクラスを外しました"
+
+msgid "removed a class payment"
+msgstr "がクラスの支払いを削除しました"
+
+msgid "removed a performer"
+msgstr "が出演者を外しました"
+
+msgid "room for"
+msgstr "定員"
+
+msgid "sent a Callboard message"
+msgstr "がコールボードのメッセージを送りました"
+
+msgid "sent a message"
+msgstr "がメッセージを送りました"
+
 msgid "session"
 msgstr "セッション"
 
 msgid "sessions"
 msgstr "セッション"
+
+msgid "sessions attended"
+msgstr "回の出席"
+
+msgid "set session money"
+msgstr "がセッションの金額を設定しました"
 
 msgid "sign-ups"
 msgstr "件の申込"
@@ -1690,17 +2395,44 @@ msgstr "件の申込を照合"
 msgid "square"
 msgstr "精算済み"
 
+msgid "student"
+msgstr "人の生徒"
+
+msgid "students"
+msgstr "人の生徒"
+
+msgid "students flagged"
+msgstr "人が要注意"
+
 msgid "taro@example.com"
 msgstr "taro@example.com"
+
+msgid "thing done today"
+msgstr "件、今日完了"
+
+msgid "things done today"
+msgstr "件、今日完了"
+
+msgid "time is up"
+msgstr "時間切れ"
 
 msgid "unlinked."
 msgstr "を解除しました。"
 
+msgid "updated a performer"
+msgstr "が出演者を更新しました"
+
 msgid "v0.1.0 \"Mainstage\""
 msgstr "v0.1.0 「メインステージ」"
 
+msgid "winner"
+msgstr "優勝者"
+
 msgid "won"
 msgstr "勝利"
+
+msgid "you"
+msgstr "あなた"
 
 msgid "you@example.com"
 msgstr "you@example.com"
@@ -1719,775 +2451,4 @@ msgstr "‹ 週"
 
 msgid "← PREV"
 msgstr "← 前へ"
-
-msgid "LIVE CHALLENGES"
-msgstr "ライブチャレンジ"
-
-msgid "DEPLOYED CHALLENGES"
-msgstr "配信中のチャレンジ"
-
-msgid "Loading challenges…"
-msgstr "チャレンジを読み込み中…"
-
-msgid "ACCEPT (30 SECONDS)"
-msgstr "受ける(30秒)"
-
-msgid "Answer first, then you can read and favourite the others."
-msgstr "先に答えると、他の人の回答を読んでお気に入りにできます。"
-
-msgid "CLOSE & PICK WINNER"
-msgstr "締め切って優勝者を決める"
-
-msgid "CLOSED"
-msgstr "終了"
-
-msgid "Close & pick"
-msgstr "締め切って決定"
-
-msgid "Close this challenge?"
-msgstr "このチャレンジを締め切りますか?"
-
-msgid "Could not accept."
-msgstr "受けられませんでした。"
-
-msgid "Could not close."
-msgstr "締め切れませんでした。"
-
-msgid "Could not save that."
-msgstr "保存できませんでした。"
-
-msgid "Could not submit."
-msgstr "送信できませんでした。"
-
-msgid "Delete this challenge?"
-msgstr "このチャレンジを削除しますか?"
-
-msgid "Delete"
-msgstr "削除"
-
-msgid "Favourite this answer"
-msgstr "この回答をお気に入りにする"
-
-msgid "Hmm"
-msgstr "おや?"
-
-msgid "Its answers and ratings go with it. This cannot be undone."
-msgstr "回答と評価も一緒に消えます。元に戻せません。"
-
-msgid "No answers yet"
-msgstr "まだ回答がありません"
-
-msgid "No challenges right now. Stretch your brain while you wait."
-msgstr "今はチャレンジがありません。待つ間に脳をストレッチしましょう。"
-
-msgid "Nobody has answered, so there is no one to crown."
-msgstr "誰も答えていないので、優勝者はいません。"
-
-msgid "OPEN"
-msgstr "受付中"
-
-msgid "SUBMIT"
-msgstr "送信"
-
-msgid "The 30 seconds ran out. That one is gone."
-msgstr "30秒が過ぎました。このチャレンジはもう答えられません。"
-
-msgid "The answer with the most favourites wins (a tie is settled at random). This cannot be undone."
-msgstr "お気に入りが最も多い回答が優勝します(同数ならランダム)。元に戻せません。"
-
-msgid "WINNER"
-msgstr "優勝"
-
-msgid "Your answer"
-msgstr "あなたの回答"
-
-msgid "answer"
-msgstr "件の回答"
-
-msgid "answers"
-msgstr "件の回答"
-
-msgid "closing now"
-msgstr "まもなく終了"
-
-msgid "left"
-msgstr "残り"
-
-msgid "time is up"
-msgstr "時間切れ"
-
-msgid "winner"
-msgstr "優勝者"
-
-msgid "you"
-msgstr "あなた"
-
-msgid "A prompt to throw at them"
-msgstr "みんなに投げるお題"
-
-msgid "A scene to cast"
-msgstr "配役するシーン"
-
-msgid "ABSENT"
-msgstr "欠席"
-
-msgid "All caught up on your classes"
-msgstr "クラスの確認、完了です"
-
-msgid "BACK"
-msgstr "戻る"
-
-msgid "BACK TO HOME"
-msgstr "ホームに戻る"
-
-msgid "Challenge answers"
-msgstr "チャレンジの回答"
-
-msgid "Challenge deployed"
-msgstr "チャレンジを配信しました"
-
-msgid "Challenges reviewed"
-msgstr "チャレンジを確認しました"
-
-msgid "Class reports"
-msgstr "クラスレポート"
-
-msgid "Classes: viewed. Brain: warmed up."
-msgstr "クラス確認済み。頭もあったまりました。"
-
-msgid "DEPLOY"
-msgstr "配信する"
-
-msgid "DONE"
-msgstr "完了"
-
-msgid "Delivered. Communication: achieved."
-msgstr "届きました。コミュニケーション達成。"
-
-msgid "Deploy a challenge to a class"
-msgstr "クラスにチャレンジを配信"
-
-msgid "Everyone is accounted for."
-msgstr "全員の出欠がそろいました。"
-
-msgid "FINISH"
-msgstr "終了"
-
-msgid "Future you says thanks."
-msgstr "未来のあなたが感謝しています。"
-
-msgid "Games or exercises you used?"
-msgstr "使ったゲームやエクササイズは?"
-
-msgid "Get ideas for a class"
-msgstr "クラスのアイデアをもらう"
-
-msgid "Go be a genius."
-msgstr "天才になってきてください。"
-
-msgid "HERE"
-msgstr "出席"
-
-msgid "LATE"
-msgstr "遅刻"
-
-msgid "Lesson plan spark: lit"
-msgstr "レッスンのひらめき、点火"
-
-msgid "Let the chaos begin."
-msgstr "カオスの始まりです。"
-
-msgid "Live for 48 hours in"
-msgstr "48時間公開:"
-
-msgid "Mark / view attendance"
-msgstr "出欠を記録・確認"
-
-msgid "Message a class"
-msgstr "クラスにメッセージ"
-
-msgid "Message a student"
-msgstr "生徒にメッセージ"
-
-msgid "Message sent"
-msgstr "メッセージを送りました"
-
-msgid "NEXT"
-msgstr "次へ"
-
-msgid "NEXT CLASS"
-msgstr "次のクラス"
-
-msgid "Note saved"
-msgstr "ノートを保存しました"
-
-msgid "Nothing done yet today. Easy win waiting."
-msgstr "今日はまだ何も完了していません。簡単な一勝が待っています。"
-
-msgid "Nothing matches. Try “attendance”, “note” or “message”."
-msgstr "見つかりません。「出欠」「ノート」「メッセージ」を試してください。"
-
-msgid "One line is plenty"
-msgstr "一行で十分です"
-
-msgid "Optional"
-msgstr "任意"
-
-msgid "Ready to deploy?"
-msgstr "配信しますか?"
-
-msgid "Review challenge answers"
-msgstr "チャレンジの回答を確認"
-
-msgid "Roll call done"
-msgstr "出欠確認、完了"
-
-msgid "SAVE NOTE"
-msgstr "ノートを保存"
-
-msgid "SEND"
-msgstr "送信"
-
-msgid "SHUFFLE FROM LIBRARY"
-msgstr "ライブラリからシャッフル"
-
-msgid "SKIP"
-msgstr "スキップ"
-
-msgid "STEP"
-msgstr "ステップ"
-
-msgid "Scene library"
-msgstr "シーンライブラリ"
-
-msgid "Search actions"
-msgstr "操作を検索"
-
-msgid "Sent. Now you can stop thinking about it."
-msgstr "送信しました。もう考えなくて大丈夫です。"
-
-msgid "Short and clear"
-msgstr "短くわかりやすく"
-
-msgid "Something answerable in 30 seconds, in one line"
-msgstr "30秒で一行で答えられるもの"
-
-msgid "That did not go through."
-msgstr "うまくいきませんでした。"
-
-msgid "The challenge"
-msgstr "チャレンジ"
-
-msgid "Three ideas. You only need one. Overachiever."
-msgstr "アイデア3つ。必要なのは1つだけ。頑張りすぎです。"
-
-msgid "Time to be announced"
-msgstr "時間は未定"
-
-msgid "Type what you want to do…"
-msgstr "やりたいことを入力…"
-
-msgid "View my classes"
-msgstr "自分のクラスを見る"
-
-msgid "WHAT ARE WE DOING?"
-msgstr "今日は何をする?"
-
-msgid "What went well?"
-msgstr "うまくいったことは?"
-
-msgid "What would you change?"
-msgstr "変えたいことは?"
-
-msgid "Which class is the student in?"
-msgstr "生徒はどのクラス?"
-
-msgid "Which class?"
-msgstr "どのクラス?"
-
-msgid "Which student?"
-msgstr "どの生徒?"
-
-msgid "Who is here today?"
-msgstr "今日は誰が来ていますか?"
-
-msgid "Written down before you forget. Rare talent."
-msgstr "忘れる前に書きました。貴重な才能です。"
-
-msgid "You have seen the answers. You have opinions now."
-msgstr "回答を見ました。もう意見があるはず。"
-
-msgid "You looked at every class. Very responsible."
-msgstr "全クラスを確認しました。とても頼もしいです。"
-
-msgid "Your message"
-msgstr "メッセージ"
-
-msgid "Your warm-up"
-msgstr "ウォームアップ"
-
-msgid "already marked"
-msgstr "記録済み"
-
-msgid "marked. The register is in your debt."
-msgstr "件記録。出席簿はあなたに借りができました。"
-
-msgid "room for"
-msgstr "定員"
-
-msgid "students"
-msgstr "人の生徒"
-
-msgid "thing done today"
-msgstr "件、今日完了"
-
-msgid "things done today"
-msgstr "件、今日完了"
-
-msgid "student"
-msgstr "人の生徒"
-
-msgid "Active"
-msgstr "アクティブ"
-
-msgid "Find a performer"
-msgstr "出演者を探す"
-
-msgid "Find a performer…"
-msgstr "出演者を探す…"
-
-msgid "Nobody matches. Try another name."
-msgstr "該当者がいません。別の名前を試してください。"
-
-msgid "class"
-msgstr "クラス"
-
-msgid "classes"
-msgstr "クラス"
-
-msgid "ADD A STUDENT"
-msgstr "生徒を追加"
-
-msgid "Find a class"
-msgstr "クラスを探す"
-
-msgid "Find a class…"
-msgstr "クラスを探す…"
-
-msgid "PEOPLE"
-msgstr "メンバー"
-
-msgid "REMOVE"
-msgstr "外す"
-
-msgid "Remove"
-msgstr "外す"
-
-msgid "Remove from class?"
-msgstr "クラスから外しますか?"
-
-msgid "joined the class"
-msgstr "がクラスに参加しました"
-
-msgid "START OVER"
-msgstr "最初からやり直す"
-
-msgid "Add a subject and a message first."
-msgstr "先に件名とメッセージを入力してください。"
-
-msgid "Break the news"
-msgstr "お知らせを送る"
-
-msgid "Three quick steps and it lands in every inbox that needs it."
-msgstr "3ステップで、必要な全員の受信箱に届きます。"
-
-msgid "WRITE A MESSAGE"
-msgstr "メッセージを書く"
-
-msgid "NEWER"
-msgstr "新しい順へ"
-
-msgid "OLDER"
-msgstr "古い方へ"
-
-msgid "Nothing matches. Try another word."
-msgstr "該当なし。別の言葉を試してください。"
-
-msgid "Search the log"
-msgstr "ログを検索"
-
-msgid "Search the log…"
-msgstr "ログを検索…"
-
-msgid "Start over"
-msgstr "やり直す"
-
-msgid "Start over?"
-msgstr "最初からやり直しますか?"
-
-msgid "What you typed on this screen will be lost."
-msgstr "この画面で入力した内容は失われます。"
-
-msgid "added a Scene Library item"
-msgstr "がシーンライブラリに項目を追加しました"
-
-msgid "added a performer"
-msgstr "が出演者を追加しました"
-
-msgid "changed ND mode"
-msgstr "がNDモードを変更しました"
-
-msgid "changed a role"
-msgstr "が役割を変更しました"
-
-msgid "changed a status"
-msgstr "がステータスを変更しました"
-
-msgid "created a class"
-msgstr "がクラスを作成しました"
-
-msgid "deactivated a class"
-msgstr "がクラスを無効にしました"
-
-msgid "deleted a Scene Library item"
-msgstr "がシーンライブラリの項目を削除しました"
-
-msgid "deleted a class"
-msgstr "がクラスを削除しました"
-
-msgid "linked a Meetup sign-up"
-msgstr "がMeetupの申込みを紐づけました"
-
-msgid "logged in"
-msgstr "がログインしました"
-
-msgid "marked attendance"
-msgstr "が出欠を記録しました"
-
-msgid "reactivated a class"
-msgstr "がクラスを再開しました"
-
-msgid "recorded a class payment"
-msgstr "がクラスの支払いを記録しました"
-
-msgid "removed a class"
-msgstr "がクラスを外しました"
-
-msgid "removed a class payment"
-msgstr "がクラスの支払いを削除しました"
-
-msgid "removed a performer"
-msgstr "が出演者を外しました"
-
-msgid "sent a Callboard message"
-msgstr "がコールボードのメッセージを送りました"
-
-msgid "sent a message"
-msgstr "がメッセージを送りました"
-
-msgid "set session money"
-msgstr "がセッションの金額を設定しました"
-
-msgid "updated a performer"
-msgstr "が出演者を更新しました"
-
-msgid "BENCH"
-msgstr "ベンチへ"
-
-msgid "BENCHED"
-msgstr "ベンチ中"
-
-msgid "IN PLAY"
-msgstr "使用中"
-
-msgid "PUT IN PLAY"
-msgstr "使用中に戻す"
-
-msgid "Search prompts"
-msgstr "お題を検索"
-
-msgid "Search prompts…"
-msgstr "お題を検索…"
-
-msgid "Nothing matches. Try “challenge”, “classes” or “trophies”."
-msgstr "見つかりません。「チャレンジ」「クラス」「トロフィー」を試してください。"
-
-msgid "ND mode"
-msgstr "NDモード"
-
-msgid "All classes"
-msgstr "すべてのクラス"
-
-msgid "Answer a challenge"
-msgstr "チャレンジに答える"
-
-msgid "Answer first, then you can read and vote on the others."
-msgstr "先に答えると、ほかの回答を読んで投票できます。"
-
-msgid "Answered and voted. A true scholar."
-msgstr "回答して投票もしました。お見事です。"
-
-msgid "Answered. The crowd waits to judge."
-msgstr "回答しました。みんなの判定を待ちましょう。"
-
-msgid "CLOSE VOTING"
-msgstr "投票を締め切る"
-
-msgid "Challenge answered"
-msgstr "チャレンジに回答しました"
-
-msgid "Close voting"
-msgstr "投票を締め切る"
-
-msgid "Close voting?"
-msgstr "投票を締め切りますか?"
-
-msgid "Democracy: achieved."
-msgstr "民主主義、達成。"
-
-msgid "First thing that comes to mind"
-msgstr "最初に思いついたことを"
-
-msgid "Look at you, collecting things."
-msgstr "コレクションが増えていますね。"
-
-msgid "Looking at the other answers…"
-msgstr "ほかの回答を見ています…"
-
-msgid "Looking for challenges…"
-msgstr "チャレンジを探しています…"
-
-msgid "Message my teacher"
-msgstr "先生にメッセージ"
-
-msgid "My classes"
-msgstr "自分のクラス"
-
-msgid "My trophies and points"
-msgstr "トロフィーとポイント"
-
-msgid "No classes yet"
-msgstr "まだクラスがありません"
-
-msgid "No open challenges right now. Check back soon."
-msgstr "いま受付中のチャレンジはありません。またのぞいてください。"
-
-msgid "No other answers yet. You went first."
-msgstr "ほかの回答はまだありません。あなたが一番乗りです。"
-
-msgid "No sessions yet for this class."
-msgstr "このクラスにはまだセッションがありません。"
-
-msgid "No teacher to message yet."
-msgstr "メッセージを送れる先生がまだいません。"
-
-msgid "No trophies yet. Keep showing up!"
-msgstr "トロフィーはまだありません。参加し続けましょう!"
-
-msgid "Nothing to vote on yet. Answer a challenge first, or wait for more answers."
-msgstr "まだ投票できるものがありません。先にチャレンジに答えるか、ほかの回答を待ちましょう。"
-
-msgid "Once you accept, you have 30 seconds. No pressure."
-msgstr "挑戦すると30秒のカウントダウンが始まります。気楽にどうぞ。"
-
-msgid "One vote each. You can change it until voting closes."
-msgstr "1人1票です。投票が終わるまで変更できます。"
-
-msgid "Pick a challenge"
-msgstr "チャレンジを選ぶ"
-
-msgid "Pick a challenge to vote on"
-msgstr "投票するチャレンジを選ぶ"
-
-msgid "Pick the one that made you laugh. Or skip."
-msgstr "笑った回答を選びましょう。スキップもできます。"
-
-msgid "Ready?"
-msgstr "準備はいいですか?"
-
-msgid "Shiny. Very shiny."
-msgstr "ピカピカです。とてもピカピカです。"
-
-msgid "The first trophy is the easiest. Go get it."
-msgstr "最初のトロフィーが一番かんたんです。取りに行きましょう。"
-
-msgid "Thirty seconds. You survived."
-msgstr "30秒、乗り切りました。"
-
-msgid "Tie: everyone tied gets the points."
-msgstr "同点:同点の全員にポイントが入ります。"
-
-msgid "Trophy check complete"
-msgstr "トロフィー確認、完了"
-
-msgid "VOTE"
-msgstr "投票"
-
-msgid "VOTING"
-msgstr "投票中"
-
-msgid "Vote counted"
-msgstr "投票しました"
-
-msgid "Vote for an answer"
-msgstr "回答に投票する"
-
-msgid "Vote for this answer"
-msgstr "この回答に投票"
-
-msgid "Vote on answers"
-msgstr "回答に投票する"
-
-msgid "Voting ends in"
-msgstr "投票終了まで"
-
-msgid "Voting ends now. The answer with the most votes wins; answers that tie all win. This cannot be undone."
-msgstr "投票をいま終了します。最多得票の回答が優勝し、同票なら全員が優勝です。この操作は取り消せません。"
-
-msgid "Which session?"
-msgstr "どのセッションですか?"
-
-msgid "Which teacher?"
-msgstr "どの先生ですか?"
-
-msgid "Who was here?"
-msgstr "誰が来ていましたか?"
-
-msgid "Yes-and points, lifetime"
-msgstr "イエス・アンドポイント(通算)"
-
-msgid "You already accepted. The clock is ticking."
-msgstr "すでに挑戦中です。時計が進んでいます。"
-
-msgid "You checked every class. Very responsible."
-msgstr "全クラスを確認しました。とても頼もしいです。"
-
-msgid "Your points"
-msgstr "あなたのポイント"
-
-msgid "Your trophies"
-msgstr "あなたのトロフィー"
-
-msgid "Your vote is in. Tell no one."
-msgstr "投票完了。内緒ですよ。"
-
-msgid "challenges answered"
-msgstr "件のチャレンジに回答"
-
-msgid "points for the winner"
-msgstr "ポイント(優勝者)"
-
-msgid "points to your next 100"
-msgstr "ポイントで次の100に到達"
-
-msgid "sessions attended"
-msgstr "回の出席"
-
-msgid "Amount (yen)"
-msgstr "金額(円)"
-
-msgid "By class"
-msgstr "クラス別"
-
-msgid "Change it"
-msgstr "内容を直す"
-
-msgid "Collected so far"
-msgstr "これまでの入金"
-
-msgid "Comp recorded for"
-msgstr "無料扱いを記録しました:"
-
-msgid "Comped: no charge for this session"
-msgstr "無料扱い(この回は請求しません)"
-
-msgid "DELETE PAYMENT"
-msgstr "入金を削除"
-
-msgid "Delete a payment"
-msgstr "入金を削除する"
-
-msgid "Delete this payment?"
-msgstr "この入金を削除しますか?"
-
-msgid "Fix a payment"
-msgstr "入金を修正する"
-
-msgid "How are we doing?"
-msgstr "収支はどうですか?"
-
-msgid "How much?"
-msgstr "いくらですか?"
-
-msgid "Left over"
-msgstr "残り"
-
-msgid "Money in"
-msgstr "入金"
-
-msgid "Money in and out"
-msgstr "収入と支出"
-
-msgid "Money out"
-msgstr "支出"
-
-msgid "No classes with students yet."
-msgstr "生徒のいるクラスがまだありません。"
-
-msgid "Note (optional)"
-msgstr "メモ(任意)"
-
-msgid "Payment deleted"
-msgstr "入金を削除しました"
-
-msgid "Payment recorded"
-msgstr "入金を記録しました"
-
-msgid "Payment updated"
-msgstr "入金を更新しました"
-
-msgid "RECORD"
-msgstr "記録する"
-
-msgid "Record a payment"
-msgstr "入金を記録する"
-
-msgid "Recorded"
-msgstr "記録しました:"
-
-msgid "That is the picture"
-msgstr "以上が現状です"
-
-msgid "That is who might walk"
-msgstr "以上が辞めそうな人です"
-
-msgid "That is who owes what"
-msgstr "以上が未払いの状況です"
-
-msgid "This removes the payment from the ledger. It cannot be undone."
-msgstr "この入金は台帳から消えます。取り消せません。"
-
-msgid "Which payment?"
-msgstr "どの入金ですか?"
-
-msgid "Who might walk"
-msgstr "辞めそうな人"
-
-msgid "Who owes what"
-msgstr "誰がいくら未払いか"
-
-msgid "Who paid?"
-msgstr "誰が払いましたか?"
-
-msgid "Whose payment?"
-msgstr "誰の入金ですか?"
-
-msgid "from"
-msgstr "支払者:"
-
-msgid "students flagged"
-msgstr "人が要注意"
-
-msgid "Nothing matches. Try “payment”, “owes” or “walk”."
-msgstr "どれも一致しません。「入金」「未払い」などで試してください。"
 

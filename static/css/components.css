@@ -350,7 +350,12 @@ input[type="checkbox"]:not(.sr-only):hover:not(:checked) {
   justify-content: center;
   padding: 64px 24px;
   box-sizing: border-box;
-  background: var(--im-gold-300, #F2C869);   /* plain colour: no sunburst/dots (owner, 2026-11-09) */
+  /* WHY: owner 2026-11-09 wants the red/gold sunburst back on the login stage (plain gold removed it by mistake). */
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% 38%, var(--im-red-600) 0deg 9deg, var(--im-gold-500) 9deg 18deg),
+    radial-gradient(circle, rgba(27, 21, 17, .35) 1px, transparent 1.3px);
+  background-size: auto, 6px 6px;
+  background-blend-mode: normal, multiply;
   overflow: hidden;
 }
 

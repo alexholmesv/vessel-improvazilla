@@ -30,6 +30,23 @@ body {
   background-image: none;
 }
 
+/* WHY: owner 2026-11-09 — on desktop the red/gold sunburst is the far background only; every window (sidebar,
+   main column) is plain colour on top of it. Phones and ND mode stay plain. */
+@media (min-width: 1024px) {
+  html:not([data-mode="nd"]) {
+    background-image: repeating-conic-gradient(from 0deg at 50% 38%, var(--im-red-600) 0deg 9deg, var(--im-gold-500) 9deg 18deg);
+    background-attachment: fixed;
+  }
+  html:not([data-mode="nd"]) body { background-color: transparent; }
+  html:not([data-mode="nd"]) #im-main-shell { padding: 80px 24px 24px; gap: 16px; }
+  html:not([data-mode="nd"]) #im-main-shell > main,
+  html:not([data-mode="nd"]) #im-main-shell > aside {
+    background-color: var(--im-surface-100);
+    border: var(--im-bd-thick);
+    box-shadow: var(--im-shadow-sm);
+  }
+}
+
 /* ─────────────────────────────────────────────────────────────
    Top-nav dropdowns (profile menu, role menu) — open/close transition
    ───────────────────────────────────────────────────────────── */

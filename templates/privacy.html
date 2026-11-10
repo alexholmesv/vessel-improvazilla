@@ -1,0 +1,33 @@
+{#
+  privacy.html — Improvazilla Privacy Center
+  Route: vessel_engine/routes/settings.py::privacy() (public, no login).
+  Plain copy on purpose (legal/permissions copy is not comedic). Export link hits the real
+  /api/privacy/export route, which needs a signed-in account.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _('Improvazilla — Privacy Center') }}{% endblock %}
+{% block content %}
+<div style="max-width:640px;margin:0 auto;">
+  <h1 class="im-display" style="font-size:26px;margin:0 0 20px;">{{ _('PRIVACY CENTER') }}</h1>
+
+  <div class="im-panel">
+    <h2 class="im-display" style="font-size:18px;margin:0 0 8px;">{{ _('WHAT WE KEEP') }}</h2>
+    <p style="margin:0;font-size:15px;line-height:1.5;">{{ _('Your name, email, profile details, class sign-ups, attendance, payments recorded by the school, and what you post in challenges.') }}</p>
+  </div>
+
+  <div class="im-panel" style="margin-top:16px;">
+    <h2 class="im-display" style="font-size:18px;margin:0 0 8px;">{{ _('WHY') }}</h2>
+    <p style="margin:0;font-size:15px;line-height:1.5;">{{ _('Only to run your classes and the school. We do not sell your data.') }}</p>
+  </div>
+
+  <div class="im-panel" style="margin-top:16px;">
+    <h2 class="im-display" style="font-size:18px;margin:0 0 8px;">{{ _('YOUR RIGHTS') }}</h2>
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">{{ _('You can download your data at any time. To correct or delete it, ask the school.') }}</p>
+    {% if current_user_name %}
+    <a class="im-btn-primary" href="/api/privacy/export" style="display:inline-block;text-decoration:none;">{{ _('DOWNLOAD MY DATA') }}</a>
+    {% else %}
+    <a class="im-btn-primary" href="/login" style="display:inline-block;text-decoration:none;">{{ _('SIGN IN TO DOWNLOAD') }}</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
