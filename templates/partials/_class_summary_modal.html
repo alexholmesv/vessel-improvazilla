@@ -97,7 +97,7 @@ async function imClassSummary(classId, day) {
     const r = document.createElement('div');
     r.style.cssText = 'display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(27,21,17,.15);';
     const n = document.createElement('span');
-    n.textContent = a.name + (a.handle ? ' (' + a.handle + ')' : '') + (a.matched ? '' : ' — not matched');
+    n.textContent = a.name + (a.guests ? ' +' + a.guests : '') + (a.handle ? ' (' + a.handle + ')' : '') + (a.matched ? '' : ' — not matched');
     const st = document.createElement('span'); st.style.cssText = 'font-size:14px;color:var(--im-ink-500);'; st.textContent = a.status ? a.status.toUpperCase() : '';
     r.appendChild(n); r.appendChild(st);
     const pay = (window.imPayData || {}).by_client && window.imPayData.by_client[a.client_id];
@@ -119,7 +119,7 @@ async function imClassSummary(classId, day) {
     }
     list.appendChild(r);
   });
-  el('cs-count').textContent = '(' + data.attendees.length + (data.attendee_source === 'enrolled' ? ', enrolled' : '') + ')';
+  el('cs-count').textContent = '(' + (data.attendee_source === 'enrolled' ? data.attendees.length : data.headcount) + (data.attendee_source === 'enrolled' ? ', enrolled' : '') + ')';
 }
 
 async function imFinSave() {
