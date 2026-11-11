@@ -1,0 +1,258 @@
+[
+ {
+  "category": "Emotion",
+  "text": "Aggressively polite"
+ },
+ {
+  "category": "Emotion",
+  "text": "Calm in a way that worries everyone"
+ },
+ {
+  "category": "Emotion",
+  "text": "Dramatically bored"
+ },
+ {
+  "category": "Emotion",
+  "text": "Frantic, but whispering"
+ },
+ {
+  "category": "Emotion",
+  "text": "Hopelessly in love with the wrong thing"
+ },
+ {
+  "category": "Emotion",
+  "text": "Nostalgic for ten minutes ago"
+ },
+ {
+  "category": "Emotion",
+  "text": "Overly proud of a tiny achievement"
+ },
+ {
+  "category": "Emotion",
+  "text": "Secretly terrified"
+ },
+ {
+  "category": "Emotion",
+  "text": "Smug about absolutely nothing"
+ },
+ {
+  "category": "Emotion",
+  "text": "Suspiciously cheerful"
+ },
+ {
+  "category": "Location",
+  "text": "A cat café with a strict dress code"
+ },
+ {
+  "category": "Location",
+  "text": "A convenience store at midnight"
+ },
+ {
+  "category": "Location",
+  "text": "A haunted vending machine alcove"
+ },
+ {
+  "category": "Location",
+  "text": "A hot spring with one rule: no secrets"
+ },
+ {
+  "category": "Location",
+  "text": "A karaoke bar at 3 a.m."
+ },
+ {
+  "category": "Location",
+  "text": "A very serious yoga retreat"
+ },
+ {
+  "category": "Location",
+  "text": "A wedding where nobody knows the couple"
+ },
+ {
+  "category": "Location",
+  "text": "An office break room during a fire drill"
+ },
+ {
+  "category": "Location",
+  "text": "Inside a washing machine, somehow"
+ },
+ {
+  "category": "Location",
+  "text": "The last train home"
+ },
+ {
+  "category": "Location",
+  "text": "The top of a slightly-too-tall ladder"
+ },
+ {
+  "category": "Location",
+  "text": "The world’s smallest airport"
+ },
+ {
+  "category": "Object",
+  "text": "A cactus in a tuxedo"
+ },
+ {
+  "category": "Object",
+  "text": "A glowing envelope"
+ },
+ {
+  "category": "Object",
+  "text": "A heavy suitcase that purrs"
+ },
+ {
+  "category": "Object",
+  "text": "A jar labelled “someone’s lost voice”"
+ },
+ {
+  "category": "Object",
+  "text": "A map of the wrong city"
+ },
+ {
+  "category": "Object",
+  "text": "A mysterious bento box"
+ },
+ {
+  "category": "Object",
+  "text": "A phone that only rings for you"
+ },
+ {
+  "category": "Object",
+  "text": "A rubber chicken nobody mentions"
+ },
+ {
+  "category": "Object",
+  "text": "A stolen cake"
+ },
+ {
+  "category": "Object",
+  "text": "A suspicious umbrella"
+ },
+ {
+  "category": "Object",
+  "text": "A tiny trophy"
+ },
+ {
+  "category": "Object",
+  "text": "An empty gift box"
+ },
+ {
+  "category": "Prompt",
+  "text": "A pigeon files a complaint about you. What does it say?"
+ },
+ {
+  "category": "Prompt",
+  "text": "Describe the worst restaurant in Tokyo in five words."
+ },
+ {
+  "category": "Prompt",
+  "text": "Finish the line: “Honey, we need to talk about the…”"
+ },
+ {
+  "category": "Prompt",
+  "text": "Finish the line: “It wasn’t a ghost, it was just…”"
+ },
+ {
+  "category": "Prompt",
+  "text": "Finish the sentence: the worst thing to hear from a pilot is…"
+ },
+ {
+  "category": "Prompt",
+  "text": "Give the world’s worst advice in exactly one sentence."
+ },
+ {
+  "category": "Prompt",
+  "text": "Invent a new holiday and its one weird tradition."
+ },
+ {
+  "category": "Prompt",
+  "text": "Name a terrible superpower and your plan to use it for good."
+ },
+ {
+  "category": "Prompt",
+  "text": "Name one thing you would never say to a dragon, and one thing you would."
+ },
+ {
+  "category": "Prompt",
+  "text": "Things you say at a funeral and in the bedroom."
+ },
+ {
+  "category": "Prompt",
+  "text": "What does your cat say about you behind your back?"
+ },
+ {
+  "category": "Prompt",
+  "text": "What is your most unreasonable rule for a first date?"
+ },
+ {
+  "category": "Prompt",
+  "text": "What would your houseplant say at your performance review?"
+ },
+ {
+  "category": "Prompt",
+  "text": "Write the first line of your autobiography, titled “I Meant to Do That.”"
+ },
+ {
+  "category": "Prompt",
+  "text": "You are a peppercorn about to be eaten. What is your life philosophy?"
+ },
+ {
+  "category": "Prompt",
+  "text": "You are a traffic cone. What do you wish people understood?"
+ },
+ {
+  "category": "Prompt",
+  "text": "You are the last croissant in the bakery. Give your final speech."
+ },
+ {
+  "category": "Prompt",
+  "text": "You are the last train home. Explain why you are late."
+ },
+ {
+  "category": "Prompt",
+  "text": "Your GPS has feelings. What is it passive-aggressively saying right now?"
+ },
+ {
+  "category": "Prompt",
+  "text": "Your horoscope today is oddly specific. What does it say?"
+ },
+ {
+  "category": "Relationship",
+  "text": "A coach and a team of one"
+ },
+ {
+  "category": "Relationship",
+  "text": "A haunted house and its very first tenant"
+ },
+ {
+  "category": "Relationship",
+  "text": "A landlord and a tenant who might be a dragon"
+ },
+ {
+  "category": "Relationship",
+  "text": "A nervous bodyguard and a very reckless client"
+ },
+ {
+  "category": "Relationship",
+  "text": "Best friends who just realized they have never met"
+ },
+ {
+  "category": "Relationship",
+  "text": "Exes sharing custody of a houseplant"
+ },
+ {
+  "category": "Relationship",
+  "text": "Neighbors fighting over a single parking space"
+ },
+ {
+  "category": "Relationship",
+  "text": "Retired superheroes who are now roommates"
+ },
+ {
+  "category": "Relationship",
+  "text": "Rival sushi chefs"
+ },
+ {
+  "category": "Relationship",
+  "text": "Two spies who are both terrible liars"
+ }
+]

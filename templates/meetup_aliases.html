@@ -77,6 +77,11 @@ function alRender() {
       const ln = document.createElement('button'); ln.type = 'button'; ln.className = 'im-btn-primary'; ln.style.cssText = 'padding:4px 12px;font-size:14px;'; ln.textContent = imT('LINK');
       ln.addEventListener('click', () => alLinkRow(p, tr));
       act.appendChild(ln);
+      if (p.signups) {
+        const fr = document.createElement('button'); fr.type = 'button'; fr.className = 'im-btn-outline'; fr.style.cssText = 'padding:4px 10px;font-size:14px;margin-left:6px;'; fr.textContent = imT('UNLINK');
+        fr.addEventListener('click', () => alUnlink(p, true));
+        act.appendChild(fr);
+      }
     }
     tr.appendChild(act); body.appendChild(tr);
     if (p.id === alWant && !body.dataset.scrolled) { body.dataset.scrolled = '1'; setTimeout(() => tr.scrollIntoView({ block: 'center' }), 0); }
@@ -133,9 +138,9 @@ function alLinkRow(p, tr) {
   no.addEventListener('click', alRender);
   act.appendChild(save); act.appendChild(no); tr.appendChild(act); inp.focus();
 }
-async function alUnlink(p) {
+async function alUnlink(p, release) {
   if (!await imConfirm({ title: imT('Unlink from Meetup?'), message: p.name + ': ' + imT('Their sign-ups go back to the review queue. You can link them again any time.'), okLabel: imT('UNLINK'), cancelLabel: imT('Keep it') })) return;
-  const r = await alPost('/api/person/meetup-name', { person_id: p.id, meetup_name: '' });
+  const r = await alPost('/api/person/meetup-name', { person_id: p.id, meetup_name: '', release: !!release });
   if (!r) return;
   if (!r.ok) { alStatus(r.error || imT('Could not save.'), false); return; }
   alStatus(p.name + ' ' + imT('unlinked.') + (r.detached ? ' ' + r.detached + ' ' + imT('sign-ups back in the review queue.') : ''), true); alLoad();

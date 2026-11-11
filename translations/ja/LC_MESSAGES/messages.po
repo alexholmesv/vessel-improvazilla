@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-09 14:36+0000\n"
+"POT-Creation-Date: 2026-11-11 09:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -93,6 +93,9 @@ msgstr "生徒を追加"
 
 msgid "ADD NOTE"
 msgstr "ノートを追加"
+
+msgid "ADD STARTER PROMPTS"
+msgstr "スターターお題を追加"
 
 msgid "ALL CLASSES"
 msgstr "全クラス"
@@ -493,6 +496,12 @@ msgstr "現在のパスワード"
 msgid "Cut it"
 msgstr "カットする"
 
+msgid "Cut them"
+msgstr "削除する"
+
+msgid "Cut these prompts?"
+msgstr "これらのお題を削除しますか?"
+
 msgid "Cut this note?"
 msgstr "このノートをカットしますか?"
 
@@ -507,6 +516,9 @@ msgstr "削除"
 
 msgid "DELETE PAYMENT"
 msgstr "入金を削除"
+
+msgid "DELETE SELECTED"
+msgstr "選択したものを削除"
 
 msgid "DEPLOY"
 msgstr "配信する"
@@ -1669,6 +1681,12 @@ msgstr "ログを検索…"
 msgid "Select a message"
 msgstr "メッセージを選択"
 
+msgid "Select all shown"
+msgstr "表示中をすべて選択"
+
+msgid "Select prompt"
+msgstr "お題を選択"
+
 msgid "Send"
 msgstr "送信"
 
@@ -1755,6 +1773,9 @@ msgstr "やり直す"
 
 msgid "Start over?"
 msgstr "最初からやり直しますか?"
+
+msgid "Starter prompts"
+msgstr "スターターお題"
 
 msgid "Status"
 msgstr "状態"
@@ -2224,6 +2245,9 @@ msgstr "ウォームアップ"
 msgid "absent"
 msgstr "欠席"
 
+msgid "added"
+msgstr "件追加"
+
 msgid "added a Scene Library item"
 msgstr "がシーンライブラリに項目を追加しました"
 
@@ -2235,6 +2259,9 @@ msgstr "前払い"
 
 msgid "already marked"
 msgstr "記録済み"
+
+msgid "already there."
+msgstr "件はすでにあります。"
 
 msgid "answer"
 msgstr "件の回答"
@@ -2343,6 +2370,9 @@ msgstr "ポイントで次の100に到達"
 
 msgid "present"
 msgstr "出席"
+
+msgid "prompts leave the pool for good."
+msgstr "件のお題が完全にプールから消えます。"
 
 msgid "pts"
 msgstr "pt"
