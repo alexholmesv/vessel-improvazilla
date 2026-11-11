@@ -175,11 +175,11 @@
         <!-- Inbox Icon -->
         {% include 'partials/_inbox_btn.html' %}
 
-        <!-- Role Switcher — superadmin/dev only; Stage Manager, Teacher
-             and Student accounts never see this (Design Standards doc,
-             "Role model and navigation"): their landing + sidebar is
-             fixed by their permission set, not a self-serve switch. -->
-        {% if is_superadmin %}
+        <!-- Role Switcher — vessel owners (and configured superadmin emails) only;
+             Stage Manager, Teacher and Student accounts never see this: their
+             landing + sidebar is fixed by their permission set. Owners may
+             preview every view (2026-11-11, Alex). -->
+        {% if is_owner or is_superadmin %}
         <div class="relative">
           <button id="role-btn"
                   onclick="toggleMenu('role-menu', 'role-btn')"
@@ -205,6 +205,7 @@
                       box-shadow: var(--im-sh-1);">
             <p class="im-eyebrow px-3 pt-2.5 pb-1.5">{{ _('Switch Role') }}</p>
             {% for role, label, href in [
+                ('owner',         _('Owner'),         '/switch-role/owner'),
                 ('stage_manager', _('Stage Manager'), '/switch-role/stage_manager'),
                 ('teacher',       _('Teacher'),       '/switch-role/teacher'),
                 ('student',       _('Student'),       '/switch-role/student')

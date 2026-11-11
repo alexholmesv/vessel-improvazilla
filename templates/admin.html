@@ -178,6 +178,9 @@
           <div style="display:flex;gap:8px;margin-bottom:4px;">
             <button type="button" id="sys-role-btn-student" onclick="selectSystemRole('student')" class="im-btn-primary" style="flex:1;">{{ _('Student') }}</button>
             <button type="button" id="sys-role-btn-teacher" onclick="selectSystemRole('teacher')" class="im-btn-outline" style="flex:1;">{{ _('Teacher') }}</button>
+            {% if is_owner %}
+            <button type="button" id="sys-role-btn-stage_manager" onclick="selectSystemRole('stage_manager')" class="im-btn-outline" style="flex:1;">{{ _('Stage Manager') }}</button>
+            {% endif %}
           </div>
           <input type="hidden" id="new-person-role" value="student">
         </div>
@@ -270,11 +273,12 @@
 
     function selectSystemRole(role) {
       document.getElementById('new-person-role').value = role;
-      const s = document.getElementById('sys-role-btn-student');
-      const t = document.getElementById('sys-role-btn-teacher');
-      s.className = role === 'student' ? 'im-btn-primary' : 'im-btn-outline';
-      t.className = role === 'teacher' ? 'im-btn-primary' : 'im-btn-outline';
-      s.style.flex = '1'; t.style.flex = '1';
+      ['student', 'teacher', 'stage_manager'].forEach(function (name) {
+        const btn = document.getElementById('sys-role-btn-' + name);
+        if (!btn) return;  // stage_manager button exists for owners only
+        btn.className = role === name ? 'im-btn-primary' : 'im-btn-outline';
+        btn.style.flex = '1';
+      });
       if (typeof ndWizardRefresh === 'function') ndWizardRefresh();
     }
 
