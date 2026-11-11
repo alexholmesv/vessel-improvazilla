@@ -118,6 +118,8 @@ async function imClassSummary(classId, day) {
       r.appendChild(ctrl);
     }
     list.appendChild(r);
+    const gst = window.imPayData && window.imPayData.guests_by_client && window.imPayData.guests_by_client[a.client_id];
+    if (gst && gst.seats > 0 && a.client_id) list.appendChild(imGuestRow(classId, day, a, gst));
   });
   el('cs-count').textContent = '(' + (data.attendee_source === 'enrolled' ? data.attendees.length : data.headcount) + (data.attendee_source === 'enrolled' ? ', enrolled' : '') + ')';
 }
@@ -140,6 +142,48 @@ async function imFinClear() {
 async function imPayPost(url, body) {
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
   return res.json().catch(() => ({ ok: false, error: imT('Lost the signal. Try again in a moment.') }));
+}
+// Guest seats a member brought: own row, own Free/Paid toggles (guests pay at the door, never on the member's balance).
+function imGuestRow(classId, day, a, g) {
+  const r = document.createElement('div');
+  r.style.cssText = 'display:flex;justify-content:space-between;gap:8px;padding:2px 0 6px 18px;border-bottom:1px solid rgba(27,21,17,.15);';
+  const n = document.createElement('span'); n.style.cssText = 'font-size:14px;color:var(--im-ink-500);'; n.textContent = '+' + g.seats;
+  const ctrl = document.createElement('span'); ctrl.style.cssText = 'display:inline-flex;gap:6px;align-items:center;flex:none;';
+  const mk = (label, cls, mode, pressed) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'im-pay ' + cls; b.textContent = label;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.addEventListener('click', () => imGuestToggle(classId, day, a, g, mode)); return b;
+  };
+  if (g.comp_seats >= g.seats) ctrl.appendChild(mk(imT('FREE CLASS'), 'is-free', 'unfree', true));
+  else if (g.due <= 0 && g.paid > 0) ctrl.appendChild(mk(imT('PAID'), 'is-paid', 'unpay', true));
+  else {
+    ctrl.appendChild(mk(g.paid > 0 ? imT('PART PAID') : imT('UNPAID'), g.paid > 0 ? 'is-part' : '', 'pay', false));
+    if (g.paid <= 0 && g.comp_seats <= 0) ctrl.appendChild(mk(imT('FREE'), 'is-small', 'free', false));
+  }
+  r.appendChild(n); r.appendChild(ctrl);
+  return r;
+}
+async function imGuestToggle(classId, day, a, g, mode) {
+  const d = window.imPayData, status = document.getElementById('cs-status');
+  status.style.color = 'var(--im-red-600)'; status.textContent = '';
+  const today = new Date().toLocaleDateString('sv-SE');
+  const base = { class_id: classId, session_date: day, client_id: a.client_id, paid_on: today, note: '', kind: 'guest' };
+  let ok = true, err = '';
+  const note = r => { if (!r.ok) { ok = false; err = r.error || imT('Could not save.'); } };
+  if (mode === 'pay') {
+    if (!(g.due > 0)) { status.textContent = imT('This class has no fee set. Mark it free or set a fee on the class.'); return; }
+    const seats = Math.max(1, Math.round(g.due / (d.fee || g.due)));
+    note(await imPayPost('/api/class-payments/add', { ...base, amount: Math.round(g.due), seats, is_comp: false }));
+  } else if (mode === 'free') {
+    note(await imPayPost('/api/class-payments/add', { ...base, amount: 0, seats: g.seats, is_comp: true }));
+  } else {
+    const wantComp = mode === 'unfree';
+    for (const p of g.payments.filter(p => !!p.is_comp === wantComp)) {
+      note(await imPayPost('/api/class-payments/' + encodeURIComponent(p.id) + '/delete'));
+    }
+  }
+  if (!ok) { status.textContent = err; return; }
+  imClassSummary(classId, day);
 }
 async function imPayToggle(classId, day, a, mode) {
   const d = window.imPayData, status = document.getElementById('cs-status');

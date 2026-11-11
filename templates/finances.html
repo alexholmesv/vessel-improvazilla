@@ -60,7 +60,7 @@
   <thead><tr><th>{{ _('Paid on') }}</th><th>{{ _('Student') }}</th><th>{{ _('Class') }}</th><th>{{ _('Session') }}</th><th>{{ _('Amount') }}</th><th>{{ _('Note') }}</th></tr></thead>
   <tbody>
     {% for r in pay_ledger %}
-    <tr><td>{{ r.paid_on }}</td><td>{{ r.student or '—' }}</td><td>{{ r.class_name or '—' }}</td><td>{{ r.session_date }}</td>
+    <tr><td>{{ r.paid_on }}</td><td>{{ r.student or '—' }}{% if r.kind == 'guest' %} +{{ r.seats }}{% endif %}</td><td>{{ r.class_name or '—' }}</td><td>{{ r.session_date }}</td>
       <td>{% if r.is_comp %}{{ _('COMPED') }}{% else %}&yen;{{ '{:,.0f}'.format(r.amount) }}{% endif %}</td><td>{{ r.note }}</td></tr>
     {% else %}
     <tr><td colspan="6" style="text-align:center;color:var(--im-ink-300);">{{ _('Nothing in the ledger yet.') }}</td></tr>
