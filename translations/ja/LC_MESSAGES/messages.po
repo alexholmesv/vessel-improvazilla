@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-11 09:50+0000\n"
+"POT-Creation-Date: 2026-11-12 03:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -199,6 +199,12 @@ msgstr "回答して投票もしました。お見事です。"
 msgid "Answered. The crowd waits to judge."
 msgstr "回答しました。みんなの判定を待ちましょう。"
 
+msgid "Attendance"
+msgstr "出欠"
+
+msgid "Attendance moved to its own page, with every class and every date."
+msgstr "出欠は専用ページに移動しました。すべてのクラスと日付を確認できます。"
+
 msgid "Attendance, session notes, and per-student notes — in one place."
 msgstr "出席、セッションノート、生徒ごとのノートをひとまとめに。"
 
@@ -322,6 +328,9 @@ msgstr "収支を見られる"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgid "Cancelled"
+msgstr "中止"
+
 msgid "Cancelled on Meetup"
 msgstr "Meetupで中止"
 
@@ -444,6 +453,9 @@ msgstr "削除できませんでした。"
 
 msgid "Could not deploy (is the challenges module on for this vessel?)."
 msgstr "配信できませんでした(チャレンジ機能はオンですか?)。"
+
+msgid "Could not load attendance."
+msgstr "出欠を読み込めませんでした。"
 
 msgid "Could not load notes."
 msgstr "ノートを読み込めませんでした。"
@@ -823,6 +835,9 @@ msgstr "Improvazilla — アカウント+設定"
 msgid "Improvazilla — Activity Log"
 msgstr "Improvazilla — 活動ログ"
 
+msgid "Improvazilla — Attendance"
+msgstr "Improvazilla — 出欠"
+
 msgid "Improvazilla — Callboard"
 msgstr "Improvazilla — コールボード"
 
@@ -961,6 +976,9 @@ msgstr "メインステージ サインイン"
 msgid "MANAGE"
 msgstr "管理"
 
+msgid "MARK EVERYONE PRESENT"
+msgstr "全員を出席にする"
+
 msgid "MEETUP ALIASES"
 msgstr "MEETUPエイリアス"
 
@@ -1081,6 +1099,9 @@ msgstr "次へ"
 msgid "NEXT CLASS"
 msgstr "次のクラス"
 
+msgid "NEXT WEEK"
+msgstr "翌週"
+
 msgid "NEXT →"
 msgstr "次へ →"
 
@@ -1146,6 +1167,12 @@ msgstr "今はチャレンジがありません。待つ間に脳をストレッ
 
 msgid "No classes on your call sheet yet."
 msgstr "コールシートにクラスはまだありません。"
+
+msgid "No classes this week."
+msgstr "今週のクラスはありません。"
+
+msgid "Not yet — attendance opens on the day"
+msgstr "まだです。出欠は当日から入力できます"
 
 msgid "No classes with students yet."
 msgstr "生徒のいるクラスがまだありません。"
@@ -1213,6 +1240,9 @@ msgstr "該当者がいません。別の名前を試してください。"
 msgid "Nobody on the roster yet. Every ensemble starts with one brave soul."
 msgstr "名簿はまだ空っぽ。どんなアンサンブルも、勇気ある一人から始まります。"
 
+msgid "Nobody signed up yet."
+msgstr "まだ申込者がいません。"
+
 msgid "Not enrolled in any classes yet."
 msgstr "まだどのクラスにも登録していません。"
 
@@ -1272,6 +1302,9 @@ msgstr "古い方へ"
 
 msgid "OPEN"
 msgstr "受付中"
+
+msgid "OPEN ATTENDANCE"
+msgstr "出欠を開く"
 
 msgid "OPEN SPOTS"
 msgstr "空き席"
@@ -1336,6 +1369,12 @@ msgstr "パフォーマー"
 msgid "PERFORMERS"
 msgstr "パフォーマー"
 
+msgid "PRESENT"
+msgstr "出席"
+
+msgid "PREVIOUS WEEK"
+msgstr "前週"
+
 msgid "PRIVACY CENTER"
 msgstr "プライバシーセンター"
 
@@ -1398,6 +1437,9 @@ msgstr "チャレンジを選ぶ"
 
 msgid "Pick a challenge to vote on"
 msgstr "投票するチャレンジを選ぶ"
+
+msgid "Pick a class below, then tap Present, Late or Absent for each person."
+msgstr "下のクラスを選び、各自の出席・遅刻・欠席をタップしてください。"
 
 msgid "Pick a class first. Every scene needs a stage."
 msgstr "まずクラスを選んでください。シーンにはステージが必要です。"
@@ -1596,6 +1638,9 @@ msgstr "もう一度回す"
 
 msgid "SPONTANEITY ENGINE"
 msgstr "即興エンジン"
+
+msgid "STAFF: FREE"
+msgstr "スタッフ:無料"
 
 msgid "STAGE MANAGER"
 msgstr "ステージマネージャー"
@@ -2350,11 +2395,17 @@ msgstr "がMeetupの申込みを紐づけました"
 msgid "logged in"
 msgstr "がログインしました"
 
+msgid "marked"
+msgstr "記録済み"
+
 msgid "marked attendance"
 msgstr "が出欠を記録しました"
 
 msgid "marked. The register is in your debt."
 msgstr "件記録。出席簿はあなたに借りができました。"
+
+msgid "not matched, link on Meetup Aliases"
+msgstr "未照合。Meetupエイリアスで紐づけてください"
 
 msgid "owes"
 msgstr "未払い"
@@ -2422,6 +2473,9 @@ msgstr "件の申込を確認待ちに戻しました。"
 msgid "sign-ups matched"
 msgstr "件の申込を照合"
 
+msgid "signed up"
+msgstr "申込"
+
 msgid "square"
 msgstr "精算済み"
 
@@ -2481,4 +2535,7 @@ msgstr "‹ 週"
 
 msgid "← PREV"
 msgstr "← 前へ"
+
+msgid "Stage View"
+msgstr "ステージビュー"
 

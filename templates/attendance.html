@@ -1,0 +1,120 @@
+{#
+  attendance.html — Improvazilla Attendance. One row per class instance (a class on one day), one week at a time.
+  Data: GET /api/attendance-sheet/week, roster from GET /api/class/<id>/summary, marks via POST /api/attendance and
+  POST /api/attendance-sheet/bulk. Names are user-entered, so everything dynamic is set with textContent.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _('Improvazilla — Attendance') }}{% endblock %}
+{% block content %}
+<style>
+  #at-list { transition: opacity .15s ease; }
+  #at-list.at-loading { opacity: .3; }
+  @keyframes at-in-next { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+  @keyframes at-in-prev { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+  @keyframes at-range-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); color: var(--im-red-600); } 100% { transform: scale(1); } }
+  #at-list.at-slide-next { animation: at-in-next .38s cubic-bezier(.2,.8,.2,1); }
+  #at-list.at-slide-prev { animation: at-in-prev .38s cubic-bezier(.2,.8,.2,1); }
+  #at-range.at-pop { display: inline-block; animation: at-range-pop .45s ease; }
+  @media (prefers-reduced-motion: reduce) { #at-list.at-slide-next, #at-list.at-slide-prev, #at-range.at-pop { animation: none; } }
+</style>
+<div style="max-width:900px;margin:0 auto;">
+  <h1 class="im-display" style="font-size:28px;margin:0 0 6px;">{{ _('ATTENDANCE') }}</h1>
+  <p style="margin:0 0 16px;font-size:16px;color:var(--im-ink-500);">{{ _('Pick a class below, then tap Present, Late or Absent for each person.') }}</p>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+    <button type="button" class="im-btn-outline" id="at-prev">{{ _('PREVIOUS WEEK') }}</button>
+    <button type="button" class="im-btn-outline" id="at-today">{{ _('THIS WEEK') }}</button>
+    <button type="button" class="im-btn-outline" id="at-next">{{ _('NEXT WEEK') }}</button>
+    <strong id="at-range" style="margin-left:6px;font-size:16px;color:var(--im-ink-700);"></strong>
+  </div>
+  <div id="at-list"></div>
+  <p id="at-status" role="status" style="margin:12px 0 0;font-size:15px;"></p>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let week = null, openKey = null;
+  function el(tag, css, text) { const e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
+  function say(msg, ok) { const s = $('at-status'); s.textContent = msg; s.style.color = ok ? 'var(--im-teal-600,#2E7D6B)' : 'var(--im-red-600)'; }
+  async function api(url, body) {
+    try {
+      const res = await fetch(url, body ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) } : {});
+      return await res.json();
+    } catch (e) { return { ok: false, error: imT('Lost the signal. Try again in a moment.') }; }
+  }
+  function restart(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+  async function loadWeek(start, dir) {
+    openKey = null; $('at-status').textContent = '';
+    const list = $('at-list'); list.classList.add('at-loading');
+    const data = await api('/api/attendance-sheet/week' + (start ? '?start=' + encodeURIComponent(start) : ''));
+    list.classList.remove('at-loading');
+    if (!data.ok) { say(data.error || imT('Could not load attendance.'), false); return; }
+    const dirNow = dir || (week && data.week_start !== week.week_start ? (data.week_start > week.week_start ? 'next' : 'prev') : '');
+    week = data; $('at-next').disabled = !data.next; $('at-next').style.opacity = data.next ? '' : '.4'; $('at-next').style.cursor = data.next ? '' : 'not-allowed'; $('at-range').textContent = data.week_start + ' – ' + data.week_end; renderList();
+    if (dirNow) { list.classList.remove('at-slide-next', 'at-slide-prev'); restart(list, 'at-slide-' + dirNow); restart($('at-range'), 'at-pop'); }
+  }
+  function renderList() {
+    const box = $('at-list'); box.textContent = '';
+    if (!week.sessions.length) { box.appendChild(el('p', 'color:var(--im-ink-500);font-size:16px;', imT('No classes this week.'))); return; }
+    let lastDay = '';
+    week.sessions.forEach(s => {
+      if (s.date !== lastDay) { lastDay = s.date; box.appendChild(el('h2', 'font-size:15px;margin:18px 0 6px;color:var(--im-ink-500);letter-spacing:.04em;', s.weekday.toUpperCase() + ' ' + s.date + (s.date === week.today ? ' · ' + imT('TODAY') : ''))); }
+      const key = s.class_id + '|' + s.date;
+      const card = el('div', 'border:var(--im-bd);border-radius:8px;margin-bottom:8px;background:var(--im-surface-200);box-shadow:var(--im-ambient);');
+      const head = el('button', 'width:100%;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;color:var(--im-ink-900);cursor:' + (s.cancelled || s.is_future ? 'default' : 'pointer') + ';display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;');
+      head.type = 'button'; if (s.cancelled || s.is_future) head.disabled = true;
+      head.appendChild(el('span', 'font-weight:700;font-size:17px;' + (s.cancelled ? 'text-decoration:line-through;opacity:.6;' : s.is_future ? 'opacity:.6;' : ''), s.title + (s.time ? ' · ' + s.time : '')));
+      head.appendChild(el('span', 'font-size:15px;color:var(--im-ink-500);', s.cancelled ? imT('Cancelled') : s.is_future ? imT('Not yet — attendance opens on the day') : s.signed_up + ' ' + imT('signed up') + ' · ' + s.marked + ' ' + imT('marked')));
+      card.appendChild(head);
+      const body = el('div', 'padding:0 14px 12px;'); body.hidden = key !== openKey; card.appendChild(body);
+      head.addEventListener('click', () => { const was = openKey === key; openKey = was ? null : key; renderList(); if (!was) openSession(s); });
+      box.appendChild(card);
+      if (key === openKey) { body.hidden = false; body.dataset.key = key; }
+    });
+  }
+  async function openSession(s) {
+    const key = s.class_id + '|' + s.date;
+    const body = Array.from(document.querySelectorAll('#at-list div[data-key]')).find(b => b.dataset.key === key);
+    if (!body) return;
+    body.appendChild(el('p', 'color:var(--im-ink-500);', '…'));
+    const data = await api('/api/class/' + encodeURIComponent(s.class_id) + '/summary?date=' + encodeURIComponent(s.date));
+    body.textContent = '';
+    if (!data.ok) { say(data.error || imT('Could not load attendance.'), false); return; }
+    const people = data.attendees || [];
+    if (!people.length) { body.appendChild(el('p', 'color:var(--im-ink-500);', imT('Nobody signed up yet.'))); return; }
+    const matched = people.filter(a => a.client_id);
+    if (matched.length) {
+      const all = el('button', 'margin:8px 0;', imT('MARK EVERYONE PRESENT')); all.type = 'button'; all.className = 'im-btn-primary';
+      all.addEventListener('click', async () => {
+        const r = await api('/api/attendance-sheet/bulk', { class_id: s.class_id, date: s.date, student_ids: matched.map(a => a.client_id), status: 'present' });
+        if (!r.ok) { say(r.error || imT('Could not save attendance.'), false); return; }
+        say(imT('Saved.'), true); s.marked = matched.length; renderList(); openSession(s);
+      });
+      body.appendChild(all);
+    }
+    people.forEach(a => {
+      const row = el('div', 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--im-line);flex-wrap:wrap;');
+      row.appendChild(el('span', 'font-size:16px;color:var(--im-ink-900);', a.name + (a.guests ? ' +' + a.guests : '') + (a.matched ? '' : ' — ' + imT('not matched, link on Meetup Aliases'))));
+      if (a.client_id) {
+        const group = el('span', 'display:flex;gap:6px;');
+        ['present', 'late', 'absent'].forEach(st => {
+          const b = el('button', 'padding:8px 12px;min-height:40px;', st === 'present' ? imT('PRESENT') : st === 'late' ? imT('LATE') : imT('ABSENT')); b.type = 'button'; b.className = 'im-btn-outline'; b.dataset.status = st;
+          const FILL = {present: ['var(--im-teal-600)', 'var(--im-on-red)'], late: ['var(--im-gold-500)', 'var(--im-on-gold)'], absent: ['var(--im-red-600)', 'var(--im-on-red)']}; const paint = cur => { group.querySelectorAll('button').forEach(x => { const on = x.dataset.status === cur; x.style.background = on ? FILL[cur][0] : ''; x.style.color = on ? FILL[cur][1] : ''; x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); };
+          b.addEventListener('click', async () => {
+            const r = await api('/api/attendance', { student_id: a.client_id, class_id: s.class_id, status: st, date: s.date });
+            if (!r.ok) { say(r.error || imT('Could not save attendance.'), false); return; }
+            paint(r.status); say(imT('Saved.'), true);
+          });
+          group.appendChild(b); if (a.status === st) setTimeout(() => paint(st), 0);
+        });
+        row.appendChild(group);
+      }
+      body.appendChild(row);
+    });
+  }
+  $('at-prev').addEventListener('click', () => loadWeek(week && week.prev, 'prev'));
+  $('at-next').addEventListener('click', () => { if (week && week.next) loadWeek(week.next, 'next'); });
+  $('at-today').addEventListener('click', () => loadWeek(''));
+  loadWeek('');
+})();
+</script>
+{% endblock %}

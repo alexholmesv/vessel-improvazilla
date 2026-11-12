@@ -691,10 +691,10 @@
         <div class="im-day-label">{{ (day.short | upper ~ ' ' ~ day.date) | loc_text }}</div>
         {% for s in week_sessions | default([]) if s.day == day.short %}
         {% if s.cancelled %}
-        <div class="im-classchip" style="opacity:.6;text-decoration:line-through;" title="{{ _('Cancelled on Meetup') }}">{{ s.title }} &middot; {{ s.time }}</div>
+        <div class="im-classchip" role="button" tabindex="0" data-class="{{ s.id }}" data-date="{{ s.iso }}" onclick="imClassSummary(this.dataset.class, this.dataset.date)" onkeydown="if(event.key==='Enter')this.click()" style="opacity:.6;text-decoration:line-through;cursor:pointer;" title="{{ _('Cancelled on Meetup') }}">{{ s.title }} &middot; {{ s.time }}</div>
         <div style="font-size:12px;font-weight:700;color:var(--im-red-600);">{{ _('Cancelled on Meetup') }}</div>
         {% else %}
-        <div class="im-classchip">{{ s.title }} &middot; {{ s.time }}</div>
+        <div class="im-classchip" role="button" tabindex="0" data-class="{{ s.id }}" data-date="{{ s.iso }}" onclick="imClassSummary(this.dataset.class, this.dataset.date)" onkeydown="if(event.key==='Enter')this.click()" style="cursor:pointer;">{{ s.title }} &middot; {{ s.time }}</div>
         {% endif %}
         {% endfor %}
       </div>
@@ -818,4 +818,5 @@
       } catch (e) { /* leave dashes */ }
     })();
   </script>
+  {% include 'partials/_class_summary_modal.html' %}
 {% endblock %}

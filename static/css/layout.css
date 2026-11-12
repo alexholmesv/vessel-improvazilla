@@ -115,7 +115,7 @@ body {
   .im-monthrow .im-classchip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
-/* ── Sidebar groups: Stage / Performance / Backstage (each its own colour block) ── */
+/* ── Sidebar groups: Stage (gold) / Performance (teal) / Backstage (slate, calm; red read as a warning) ── */
 .im-navgroup {
   --im-group: var(--im-gold-500);
   margin: 0 0 14px; padding: 6px 6px 8px;
@@ -124,7 +124,7 @@ body {
 }
 .im-navgroup--stage       { --im-group: var(--im-gold-500); }
 .im-navgroup--performance { --im-group: var(--im-teal-600, #2E7D6B); }
-.im-navgroup--backstage   { --im-group: var(--im-red-600, #B3261E); }
+.im-navgroup--backstage   { --im-group: var(--im-slate-600, #3E5871); }
 .im-navgroup-title {
   display: flex; align-items: center; gap: 8px; padding: 4px 8px 6px;
   font-family: var(--im-f-mono); font-size: 11px; font-weight: 700; letter-spacing: .16em;

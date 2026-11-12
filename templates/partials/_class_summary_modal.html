@@ -109,7 +109,8 @@ async function imClassSummary(classId, day) {
         b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
         b.addEventListener('click', () => imPayToggle(classId, day, a, mode)); return b;
       };
-      if (free) ctrl.appendChild(mk(imT('FREE CLASS'), 'is-free', 'unfree', true));
+      if ((window.imPayData.exempt || []).includes(a.client_id)) { const t = document.createElement('span'); t.className = 'im-pay is-free'; t.textContent = imT('STAFF: FREE'); ctrl.appendChild(t); }
+      else if (free) ctrl.appendChild(mk(imT('FREE CLASS'), 'is-free', 'unfree', true));
       else if (fee > 0 ? paid >= fee : paid > 0) ctrl.appendChild(mk(imT('PAID'), 'is-paid', 'unpay', true));
       else {
         ctrl.appendChild(mk(paid > 0 ? imT('PART PAID') : imT('UNPAID'), paid > 0 ? 'is-part' : '', 'pay', false));

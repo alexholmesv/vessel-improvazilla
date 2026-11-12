@@ -197,6 +197,12 @@ msgstr ""
 msgid "Answered. The crowd waits to judge."
 msgstr ""
 
+msgid "Attendance"
+msgstr ""
+
+msgid "Attendance moved to its own page, with every class and every date."
+msgstr ""
+
 msgid "Attendance, session notes, and per-student notes — in one place."
 msgstr ""
 
@@ -320,6 +326,9 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+msgid "Cancelled"
+msgstr ""
+
 msgid "Cancelled on Meetup"
 msgstr ""
 
@@ -441,6 +450,9 @@ msgid "Could not delete."
 msgstr ""
 
 msgid "Could not deploy (is the challenges module on for this vessel?)."
+msgstr ""
+
+msgid "Could not load attendance."
 msgstr ""
 
 msgid "Could not load notes."
@@ -821,6 +833,9 @@ msgstr ""
 msgid "Improvazilla — Activity Log"
 msgstr ""
 
+msgid "Improvazilla — Attendance"
+msgstr ""
+
 msgid "Improvazilla — Callboard"
 msgstr ""
 
@@ -959,6 +974,9 @@ msgstr ""
 msgid "MANAGE"
 msgstr ""
 
+msgid "MARK EVERYONE PRESENT"
+msgstr ""
+
 msgid "MEETUP ALIASES"
 msgstr ""
 
@@ -1079,6 +1097,9 @@ msgstr ""
 msgid "NEXT CLASS"
 msgstr ""
 
+msgid "NEXT WEEK"
+msgstr ""
+
 msgid "NEXT →"
 msgstr ""
 
@@ -1143,6 +1164,12 @@ msgid "No challenges right now. Stretch your brain while you wait."
 msgstr ""
 
 msgid "No classes on your call sheet yet."
+msgstr ""
+
+msgid "No classes this week."
+msgstr ""
+
+msgid "Not yet — attendance opens on the day"
 msgstr ""
 
 msgid "No classes with students yet."
@@ -1211,6 +1238,9 @@ msgstr ""
 msgid "Nobody on the roster yet. Every ensemble starts with one brave soul."
 msgstr ""
 
+msgid "Nobody signed up yet."
+msgstr ""
+
 msgid "Not enrolled in any classes yet."
 msgstr ""
 
@@ -1269,6 +1299,9 @@ msgid "OLDER"
 msgstr ""
 
 msgid "OPEN"
+msgstr ""
+
+msgid "OPEN ATTENDANCE"
 msgstr ""
 
 msgid "OPEN SPOTS"
@@ -1334,6 +1367,12 @@ msgstr ""
 msgid "PERFORMERS"
 msgstr ""
 
+msgid "PRESENT"
+msgstr ""
+
+msgid "PREVIOUS WEEK"
+msgstr ""
+
 msgid "PRIVACY CENTER"
 msgstr ""
 
@@ -1395,6 +1434,9 @@ msgid "Pick a challenge"
 msgstr ""
 
 msgid "Pick a challenge to vote on"
+msgstr ""
+
+msgid "Pick a class below, then tap Present, Late or Absent for each person."
 msgstr ""
 
 msgid "Pick a class first. Every scene needs a stage."
@@ -1593,6 +1635,9 @@ msgid "SPIN AGAIN"
 msgstr ""
 
 msgid "SPONTANEITY ENGINE"
+msgstr ""
+
+msgid "STAFF: FREE"
 msgstr ""
 
 msgid "STAGE MANAGER"
@@ -2348,10 +2393,16 @@ msgstr ""
 msgid "logged in"
 msgstr ""
 
+msgid "marked"
+msgstr ""
+
 msgid "marked attendance"
 msgstr ""
 
 msgid "marked. The register is in your debt."
+msgstr ""
+
+msgid "not matched, link on Meetup Aliases"
 msgstr ""
 
 msgid "owes"
@@ -2420,6 +2471,9 @@ msgstr ""
 msgid "sign-ups matched"
 msgstr ""
 
+msgid "signed up"
+msgstr ""
+
 msgid "square"
 msgstr ""
 
@@ -2480,3 +2534,6 @@ msgstr ""
 msgid "← PREV"
 msgstr ""
 
+
+msgid "Stage View"
+msgstr ""

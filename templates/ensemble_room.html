@@ -71,31 +71,13 @@
     {% endif %}
   </section>
 
-  {# ── Attendance — real POST /api/attendance contract, verified against
-       schedule.py::api_attendance_mark() (lines 674-706): body
-       {student_id, class_id, status: 'present'|'late'|'absent'}, returns
-       {ok, new_balance}. Student list per class comes from the real
-       classes_json blob already built by the route (ensemble_room()'s
-       enrollment_map), not invented. Added 2026-11-07 per Alex's stated
-       #1 MVP priority — this was missing from the 2026-11-06 build, which
-       only ported the mockup's visible panels and the mockup never showed
-       an attendance UI at all. ── #}
+  {# Attendance has its own page (sidebar → Attendance): one row per class instance, per week. #}
   <section style="margin-bottom:28px;">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('ATTENDANCE') }}</h2>
-    {% if not active_classes %}
-    <div class="im-empty"><p style="margin:0;color:var(--im-ink-500);">{{ _('No active classes, so nobody to call roll on.') }}</p></div>
-    {% else %}
     <div class="im-panel">
-      <label class="im-form-label" for="im-att-class">{{ _('CLASS') }}</label>
-      <select id="im-att-class" class="im-select" style="margin-bottom:14px;max-width:360px;" onchange="imAttRenderRoster()">
-        {% for c in active_classes %}
-        <option value="{{ c.id }}">{{ c.title }} &middot; {{ c.schedule | loc_text }}</option>
-        {% endfor %}
-      </select>
-      <div id="im-att-roster"></div>
-      <p id="im-att-status" style="margin:10px 0 0;font-size:14px;"></p>
+      <p style="margin:0 0 12px;font-size:16px;">{{ _('Attendance moved to its own page, with every class and every date.') }}</p>
+      <a href="/attendance" class="im-btn-primary" style="display:inline-block;text-decoration:none;">{{ _('OPEN ATTENDANCE') }}</a>
     </div>
-    {% endif %}
   </section>
 
   <section id="class-notes" class="im-panel" style="margin-bottom:28px;">
@@ -457,92 +439,6 @@ async function imDeployChallenge() {
     status.textContent = imT('Lost the signal. Try again in a moment.'); status.style.color = 'var(--im-red-600)';
   }
 }
-
-// Roll call: one record per student/class/day. Saved marks are read back on load, on class
-// change and after every click, so a refresh shows exactly what is stored (incl. ABSENT).
-function imAttToday() { return new Date().toLocaleDateString('sv-SE'); }  // local YYYY-MM-DD
-
-function imAttPaint(group, status) {
-  group.querySelectorAll('button').forEach(b => {
-    const on = b.dataset.status === status;
-    b.style.background = on ? 'var(--im-ink-900)' : '';
-    b.style.color = on ? 'var(--im-gold-300,#F2C869)' : '';
-  });
-}
-
-async function imAttLoadSaved(classId) {
-  try {
-    const res = await fetch('/api/attendance/day?class_id=' + encodeURIComponent(classId) + '&date=' + imAttToday());
-    const data = await res.json();
-    const sel = document.getElementById('im-att-class');
-    if (!data.ok || !sel || sel.value !== classId) return;  // class changed while loading
-    document.querySelectorAll('#im-att-roster .im-att-buttons').forEach(g => {
-      imAttPaint(g, data.statuses[g.dataset.student] || '');
-    });
-  } catch (e) { /* roster still usable; marks just won't be pre-painted */ }
-}
-
-function imAttRenderRoster() {
-  const sel = document.getElementById('im-att-class');
-  if (!sel) return;
-  const classId = sel.value;
-  const cls = IM_CLASSES.find(c => c.id === classId);
-  const roster = document.getElementById('im-att-roster');
-  roster.textContent = '';
-  if (!cls || !cls.students || !cls.students.length) {
-    const p = document.createElement('p');
-    p.style.cssText = 'margin:0;color:var(--im-ink-500);font-size:15px;';
-    p.textContent = imT('No students on this roster yet.');
-    roster.appendChild(p);
-    return;
-  }
-  cls.students.forEach(st => {
-    const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(27,21,17,.15);flex-wrap:wrap;';
-    const name = document.createElement('span');
-    name.style.fontSize = '14px';
-    name.textContent = st.name;  // textContent: names are user-entered
-    const group = document.createElement('span');
-    group.className = 'im-att-buttons';
-    group.dataset.student = st.id;
-    group.style.cssText = 'display:flex;gap:6px;';
-    ['present', 'late', 'absent'].forEach(status => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'im-btn-outline';
-      b.dataset.status = status;
-      b.textContent = status.toUpperCase();
-      b.addEventListener('click', () => imMarkAttendance(b, st.id, classId, status));
-      group.appendChild(b);
-    });
-    row.appendChild(name);
-    row.appendChild(group);
-    roster.appendChild(row);
-  });
-  imAttLoadSaved(classId);
-}
-
-async function imMarkAttendance(btn, studentId, classId, status) {
-  const statusEl = document.getElementById('im-att-status');
-  const group = btn.closest('.im-att-buttons');
-  try {
-    const res = await fetch('/api/attendance', {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ student_id: studentId, class_id: classId, status: status, date: imAttToday() }),
-    });
-    const data = await res.json();
-    if (data.ok) {
-      imAttPaint(group, data.status);
-      statusEl.textContent = imT('Saved.'); statusEl.style.color = 'var(--im-teal-600,#2E7D6B)';
-    } else {
-      statusEl.textContent = data.error || imT('Could not save attendance.'); statusEl.style.color = 'var(--im-red-600)';
-    }
-  } catch (e) {
-    statusEl.textContent = imT('Lost the signal. That roll call did not save, so mark it again.'); statusEl.style.color = 'var(--im-red-600)';
-  }
-}
-
-if (document.getElementById('im-att-class')) { imAttRenderRoster(); }
 
 async function imSavePromptToLibrary() {
   const box = document.getElementById('im-ch-prompt'), status = document.getElementById('im-ch-status');

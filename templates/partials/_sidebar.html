@@ -36,7 +36,7 @@
     <div class="im-navgroup-title">{{ _('Stage') }}</div>
 
     <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
-      {{ _('Dashboard') }}
+      {{ _('Stage View') }}
     </a>
     <a href="/performers" class="nav-item {% if request.path == '/performers' %}active{% endif %}">
       {{ _('Performers') }}
@@ -59,6 +59,9 @@
     <div class="im-navgroup-title">{{ _('Performance') }}</div>
     <a href="/ensemble-room" class="nav-item {% if request.path == '/ensemble-room' %}active{% endif %}">
       {{ _('Ensemble Room') }}
+    </a>
+    <a href="/attendance" class="nav-item {% if request.path == '/attendance' %}active{% endif %}">
+      {{ _('Attendance') }}
     </a>
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'class_tracker') %}
     <a href="/backstage/class-reports" class="nav-item {% if request.path == '/backstage/class-reports' %}active{% endif %}">
