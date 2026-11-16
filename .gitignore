@@ -1,2 +1,10 @@
 node_modules/
 .fuse_hidden*
+
+# Live SQLite databases (and WAL/SHM/journal sidecars) never belong in git:
+# start.sh keeps the real ones on the persistent disk.
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
