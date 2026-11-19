@@ -4,6 +4,7 @@
    button, through /api/class/<id>/showcase-units and /api/showcase-units/<id>/update|delete.
    Styles: static/css/showcases.css (tokens only). All text goes through _() or imT() (AI_LAWS Law 11). #}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/showcases.css') }}">
+<script src="{{ url_for('static', filename='js/showcase-details.js') }}" defer></script>
 
 <section id="showcase-editor" class="im-showcase" hidden>
   <h4 class="im-showcase-title">{{ _('Showcases') }}</h4>
@@ -51,6 +52,31 @@
     <p class="im-showcase-line" data-role="summary"></p>
     <p class="im-showcase-warn" data-role="warning" hidden></p>
     <p class="im-showcase-error" data-role="error" hidden></p>
+    <details class="im-showcase-show" data-role="show" hidden>
+      <summary class="im-showcase-show-head">{{ _('Showcase') }} <span data-role="show-summary"></span></summary>
+      <div class="im-showcase-row">
+        <label class="im-showcase-field">
+          <span class="im-form-label">{{ _('Date (leave empty if not set yet)') }}</span>
+          <input type="date" class="im-input" data-sfield="show_date">
+        </label>
+        <label class="im-showcase-field">
+          <span class="im-form-label">{{ _('Venue') }}</span>
+          <input type="text" class="im-input" data-sfield="venue" maxlength="120">
+        </label>
+      </div>
+      <label class="im-showcase-field">
+        <span class="im-form-label">{{ _('Notes for students') }}</span>
+        <textarea class="im-input" data-sfield="notes" rows="2" maxlength="1000"></textarea>
+      </label>
+      <p class="im-showcase-error" data-role="show-error" hidden></p>
+      <p class="im-showcase-ok" data-role="show-saved" hidden></p>
+      <div class="im-showcase-actions"><button type="button" class="im-btn-primary" data-action="save-showcase">{{ _('Save showcase') }}</button></div>
+      <h5 class="im-showcase-subtitle">{{ _('Sign-ups') }}</h5>
+      <p class="im-showcase-line" data-role="signups-state"></p>
+      <p class="im-showcase-hint" data-role="signups-empty" hidden></p>
+      <ul class="im-showcase-signups" data-role="signups"></ul>
+      <div class="im-showcase-actions"><button type="button" class="im-btn-outline" data-action="toggle-close">{{ _('Close sign-ups') }}</button></div>
+    </details>
     <div class="im-showcase-actions">
       <button type="button" class="im-btn-outline" data-action="remove">{{ _('Remove unit') }}</button>
       <button type="button" class="im-btn-primary" data-action="save">{{ _('Save unit') }}</button>
@@ -99,6 +125,7 @@
       say(role(row, 'summary'), summaryText(unit));
       say(role(row, 'warning'), unit.unreachable ? imT('That is more than the unit has, so nobody could qualify yet.') : '');
       say(role(row, 'error'), '');
+      if (window.showcaseDetailsAttach) window.showcaseDetailsAttach(row, unit.id);
     }
 
     function markUnsaved(row) {
@@ -117,8 +144,10 @@
     function buildRow(unit) {
       const row = el('showcase-unit-template').content.firstElementChild.cloneNode(true);
       FIELDS.forEach(function (name) { field(row, name).value = unit[name] === undefined || unit[name] === null ? '' : unit[name]; });
-      row.addEventListener('input', function () { markUnsaved(row); });
-      row.addEventListener('change', function () { markUnsaved(row); });
+      // Fields of the showcase box (data-sfield) save on their own button: they never make the unit "unsaved".
+      const unitEdited = function (event) { if (!event.target.dataset.sfield) markUnsaved(row); };
+      row.addEventListener('input', unitEdited);
+      row.addEventListener('change', unitEdited);
       row.querySelector('[data-action="save"]').addEventListener('click', function () { saveRow(row); });
       row.querySelector('[data-action="remove"]').addEventListener('click', function () { removeRow(row); });
       if (unit.id) showSaved(row, unit); else markUnsaved(row);
@@ -187,5 +216,6 @@
     el('showcase-switch').addEventListener('change', onSwitch);
     el('showcase-add').addEventListener('click', addDraft);
     window.showcaseEditorLoad = load;
+    window.showcaseRequest = request;
   })();
 </script>

@@ -1,0 +1,8 @@
+{# Tooltip explaining ND mode. Include inside a .im-tipwrap next to the ND switch:
+   {% with tip_id='nd-tip-header' %}{% include 'partials/_nd_tip.html' %}{% endwith %}
+   The switch carries aria-describedby="<tip_id>". Styles: static/css/components.css (.im-tip). (2026-11-19) #}
+<span id="{{ tip_id }}" role="tooltip" class="im-tip">
+  <strong class="im-tip-title">{{ _('ND mode (neurodivergent-friendly)') }}</strong>
+  <span>{{ _('ND stands for neurodivergent. This mode makes the app calmer and simpler: one task at a time in step-by-step flows, fewer things on screen, and a small reward when you finish something.') }}</span>
+  <span>{{ _('Click to turn it on or off at any time. Your data is the same either way.') }}</span>
+</span>

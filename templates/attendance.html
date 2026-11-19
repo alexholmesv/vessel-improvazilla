@@ -6,6 +6,7 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Improvazilla — Attendance') }}{% endblock %}
 {% block content %}
+{% include 'partials/_showcase_badges.html' %}
 <style>
   #at-list { transition: opacity .15s ease; }
   #at-list.at-loading { opacity: .3; }
@@ -81,6 +82,7 @@
     if (!data.ok) { say(data.error || imT('Could not load attendance.'), false); return; }
     const people = data.attendees || [];
     if (!people.length) { body.appendChild(el('p', 'color:var(--im-ink-500);', imT('Nobody signed up yet.'))); return; }
+    if (window.imShowcaseHeader) imShowcaseHeader(body, data.showcase);
     const matched = people.filter(a => a.client_id);
     if (matched.length) {
       const all = el('button', 'margin:8px 0;', imT('MARK EVERYONE PRESENT')); all.type = 'button'; all.className = 'im-btn-primary';
@@ -109,6 +111,7 @@
         row.appendChild(group);
       }
       body.appendChild(row);
+      if (window.imShowcaseBadge && a.client_id) imShowcaseBadge(body, row, data.showcase, a.client_id, a.name, () => { body.textContent = ''; openSession(s); });
     });
   }
   $('at-prev').addEventListener('click', () => loadWeek(week && week.prev, 'prev'));

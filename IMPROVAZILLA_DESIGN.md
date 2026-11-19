@@ -68,3 +68,12 @@ sidebar and pages. Money is admin-only. No volunteers and no terms at this schoo
 
 ## Background
 Login uses the sunburst stage (`.im-stage`). On desktop (>=1024px, standard mode) the same sunburst is a fixed far background on `html`; sidebar and main are plain-colour panels on top. ND mode and phones stay plain.
+
+## Showcases (Phase 16)
+Tokens only, all rules in `static/css/showcases.css`. Status badges reuse `im-badge-teal` (eligible) / gold (can qualify) / red (cannot).
+Student cards: `.im-sc-card` on `--im-surface-200` with a teal progress bar; the eligible banner is gold with dark ink. Dynamic text is set with `textContent`; confirmations use `imConfirm`. ND mode: step flow "My showcases".
+
+### Showcases page, ND tooltip and phones (2026-11-19)
+- `/showcases`: class cards with unit rows (tokens only, `.im-scd-*` in showcases.css). ND version is a step flow (`.im-ndt-*`).
+- ND switch tooltip (`.im-tipwrap`/`.im-tip`, components.css): explains ND = neurodivergent.
+- Phones (<=600px): `.im-table` scrolls sideways, stat grids wrap, ND choice buttons wrap long text (`nd-mode.css`).

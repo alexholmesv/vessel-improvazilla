@@ -407,3 +407,23 @@ body[data-nd-declutter="1"] footer {
 /* BACK / START OVER row inside ND cards. */
 .im-nd-exit { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .im-nd-exit [hidden] { display: none; }
+
+/* ── Text overflow + phones (2026-11-19) ──
+   WHY: .im-btn-* are white-space:nowrap, so a long class name ("Waitlist for attending the Jane Austin
+   unscripted student showcase") ran out of its ND choice button and off the card. Inside ND cards buttons wrap
+   instead, and the card gets tighter padding on a phone. */
+.im-ndt .im-btn-outline, .im-ndt .im-btn-primary, .im-ndt .im-btn-danger,
+.im-nd-modal-card .im-btn-outline, .im-nd-modal-card .im-btn-primary, .im-nd-modal-card .im-btn-danger {
+  white-space: normal; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; line-height: 1.3;
+}
+.im-ndt-choice { height: auto; padding-top: 12px; padding-bottom: 12px; text-align: center; }
+.im-ndt-card, .im-ndt-bigcard, .im-ndt-body, .im-ndt-field { min-width: 0; overflow-wrap: anywhere; }
+.im-ndt-bigcard p, .im-ndt-sub, .im-ndt-line, .im-ndt-big { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .im-ndt { padding: 64px 10px 16px; }
+  .im-nd-modal-card { padding: 28px 16px; }
+  .im-ndt-big { font-size: 19px !important; }
+  .im-ndt-nav { flex-wrap: wrap; }
+  .im-ndt-nav > button { flex: 1 1 120px; }
+  .im-ndt #im-ndt-grid .im-btn-outline { flex: 1 1 100%; }
+}

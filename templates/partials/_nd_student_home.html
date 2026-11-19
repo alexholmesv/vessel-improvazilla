@@ -277,11 +277,40 @@
           commit: function (S) { return api('/api/challenge/rate', { challenge_id: S.ch.id, response_id: S.fav, is_favorite: true }); } }] });
   };
 
+  F.showcase = function () {
+    api('/api/my/showcases').then(function (res) {
+      const cards = (res && res.ok && res.cards) || [];
+      const sum = (res && res.summary) || { attended: 0, signed_up: 0, points: 0 };
+      const none = function () { startFlow({ doneTitle: imT('No showcases yet'), doneLine: function () { return imT('Nothing to sign up for right now.'); }, steps: [{ title: imT('My showcases'), nextLabel: imT('DONE'), build: function (body) { bigCard(body, imT('Nothing to sign up for right now.')); } }] }); };
+      if (!cards.length) { none(); return; }
+      startFlow({ doneTitle: imT('Showcases checked'), doneLine: function () { return imT('Nothing to sign up for right now.'); },
+        steps: [{ title: imT('Showcases so far'), nextLabel: cards.length ? imT('NEXT') : imT('DONE'), build: function (body) {
+          const c = bigCard(body, sum.attended + ' ' + imT('Showcases attended'), sum.signed_up + ' ' + imT('Signed up for upcoming'));
+          c.appendChild(el('p', 'im-ndt-sub', sum.points + ' ' + imT('Showcase points')));
+        } }].concat(cards.map(function (c) {
+          return { title: c.unit.name + ' · ' + c.class_name, nextLabel: imT('NEXT'), build: function (body) {
+            const p = c.progress;
+            const card = bigCard(body, imT('{attended} of {required} sessions attended').replace('{attended}', p.attended).replace('{required}', p.required),
+              c.status === 'eligible' ? imT('You are eligible for this showcase.') : c.status === 'cannot_qualify' ? imT('You can no longer reach the requirement for this unit.') : imT('Attend {n} more sessions to be eligible.').replace('{n}', p.to_go));
+            card.appendChild(el('p', 'im-ndt-sub', (c.showcase.show_date || imT('Date to be announced')) + (c.showcase.venue ? ' · ' + c.showcase.venue : '')));
+            const msg = el('p', 'im-ndt-sub'); card.appendChild(msg);
+            const act = function (kind) { api('/api/showcase-units/' + c.unit.id + '/' + kind, {}).then(function (r) { if (r.ok) { F.showcase(); } else { msg.textContent = r.error || imT('Action failed.'); } }); };
+            if (c.can_sign_up) { const b = el('button', 'im-btn-primary', imT('Sign up for the showcase')); b.type = 'button'; b.onclick = function () { act('signup'); }; card.appendChild(b); }
+            else if (c.signed_up) {
+              card.appendChild(el('p', 'im-ndt-sub', imT('YOU ARE SIGNED UP')));
+              if (c.showcase.signups_closed) card.appendChild(el('p', 'im-ndt-sub', imT('Sign-ups are closed.')));
+              else { const w = el('button', 'im-btn-outline', imT('Withdraw')); w.type = 'button'; w.onclick = function () { act('withdraw'); }; card.appendChild(w); }
+            }
+          } };
+        })) });
+    });
+  };
   const ACTIONS = [
     { id: 'challenge', label: imT('Answer a challenge'), kw: 'challenge answer live prompt accept respond favourite', run: F.challenge, main: true },
     { id: 'vote', label: imT('Vote on answers'), kw: 'vote favourite favorite answers pick best winner', run: F.vote, main: true },
     { id: 'classes', label: imT('My classes'), kw: 'classes schedule teacher enrolled', run: F.classes, main: true },
     { id: 'trophies', label: imT('My trophies and points'), kw: 'trophies points achievements score yes-and rewards', run: F.trophies, main: true },
+    { id: 'showcase', off: true, label: imT('My showcases'), kw: 'showcase show sign up perform eligible unit', run: F.showcase, main: true },
     { id: 'msgteacher', label: imT('Message my teacher'), kw: 'message teacher email inbox ask tell', run: F.msgteacher, main: true },
   ];
   const grid = $('im-ndt-grid');
@@ -293,11 +322,14 @@
     const q = $('im-ndt-search').value.trim().toLowerCase(); let n = 0;
     ACTIONS.forEach(function (a) {
       const hay = (a.label + ' ' + a.kw).toLowerCase();
-      const hit = q ? q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; }) : !!a.main;
+      const hit = !a.off && (q ? q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; }) : !!a.main);
       a.node.hidden = !hit; if (hit) n += 1;
     });
     $('im-ndt-none').hidden = n > 0;
   }
+  api('/api/my/showcases').then(function (r) {
+    if (r && r.ok && r.enabled) { ACTIONS.find(function (a) { return a.id === 'showcase'; }).off = false; filter(); }
+  });
   $('im-ndt-search').addEventListener('input', filter);
   $('im-ndt-form').addEventListener('submit', function (e) {
     e.preventDefault();

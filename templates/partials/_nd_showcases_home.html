@@ -1,0 +1,32 @@
+{# ND mode, Showcases page: one centered card, a few task buttons, every task a step flow (Phase 16, 2026-11-19).
+   Same card markup and im-ndt-* styles as the student/teacher ND homes; the step engine is static/js/nd-steps.js.
+   Context: can_edit. Data: GET /api/showcases/overview. Changes use the same routes as the standard page.
+   All text goes through _() here and imT() in static/js/nd-showcases.js. #}
+<div id="im-ndt" class="im-ndt" role="main" data-can-edit="{{ 'true' if can_edit else 'false' }}">
+  <div class="im-nd-modal-card im-ndt-card" id="im-ndt-card" style="max-width:640px;">
+    <div id="im-ndt-home">
+      <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">{{ _('What do you want to do with showcases?') }}</div>
+      <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">{{ _('Pick one below.') }}</div>
+      <div id="im-ndt-grid" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;"></div>
+    </div>
+    <div id="im-ndt-flow" hidden>
+      <div class="im-ndt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="im-ndt-fill"></i></div>
+      <p class="im-ndt-step" id="im-ndt-stepno"></p>
+      <h2 class="im-display" style="font-size:28px;color:var(--im-ink-900);margin:6px 0 16px;" id="im-ndt-steptitle"></h2>
+      <div id="im-ndt-body"></div>
+      <p id="im-ndt-err" class="im-ndt-err" role="alert"></p>
+      <div class="im-ndt-nav">
+        <button type="button" class="im-btn-outline" id="im-ndt-back">{{ _('BACK') }}</button>
+        <button type="button" class="im-btn-primary" id="im-ndt-next">{{ _('NEXT') }}</button>
+      </div>
+    </div>
+    <div id="im-ndt-done" hidden>
+      <div class="im-ndt-check" aria-hidden="true">✓</div>
+      <h2 class="im-display" style="font-size:28px;color:var(--im-ink-900);margin:6px 0 16px;" id="im-ndt-donetitle"></h2>
+      <p id="im-ndt-doneline" class="im-ndt-line"></p>
+      <button type="button" class="im-btn-primary" id="im-ndt-home-btn">{{ _('BACK TO HOME') }}</button>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/nd-steps.js') }}"></script>
+<script src="{{ url_for('static', filename='js/nd-showcases.js') }}" defer></script>

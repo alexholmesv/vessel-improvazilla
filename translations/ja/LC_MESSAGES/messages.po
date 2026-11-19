@@ -2597,3 +2597,268 @@ msgstr "‹ 週"
 msgid "← PREV"
 msgstr "← 前へ"
 
+msgid "Date (leave empty if not set yet)"
+msgstr "日付(未定なら空欄)"
+
+msgid "Venue"
+msgstr "会場"
+
+msgid "Notes for students"
+msgstr "生徒へのメモ"
+
+msgid "Save showcase"
+msgstr "ショーケースを保存"
+
+msgid "Sign-ups are open."
+msgstr "参加申込を受付中です。"
+
+msgid "Sign-ups are closed."
+msgstr "参加申込は締め切りました。"
+
+msgid "Close sign-ups"
+msgstr "申込を締め切る"
+
+msgid "Reopen sign-ups"
+msgstr "申込を再開する"
+
+msgid "Take off the list"
+msgstr "リストから外す"
+
+msgid "Take this student off the list?"
+msgstr "この生徒をリストから外しますか?"
+
+msgid "Nobody has signed up yet."
+msgstr "まだ申込者はいません。"
+
+msgid "Date to be announced"
+msgstr "日程は未定"
+
+msgid "Showcase saved."
+msgstr "ショーケースを保存しました。"
+
+msgid "Could not load the showcase."
+msgstr "ショーケースを読み込めませんでした。"
+
+msgid "ELIGIBLE"
+msgstr "出演資格あり"
+
+msgid "CAN STILL QUALIFY"
+msgstr "まだ資格を得られます"
+
+msgid "CANNOT QUALIFY"
+msgstr "資格を得られません"
+
+msgid "eligible"
+msgstr "資格あり"
+
+msgid "can still qualify"
+msgstr "まだ得られる"
+
+msgid "cannot qualify"
+msgstr "得られない"
+
+msgid "set by staff"
+msgstr "スタッフが設定"
+
+msgid "Make eligible"
+msgstr "資格を与える"
+
+msgid "Remove override"
+msgstr "手動設定を解除"
+
+msgid "Make this student eligible?"
+msgstr "この生徒に出演資格を与えますか?"
+
+msgid "MY SHOWCASES"
+msgstr "マイ・ショーケース"
+
+msgid "Staff made you eligible for this showcase."
+msgstr "スタッフがあなたをこのショーケースの参加対象にしました。"
+
+msgid "You are eligible for this showcase."
+msgstr "このショーケースに参加できます。"
+
+msgid "You can no longer reach the requirement for this unit."
+msgstr "このユニットの参加条件には、もう届きません。"
+
+#, python-brace-format
+msgid "Attend {n} more sessions to be eligible."
+msgstr "参加対象になるには、あと{n}回出席してください。"
+
+#, python-brace-format
+msgid "{attended} of {required} sessions attended"
+msgstr "{required}回中{attended}回出席"
+
+#, python-brace-format
+msgid "Longest streak: {n} in a row"
+msgstr "最長の連続出席：{n}回"
+
+msgid "Sign up for the showcase"
+msgstr "ショーケースに申し込む"
+
+msgid "YOU ARE SIGNED UP"
+msgstr "申し込み済み"
+
+msgid "Withdraw"
+msgstr "取り消す"
+
+msgid "Withdraw from this showcase?"
+msgstr "このショーケースの申し込みを取り消しますか？"
+
+#, python-brace-format
+msgid "You are eligible for the {unit} showcase. Sign up below."
+msgstr "{unit}のショーケースに参加できます。下から申し込んでください。"
+
+msgid "My showcases"
+msgstr "マイ・ショーケース"
+
+msgid "No showcases yet"
+msgstr "ショーケースはまだありません"
+
+msgid "Nothing to sign up for right now."
+msgstr "今、申し込めるものはありません。"
+
+msgid "Showcases checked"
+msgstr "ショーケースを確認しました"
+
+msgid "Showcases · Improvazilla"
+msgstr "ショーケース · Improvazilla"
+
+msgid "SHOWCASES"
+msgstr "ショーケース"
+
+msgid "Group the sessions of each class into units. Students who attend enough sessions of a unit can sign up for its showcase."
+msgstr "各クラスのセッションをユニットにまとめます。ユニットで十分な回数出席した生徒は、そのショーケースに申し込めます。"
+
+msgid "You can look but not change anything here."
+msgstr "ここでは見るだけで、変更はできません。"
+
+msgid "No active classes yet."
+msgstr "有効なクラスはまだありません。"
+
+msgid "Upcoming"
+msgstr "これから"
+
+msgid "In progress"
+msgstr "進行中"
+
+msgid "Finished"
+msgstr "終了"
+
+msgid "Showcases on"
+msgstr "ショーケースあり"
+
+msgid "Showcases off"
+msgstr "ショーケースなし"
+
+msgid "Showcases are off for this class."
+msgstr "このクラスではショーケースを行いません。"
+
+msgid "No units yet."
+msgstr "ユニットはまだありません。"
+
+msgid "Manage units"
+msgstr "ユニットを管理"
+
+msgid "Enable showcases"
+msgstr "ショーケースを有効にする"
+
+msgid "Showcases attended"
+msgstr "出席したショーケース"
+
+msgid "Signed up for upcoming"
+msgstr "申し込み済み（これから）"
+
+msgid "Showcase points"
+msgstr "ショーケースポイント"
+
+msgid "Past showcases"
+msgstr "これまでのショーケース"
+
+msgid "Showcases so far"
+msgstr "ここまでのショーケース"
+
+msgid "What do you want to do with showcases?"
+msgstr "ショーケースで何をしますか？"
+
+msgid "Pick one below."
+msgstr "下から選んでください。"
+
+msgid "No classes here yet."
+msgstr "ここにはまだクラスがありません。"
+
+msgid "Units"
+msgstr "ユニット"
+
+msgid "All clear."
+msgstr "問題ありません。"
+
+msgid "Unit added"
+msgstr "ユニットを追加しました"
+
+msgid "Students can now work towards its showcase."
+msgstr "生徒はこのショーケースを目指せます。"
+
+msgid "Name the unit"
+msgstr "ユニットの名前"
+
+msgid "First day of the unit"
+msgstr "ユニットの初日"
+
+msgid "Last day of the unit"
+msgstr "ユニットの最終日"
+
+msgid "How many sessions to attend?"
+msgstr "何回出席が必要ですか？"
+
+msgid "A fixed number of sessions"
+msgstr "決まった回数"
+
+msgid "If you choose a fixed number, type it here."
+msgstr "決まった回数を選んだ場合は、ここに入力してください。"
+
+msgid "Which unit?"
+msgstr "どのユニットですか？"
+
+msgid "Showcase saved"
+msgstr "ショーケースを保存しました"
+
+msgid "Date, venue and notes are saved."
+msgstr "日付、会場、メモを保存しました。"
+
+msgid "Showcase date (optional)"
+msgstr "ショーケースの日付（任意）"
+
+msgid "Sign-ups updated"
+msgstr "申し込み設定を更新しました"
+
+msgid "Open for sign-ups"
+msgstr "申し込み受付中"
+
+msgid "Closed"
+msgstr "受付終了"
+
+msgid "Look at showcases"
+msgstr "ショーケースを見る"
+
+msgid "Add a unit"
+msgstr "ユニットを追加"
+
+msgid "Set showcase date and venue"
+msgstr "ショーケースの日付と会場を設定"
+
+msgid "Open or close sign-ups"
+msgstr "申し込みの受付を開始・終了"
+
+msgid "ND mode (neurodivergent-friendly)"
+msgstr "NDモード（ニューロダイバージェント向け）"
+
+msgid "ND stands for neurodivergent. This mode makes the app calmer and simpler: one task at a time in step-by-step flows, fewer things on screen, and a small reward when you finish something."
+msgstr "NDは「ニューロダイバージェント（神経多様性）」の略です。このモードでは、アプリがより落ち着いてシンプルになります。ステップごとに1つずつ作業し、画面の表示も少なく、終えると小さなごほうびが出ます。"
+
+msgid "Click to turn it on or off at any time. Your data is the same either way."
+msgstr "クリックでいつでもオン・オフを切り替えられます。データはどちらでも同じです。"
+
+msgid "70 percent of the sessions"
+msgstr "セッションの70パーセント"
+

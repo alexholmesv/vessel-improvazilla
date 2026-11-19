@@ -1,0 +1,106 @@
+{# Student showcase cards on the Profile page — Phase 16.9 (2026-11-19). Data: GET /api/my/showcases (404 when the
+   showcases module is off: the section then stays hidden). Sign up / withdraw: POST /api/showcase-units/<id>/signup|withdraw.
+   Everything dynamic is set with textContent. Styles: static/css/showcases.css (tokens only). #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/showcases.css') }}">
+<div id="sc-banner" class="im-sc-banner" role="status" hidden></div>
+<section id="sc-section" style="margin-bottom:24px;" hidden>
+  <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('MY SHOWCASES') }}</h2>
+  <div id="sc-strip" class="im-sc-strip"></div>
+  <div id="sc-cards" class="im-sc-cards"></div>
+  <div id="sc-past" hidden>
+    <h3 class="im-sc-card-title" style="margin-top:20px;">{{ _('Past showcases') }}</h3>
+    <ul id="sc-past-list" class="im-sc-past"></ul>
+  </div>
+  <p id="sc-error" class="im-showcase-error" role="alert" hidden></p>
+</section>
+<script>
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  function node(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fill(template, values) { return Object.keys(values).reduce(function (t, k) { return t.replace('{' + k + '}', values[k]); }, template); }
+  async function api(url, body) {
+    try {
+      const res = await fetch(url, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json().catch(function () { return {}; });
+      return { ok: res.ok && data.ok, status: res.status, data: data };
+    } catch (e) { return { ok: false, status: 0, data: { error: imT('Lost the signal. Try again in a moment.') } }; }
+  }
+
+  function statusText(card) {
+    const p = card.progress;
+    if (card.status === 'eligible') return card.overridden ? imT('Staff made you eligible for this showcase.') : imT('You are eligible for this showcase.');
+    if (card.status === 'cannot_qualify') return imT('You can no longer reach the requirement for this unit.');
+    return fill(imT('Attend {n} more sessions to be eligible.'), { n: p.to_go });
+  }
+
+  function buildCard(card, reload) {
+    const p = card.progress, box = node('article', 'im-sc-card is-' + card.status);
+    box.appendChild(node('h3', 'im-sc-card-title', card.unit.name + ' · ' + card.class_name));
+    const bar = node('div', 'im-sc-bar'); bar.setAttribute('role', 'img');
+    const pct = p.required ? Math.min(100, Math.round(p.attended / p.required * 100)) : 0;
+    const fillBar = node('i'); fillBar.style.width = pct + '%'; bar.appendChild(fillBar);
+    bar.setAttribute('aria-label', fill(imT('{attended} of {required} sessions attended'), { attended: p.attended, required: p.required }));
+    box.appendChild(bar);
+    box.appendChild(node('p', 'im-sc-main', fill(imT('{attended} of {required} sessions attended'), { attended: p.attended, required: p.required })));
+    box.appendChild(node('p', 'im-sc-sub', statusText(card)));
+    if (p.streak > 0) box.appendChild(node('p', 'im-sc-sub', fill(imT('Longest streak: {n} in a row'), { n: p.streak })));
+    const when = card.showcase.show_date || imT('Date to be announced');
+    box.appendChild(node('p', 'im-sc-sub', when + (card.showcase.venue ? ' · ' + card.showcase.venue : '')));
+    if (card.showcase.notes) box.appendChild(node('p', 'im-sc-sub', card.showcase.notes));
+    const actions = node('div', 'im-sc-actions');
+    if (card.can_sign_up) {
+      const b = node('button', 'im-btn-primary', imT('Sign up for the showcase')); b.type = 'button';
+      b.addEventListener('click', function () { act(b, '/api/showcase-units/' + card.unit.id + '/signup', reload); });
+      actions.appendChild(b);
+    } else if (card.signed_up) {
+      actions.appendChild(node('span', 'im-badge im-badge-teal', imT('YOU ARE SIGNED UP')));
+      if (card.showcase.signups_closed) actions.appendChild(node('span', 'im-sc-sub', imT('Sign-ups are closed.')));
+      else {
+        const w = node('button', 'im-btn-outline', imT('Withdraw')); w.type = 'button';
+        w.addEventListener('click', async function () {
+          const sure = await imConfirm({ title: imT('Withdraw from this showcase?'), message: card.unit.name, okLabel: imT('Withdraw'), cancelLabel: imT('Never mind'), danger: true });
+          if (sure) act(w, '/api/showcase-units/' + card.unit.id + '/withdraw', reload);
+        });
+        actions.appendChild(w);
+      }
+    } else if (card.status === 'eligible' && card.showcase.signups_closed) {
+      actions.appendChild(node('span', 'im-sc-sub', imT('Sign-ups are closed.')));
+    }
+    if (actions.childNodes.length) box.appendChild(actions);
+    return box;
+  }
+
+  async function act(button, url, reload) {
+    button.disabled = true;
+    const result = await api(url, {});
+    if (!result.ok) { const e = $('sc-error'); e.textContent = result.data.error || imT('Action failed.'); e.hidden = false; button.disabled = false; return; }
+    reload();
+  }
+
+  async function load() {
+    const result = await api('/api/my/showcases');
+    if (!result.ok || !result.data.enabled) { $('sc-section').hidden = true; $('sc-banner').hidden = true; return; }  // module off, no record, or no showcase class
+    const data = result.data;
+    // A unit that has ended only matters while there is still something to do about its showcase.
+    const cards = data.cards.filter(function (c) { return c.phase !== 'past' || c.can_sign_up || c.signed_up; });
+    $('sc-error').hidden = true;
+    $('sc-section').hidden = false;
+    const strip = $('sc-strip');
+    strip.replaceChildren.apply(strip, [[data.summary.attended, imT('Showcases attended')], [data.summary.signed_up, imT('Signed up for upcoming')], [data.summary.points, imT('Showcase points')]].map(function (t) {
+      const tile = node('div', 'im-sc-tile'); tile.appendChild(node('span', 'im-sc-tile-n', String(t[0]))); tile.appendChild(node('span', 'im-sc-sub', t[1])); return tile;
+    }));
+    const cardsBox = $('sc-cards'); cardsBox.replaceChildren.apply(cardsBox, cards.map(function (c) { return buildCard(c, load); }));
+    if (!cards.length) cardsBox.appendChild(node('p', 'im-sc-sub', imT('No units yet.')));
+    $('sc-past').hidden = !data.past.length;
+    const pastList = $('sc-past-list');
+    pastList.replaceChildren.apply(pastList, data.past.map(function (p) { return node('li', 'im-sc-sub', p.unit_name + ' · ' + p.class_name + ' · ' + p.show_date + (p.venue ? ' · ' + p.venue : '')); }));
+    const open = cards.filter(function (c) { return c.can_sign_up; });
+    const banner = $('sc-banner');
+    banner.hidden = !open.length;
+    if (open.length) {
+      banner.textContent = fill(imT('You are eligible for the {unit} showcase. Sign up below.'), { unit: open.map(function (c) { return c.unit.name; }).join(', ') });
+    }
+  }
+  load();
+})();
+</script>

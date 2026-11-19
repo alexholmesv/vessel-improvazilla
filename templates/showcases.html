@@ -1,0 +1,25 @@
+{#
+  showcases.html — Improvazilla Showcases dashboard (Stage menu), Phase 16 (2026-11-19).
+  Route: vessel_engine/modules/showcases/routes_dashboard.py::showcases_page() (/showcases). Context: can_edit.
+  Data: GET /api/showcases/overview. One card per active class; "Manage units" moves the existing units editor
+  (partials/_showcase_units_editor.html) into the card, so adding units works exactly as in Edit Class.
+  Styles: static/css/showcases.css (tokens only). Text via _() here and imT() in static/js/showcases-page.js.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _('Showcases · Improvazilla') }}{% endblock %}
+{% block content %}
+{% if nd_mode %}
+{% include 'partials/_nd_showcases_home.html' %}
+{% else %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/showcases.css') }}">
+<div class="im-scd">
+  <h1 class="im-display im-scd-title">{{ _('SHOWCASES') }}</h1>
+  <p class="im-showcase-hint">{{ _('Group the sessions of each class into units. Students who attend enough sessions of a unit can sign up for its showcase.') }}{% if not can_edit %} {{ _('You can look but not change anything here.') }}{% endif %}</p>
+  <div id="scd-list" class="im-scd-list" data-can-edit="{{ 'true' if can_edit else 'false' }}"></div>
+  <p id="scd-empty" class="im-showcase-hint" hidden>{{ _('No active classes yet.') }}</p>
+  <p id="scd-error" class="im-showcase-error" role="alert" hidden></p>
+</div>
+{% if can_edit %}{% include 'partials/_showcase_units_editor.html' %}{% endif %}
+<script src="{{ url_for('static', filename='js/showcases-page.js') }}" defer></script>
+{% endif %}
+{% endblock %}

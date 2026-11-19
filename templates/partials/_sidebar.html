@@ -44,6 +44,11 @@
     <a href="/classes" class="nav-item {% if request.path == '/classes' %}active{% endif %}">
       {{ _('Classes & Cohorts') }}
     </a>
+    {% if (feature_enabled is defined) and feature_enabled(g.tenant, 'showcases') %}
+    <a href="/showcases" class="nav-item {% if request.path == '/showcases' %}active{% endif %}">
+      {{ _('Showcases') }}
+    </a>
+    {% endif %}
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'shows') %}
     <a href="/backstage/shows" class="nav-item {% if request.path == '/backstage/shows' %}active{% endif %}">
       {{ _('Shows & Bookings') }}
@@ -63,6 +68,11 @@
     <a href="/attendance" class="nav-item {% if request.path == '/attendance' %}active{% endif %}">
       {{ _('Attendance') }}
     </a>
+    {% if (feature_enabled is defined) and feature_enabled(g.tenant, 'showcases') and not (view_as_sm | default(true)) %}
+    <a href="/showcases" class="nav-item {% if request.path == '/showcases' %}active{% endif %}">
+      {{ _('Showcases') }}
+    </a>
+    {% endif %}
     {% if (feature_enabled is not defined) or feature_enabled(g.tenant, 'class_tracker') %}
     <a href="/backstage/class-reports" class="nav-item {% if request.path == '/backstage/class-reports' %}active{% endif %}">
       {{ _('Class Reports') }}

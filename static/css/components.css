@@ -626,3 +626,26 @@ button, [role="button"], .im-btn-primary, .im-btn-outline { min-height: 32px; }
 .im-pay.is-small { font-size: 12px; padding: 4px 10px; opacity: .85; }
 
 .im-pay.im-fp[aria-pressed="true"] { background: var(--im-ink-900); color: var(--im-surface-100); }
+
+
+/* Tooltip (ND switch, 2026-11-19): shows on hover and on keyboard focus, stays while hovered, Escape dismisses it. */
+.im-tipwrap { position: relative; display: inline-block; }
+.im-tip { position: absolute; top: calc(100% + var(--im-sp-2)); left: 0; z-index: 60; width: 280px; max-width: 80vw;
+  display: none; flex-direction: column; gap: var(--im-sp-2); padding: var(--im-sp-3);
+  background: var(--im-ink-900); color: var(--im-surface-100); border: var(--im-bd); border-radius: var(--im-r-sm);
+  font-family: var(--im-f-sans); font-size: 13px; line-height: 1.4; letter-spacing: normal; text-transform: none; text-align: left; box-shadow: var(--im-ambient); }
+.im-tipwrap--end .im-tip { left: auto; right: 0; }
+.im-tip-title { font-family: var(--im-f-display); font-size: 14px; }
+.im-tipwrap:hover .im-tip, .im-tipwrap:focus-within .im-tip { display: flex; }
+.im-tipwrap.is-dismissed .im-tip { display: none; }
+
+/* ── Phones (2026-11-19) ──
+   WHY: Reports forces three stat columns inline and Meetup Aliases is a four-column table; on a 375px phone the
+   stat labels spilled out of their cards and the table ran past the screen edge (found by the ND overflow audit). */
+.im-statcard .im-stat-label { overflow-wrap: anywhere; white-space: normal; }
+@media (max-width: 600px) {
+  .im-statgrid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
+  .im-table { display: block; max-width: 100%; overflow-x: auto; }
+  .im-table td, .im-table th { overflow-wrap: anywhere; }
+  .im-table .im-btn-outline, .im-table .im-btn-primary, .im-table .im-btn-danger { white-space: normal; }
+}

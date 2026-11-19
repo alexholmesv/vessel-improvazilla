@@ -55,13 +55,15 @@
      BigYes's per-section inline treatment. Alex: "The ND flow has to be
      exactly as it is in BigYes, it's not just a substitution for modals." ═══ -->
 <div id="im-nd-chrome-controls">
+  <span class="im-tipwrap im-tipwrap--end">
   <button type="button" id="im-nd-mode-switch-floating" role="switch"
-          aria-checked="true" aria-label="{{ _('ND Mode') }}"
-          title="{{ _('A calmer stage — flip it off to go back to the full dashboard.') }}"
+          aria-checked="true" aria-label="{{ _('ND Mode') }}" aria-describedby="nd-tip-floating"
           onclick="imToggleNdMode()">
     <span class="im-nd-dot" aria-hidden="true"></span>
     <span>{{ _('ND Mode: On') }}</span>
   </button>
+  {% with tip_id='nd-tip-floating' %}{% include 'partials/_nd_tip.html' %}{% endwith %}
+  </span>
   <button type="button" id="im-nd-menu-btn" aria-haspopup="true" aria-expanded="false"
           aria-label="{{ _('More options') }}" title="{{ _('More options') }}" onclick="imNdToggleExtraMenu()">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -224,10 +226,12 @@
              nowhere in Improvazilla's templates until now) then reloads so every
              server-rendered nd_mode branch (nd-wizard.js/nd-celebrate.js includes,
              type-ramp overrides) picks up the new value, not just the CSS attr. -->
+        <span class="im-tipwrap">
         <button type="button"
                 id="nd-toggle-btn"
                 role="switch"
                 aria-label="{{ _('ND mode') }}"
+                aria-describedby="nd-tip-header"
                 aria-checked="{{ 'true' if nd_mode else 'false' }}"
                 onclick="imToggleNdMode()"
                 class="flex items-center gap-2 px-2 py-1 focus:outline-none"
@@ -247,6 +251,8 @@
           </span>
           <span id="nd-toggle-label">ND {{ 'On' if nd_mode else 'Off' }}</span>
         </button>
+        {% with tip_id='nd-tip-header' %}{% include 'partials/_nd_tip.html' %}{% endwith %}
+        </span>
 
         <!-- Profile Avatar Dropdown -->
         <div class="relative">
@@ -710,6 +716,13 @@ function saveMyConfigPassword() {
   .catch(() => { st.textContent = imT('Lost the signal. Try again in a moment.'); st.style.color = 'var(--im-red-600)'; });
 }
 
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.im-tipwrap').forEach(function (w) { w.classList.add('is-dismissed'); });
+});
+document.addEventListener('mouseout', function (e) {
+  if (e.target.closest && e.target.closest('.im-tipwrap')) e.target.closest('.im-tipwrap').classList.remove('is-dismissed');
+});
 function imToggleNdMode() {
   const nowOn = document.documentElement.getAttribute('data-mode') === 'nd';
   const nextMode = nowOn ? 'standard' : 'nd';

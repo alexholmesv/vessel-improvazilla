@@ -1,5 +1,6 @@
 {# Class summary slide-over. Open with imClassSummary(classId, 'YYYY-MM-DD'). Used by the Teaching
    Dashboard calendar and the Classes & Cohorts page. Data: GET /api/class/<id>/summary. #}
+{% include 'partials/_showcase_badges.html' %}
 <div id="modal-class-summary" class="im-slideover hidden">
   <div class="im-slideover-overlay" onclick="closeModal('modal-class-summary')"></div>
   <div class="im-slideover-inner">
@@ -73,6 +74,7 @@ async function imClassSummary(classId, day) {
     }
     if (s.url) { const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = imT(' View on Meetup'); box.appendChild(a); }
   }
+  if (window.imShowcaseHeader) imShowcaseHeader(box, data.showcase);
   window.imPayData = null; window.imPayCtx = { classId, day };
   if (day) {
     try {
@@ -119,6 +121,7 @@ async function imClassSummary(classId, day) {
       r.appendChild(ctrl);
     }
     list.appendChild(r);
+    if (window.imShowcaseBadge && a.client_id) imShowcaseBadge(list, r, data.showcase, a.client_id, a.name, () => imClassSummary(classId, day));
     const gst = window.imPayData && window.imPayData.guests_by_client && window.imPayData.guests_by_client[a.client_id];
     if (gst && gst.seats > 0 && a.client_id) list.appendChild(imGuestRow(classId, day, a, gst));
   });
