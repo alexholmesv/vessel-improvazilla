@@ -360,6 +360,8 @@
           <input type="number" id="edit-class-min" min="1" class="im-input">
         </div>
 
+        {% if feature_enabled is defined and feature_enabled(g.tenant, 'showcases') %}{% include 'partials/_showcase_units_editor.html' %}{% endif %}
+
         <div style="margin-top:22px;padding-top:16px;border-top:var(--im-bd);display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" id="edit-class-toggle" onclick="toggleClassActive()" class="im-btn-outline" style="flex:1;">{{ _('Deactivate class') }}</button>
           <button type="button" onclick="removeClass()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">{{ _('Scrap class') }}</button>
@@ -441,6 +443,7 @@
       document.getElementById('edit-class-toggle').textContent = c.is_active ? 'Deactivate class' : 'Reactivate class';
       document.getElementById('edit-class-toggle').dataset.active = c.is_active ? '1' : '0';
       document.getElementById('edit-class-status').classList.add('hidden');
+      if (typeof showcaseEditorLoad === 'function') showcaseEditorLoad(classId);
       openModal('modal-edit-class');
     }
 

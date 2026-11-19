@@ -1,0 +1,42 @@
+/* showcases.css — Improvazilla
+   Showcase units editor inside the Edit Class slide-over (Phase 16.7a, 2026-11-19).
+   Tokens only (tokens.css): no hardcoded colours, so a theme swap or the dark theme carries through. */
+
+.im-showcase { margin-top: var(--im-sp-5); padding-top: var(--im-sp-4); border-top: var(--im-bd); }
+.im-showcase [hidden] { display: none !important; }
+
+.im-showcase-title {
+  margin: 0 0 var(--im-sp-2); font-family: var(--im-f-display);
+  font-size: var(--im-t-h3); color: var(--im-ink-900);
+}
+.im-showcase-hint { margin: 0 0 var(--im-sp-3); font-size: var(--im-t-caption); color: var(--im-ink-700); }
+
+/* The on/off switch: a native checkbox (keyboard + screen reader friendly) with a large hit area. */
+.im-showcase-switch {
+  display: flex; align-items: center; gap: var(--im-sp-3); min-height: 44px; margin-bottom: var(--im-sp-3);
+  font-size: var(--im-t-body); font-weight: 600; color: var(--im-ink-900); cursor: pointer;
+}
+.im-showcase-switch input { width: 22px; height: 22px; accent-color: var(--im-red-600); }
+
+.im-showcase-unit {
+  background: var(--im-surface-200); border: var(--im-bd-soft); border-radius: var(--im-r-sm);
+  padding: var(--im-sp-4); margin-bottom: var(--im-sp-3);
+}
+.im-showcase-unit.is-unsaved { border: var(--im-bd-dash); }
+
+.im-showcase-field { display: block; margin-bottom: var(--im-sp-3); }
+.im-showcase-field .im-input, .im-showcase-field .im-select {
+  margin-bottom: 0; background: var(--im-surface-100); color: var(--im-ink-900);
+}
+.im-showcase-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--im-sp-3); }
+
+.im-showcase-line { margin: 0 0 var(--im-sp-2); font-size: var(--im-t-body); font-weight: 600; color: var(--im-ink-900); }
+.im-showcase-warn {
+  margin: 0 0 var(--im-sp-2); padding: var(--im-sp-2) var(--im-sp-3); border-radius: var(--im-r-sm);
+  background: var(--im-warning-bg); color: var(--im-warning-text); font-size: var(--im-t-caption); font-weight: 600;
+}
+.im-showcase-error { margin: 0 0 var(--im-sp-2); color: var(--im-red-600); font-size: var(--im-t-caption); font-weight: 600; }
+.im-showcase-actions { display: flex; gap: var(--im-sp-3); justify-content: flex-end; flex-wrap: wrap; }
+.im-showcase-add { width: 100%; }
+
+@media (max-width: 480px) { .im-showcase-row { grid-template-columns: 1fr; } }

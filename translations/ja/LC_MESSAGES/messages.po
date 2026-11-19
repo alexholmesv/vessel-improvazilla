@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-12 03:43+0000\n"
+"POT-Creation-Date: 2026-11-19 19:07+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -159,6 +159,9 @@ msgstr "ショーを追加"
 
 msgid "Add a subject and a message first."
 msgstr "先に件名とメッセージを入力してください。"
+
+msgid "Add showcase unit"
+msgstr "ショーケースユニットを追加"
 
 msgid "All"
 msgstr "すべて"
@@ -496,6 +499,9 @@ msgstr "このクラスを呼び出せませんでした。"
 msgid "Couldn’t pull up this class. Check the connection, or restart the server."
 msgstr "このクラスを呼び出せませんでした。接続を確認するか、サーバーを再起動してください。"
 
+msgid "Counted as"
+msgstr "数え方"
+
 msgid "Counted as takings:"
 msgstr "売上として計上:"
 
@@ -646,6 +652,9 @@ msgstr "メール"
 msgid "Emotion"
 msgstr "感情"
 
+msgid "Ends"
+msgstr "終了日"
+
 msgid "Enrolled"
 msgstr "登録数"
 
@@ -774,6 +783,9 @@ msgstr "天才になってきてください。"
 
 msgid "Gross"
 msgstr "総額"
+
+msgid "Group the sessions into units by date. A student must attend enough sessions of a unit to be eligible for its showcase. Each unit has its own Save button."
+msgstr "セッションを日付でユニットにまとめます。生徒がショーケースに出るには、そのユニットで十分な回数のセッションに出席する必要があります。各ユニットには専用の保存ボタンがあります。"
 
 msgid "HERE"
 msgstr "出席"
@@ -1117,6 +1129,10 @@ msgstr "予約なし"
 msgid "Name"
 msgstr "名前"
 
+#, python-brace-format
+msgid "Needs {required} of {total} sessions"
+msgstr "{total}回中{required}回の出席が必要です"
+
 msgid "Net"
 msgstr "純額"
 
@@ -1171,9 +1187,6 @@ msgstr "コールシートにクラスはまだありません。"
 msgid "No classes this week."
 msgstr "今週のクラスはありません。"
 
-msgid "Not yet — attendance opens on the day"
-msgstr "まだです。出欠は当日から入力できます"
-
 msgid "No classes with students yet."
 msgstr "生徒のいるクラスがまだありません。"
 
@@ -1203,6 +1216,9 @@ msgstr "支払いも出席もまだありません。レジは静かです。"
 
 msgid "No session notes yet."
 msgstr "セッションノートはまだありません。"
+
+msgid "No sessions in these dates yet."
+msgstr "この期間にはまだセッションがありません。"
 
 msgid "No sessions yet for this class."
 msgstr "このクラスにはまだセッションがありません。"
@@ -1251,6 +1267,9 @@ msgstr "未紐づけ"
 
 msgid "Not linked to a Meetup name."
 msgstr "Meetupの名前には紐づいていません。"
+
+msgid "Not yet — attendance opens on the day"
+msgstr "まだです。出欠は当日から入力できます"
 
 msgid "Note"
 msgstr "メモ"
@@ -1423,6 +1442,9 @@ msgstr "記録済みの支払い:"
 msgid "People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync."
 msgstr "Meetupにはニックネームで申し込む人がいます。パフォーマーごとにMeetupでの名前を紐づけ、間違いなら解除してください。紐づけた名前は同期のたびに自動で照合されます。"
 
+msgid "Percent of sessions"
+msgstr "セッションの割合(%)"
+
 msgid "Performance"
 msgstr "パフォーマンス"
 
@@ -1542,6 +1564,12 @@ msgstr "外す"
 
 msgid "Remove from class?"
 msgstr "クラスから外しますか?"
+
+msgid "Remove this showcase unit?"
+msgstr "このショーケースユニットを削除しますか?"
+
+msgid "Remove unit"
+msgstr "ユニットを削除"
 
 msgid "Reports"
 msgstr "レポート"
@@ -1678,6 +1706,9 @@ msgstr "お題を保存"
 msgid "Save Show"
 msgstr "ショーを保存"
 
+msgid "Save unit"
+msgstr "ユニットを保存"
+
 msgid "Saved to the Scene Library."
 msgstr "シーンライブラリに保存しました。"
 
@@ -1783,6 +1814,12 @@ msgstr "ヘッダーを表示"
 msgid "Show sidebar"
 msgstr "サイドバーを表示"
 
+msgid "Showcase"
+msgstr "ショーケース"
+
+msgid "Showcases"
+msgstr "ショーケース"
+
 msgid "Shows & Bookings"
 msgstr "ショー&予約"
 
@@ -1807,6 +1844,9 @@ msgstr "ステージ"
 msgid "Stage Manager"
 msgstr "ステージマネージャー"
 
+msgid "Stage View"
+msgstr "ステージビュー"
+
 msgid "Stage manager"
 msgstr "ステージマネージャー"
 
@@ -1822,6 +1862,9 @@ msgstr "最初からやり直しますか?"
 msgid "Starter prompts"
 msgstr "スターターお題"
 
+msgid "Starts"
+msgstr "開始日"
+
 msgid "Status"
 msgstr "状態"
 
@@ -1830,6 +1873,9 @@ msgstr "生徒"
 
 msgid "Student notes"
 msgstr "生徒ノート"
+
+msgid "Students must attend"
+msgstr "必要な出席"
 
 msgid "Subject"
 msgstr "件名"
@@ -1918,6 +1964,9 @@ msgstr "保存できませんでした。"
 msgid "That didn’t land"
 msgstr "届きませんでした"
 
+msgid "That is more than the unit has, so nobody could qualify yet."
+msgstr "ユニットのセッション数を超えているため、今は誰も条件を満たせません。"
+
 msgid "That is the picture"
 msgstr "以上が現状です"
 
@@ -1977,6 +2026,9 @@ msgstr "30秒、乗り切りました。"
 
 msgid "This class has no fee set. Mark it free or set a fee on the class."
 msgstr "このクラスには料金が設定されていません。無料にするか、クラスに料金を設定してください。"
+
+msgid "This class has showcases"
+msgstr "このクラスにはショーケースがあります"
 
 msgid "This removes the payment from the ledger. It cannot be undone."
 msgstr "この入金は台帳から消えます。取り消せません。"
@@ -2047,8 +2099,14 @@ msgstr "予定"
 msgid "UPDATE PASSWORD"
 msgstr "パスワードを更新"
 
+msgid "Unit name"
+msgstr "ユニット名"
+
 msgid "Unlink from Meetup?"
 msgstr "Meetupとの紐づけを解除しますか?"
+
+msgid "Unsaved changes. Save the unit to see the session count."
+msgstr "未保存の変更があります。保存するとセッション数が表示されます。"
 
 msgid "Update Password"
 msgstr "パスワードを更新"
@@ -2407,6 +2465,9 @@ msgstr "件記録。出席簿はあなたに借りができました。"
 msgid "not matched, link on Meetup Aliases"
 msgstr "未照合。Meetupエイリアスで紐づけてください"
 
+msgid "number of sessions"
+msgstr "セッション数"
+
 msgid "owes"
 msgstr "未払い"
 
@@ -2535,7 +2596,4 @@ msgstr "‹ 週"
 
 msgid "← PREV"
 msgstr "← 前へ"
-
-msgid "Stage View"
-msgstr "ステージビュー"
 

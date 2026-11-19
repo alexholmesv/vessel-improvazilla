@@ -158,6 +158,9 @@ msgstr ""
 msgid "Add a subject and a message first."
 msgstr ""
 
+msgid "Add showcase unit"
+msgstr ""
+
 msgid "All"
 msgstr ""
 
@@ -494,6 +497,9 @@ msgstr ""
 msgid "Couldn’t pull up this class. Check the connection, or restart the server."
 msgstr ""
 
+msgid "Counted as"
+msgstr ""
+
 msgid "Counted as takings:"
 msgstr ""
 
@@ -644,6 +650,9 @@ msgstr ""
 msgid "Emotion"
 msgstr ""
 
+msgid "Ends"
+msgstr ""
+
 msgid "Enrolled"
 msgstr ""
 
@@ -771,6 +780,9 @@ msgid "Go be a genius."
 msgstr ""
 
 msgid "Gross"
+msgstr ""
+
+msgid "Group the sessions into units by date. A student must attend enough sessions of a unit to be eligible for its showcase. Each unit has its own Save button."
 msgstr ""
 
 msgid "HERE"
@@ -1115,6 +1127,10 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+#, python-brace-format
+msgid "Needs {required} of {total} sessions"
+msgstr ""
+
 msgid "Net"
 msgstr ""
 
@@ -1169,9 +1185,6 @@ msgstr ""
 msgid "No classes this week."
 msgstr ""
 
-msgid "Not yet — attendance opens on the day"
-msgstr ""
-
 msgid "No classes with students yet."
 msgstr ""
 
@@ -1200,6 +1213,9 @@ msgid "No payments or attendance yet. The till is quiet."
 msgstr ""
 
 msgid "No session notes yet."
+msgstr ""
+
+msgid "No sessions in these dates yet."
 msgstr ""
 
 msgid "No sessions yet for this class."
@@ -1248,6 +1264,9 @@ msgid "Not linked"
 msgstr ""
 
 msgid "Not linked to a Meetup name."
+msgstr ""
+
+msgid "Not yet — attendance opens on the day"
 msgstr ""
 
 msgid "Note"
@@ -1421,6 +1440,9 @@ msgstr ""
 msgid "People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync."
 msgstr ""
 
+msgid "Percent of sessions"
+msgstr ""
+
 msgid "Performance"
 msgstr ""
 
@@ -1539,6 +1561,12 @@ msgid "Remove"
 msgstr ""
 
 msgid "Remove from class?"
+msgstr ""
+
+msgid "Remove this showcase unit?"
+msgstr ""
+
+msgid "Remove unit"
 msgstr ""
 
 msgid "Reports"
@@ -1676,6 +1704,9 @@ msgstr ""
 msgid "Save Show"
 msgstr ""
 
+msgid "Save unit"
+msgstr ""
+
 msgid "Saved to the Scene Library."
 msgstr ""
 
@@ -1781,6 +1812,12 @@ msgstr ""
 msgid "Show sidebar"
 msgstr ""
 
+msgid "Showcase"
+msgstr ""
+
+msgid "Showcases"
+msgstr ""
+
 msgid "Shows & Bookings"
 msgstr ""
 
@@ -1805,6 +1842,9 @@ msgstr ""
 msgid "Stage Manager"
 msgstr ""
 
+msgid "Stage View"
+msgstr ""
+
 msgid "Stage manager"
 msgstr ""
 
@@ -1820,6 +1860,9 @@ msgstr ""
 msgid "Starter prompts"
 msgstr ""
 
+msgid "Starts"
+msgstr ""
+
 msgid "Status"
 msgstr ""
 
@@ -1827,6 +1870,9 @@ msgid "Student"
 msgstr ""
 
 msgid "Student notes"
+msgstr ""
+
+msgid "Students must attend"
 msgstr ""
 
 msgid "Subject"
@@ -1916,6 +1962,9 @@ msgstr ""
 msgid "That didn’t land"
 msgstr ""
 
+msgid "That is more than the unit has, so nobody could qualify yet."
+msgstr ""
+
 msgid "That is the picture"
 msgstr ""
 
@@ -1974,6 +2023,9 @@ msgid "Thirty seconds. You survived."
 msgstr ""
 
 msgid "This class has no fee set. Mark it free or set a fee on the class."
+msgstr ""
+
+msgid "This class has showcases"
 msgstr ""
 
 msgid "This removes the payment from the ledger. It cannot be undone."
@@ -2045,7 +2097,13 @@ msgstr ""
 msgid "UPDATE PASSWORD"
 msgstr ""
 
+msgid "Unit name"
+msgstr ""
+
 msgid "Unlink from Meetup?"
+msgstr ""
+
+msgid "Unsaved changes. Save the unit to see the session count."
 msgstr ""
 
 msgid "Update Password"
@@ -2405,6 +2463,9 @@ msgstr ""
 msgid "not matched, link on Meetup Aliases"
 msgstr ""
 
+msgid "number of sessions"
+msgstr ""
+
 msgid "owes"
 msgstr ""
 
@@ -2534,6 +2595,3 @@ msgstr ""
 msgid "← PREV"
 msgstr ""
 
-
-msgid "Stage View"
-msgstr ""

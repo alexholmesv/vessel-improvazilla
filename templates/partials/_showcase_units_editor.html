@@ -1,0 +1,191 @@
+{# Showcase units editor — Phase 16.7a (2026-11-19). Included inside the Edit Class slide-over of classes.html
+   when the `showcases` module is on. A class's sessions are grouped into units by date range; each unit has its
+   own attendance requirement (a percentage, or a number of sessions). Units save on their own, with their own
+   button, through /api/class/<id>/showcase-units and /api/showcase-units/<id>/update|delete.
+   Styles: static/css/showcases.css (tokens only). All text goes through _() or imT() (AI_LAWS Law 11). #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/showcases.css') }}">
+
+<section id="showcase-editor" class="im-showcase" hidden>
+  <h4 class="im-showcase-title">{{ _('Showcases') }}</h4>
+  <label class="im-showcase-switch">
+    <input type="checkbox" id="showcase-switch" role="switch">
+    <span>{{ _('This class has showcases') }}</span>
+  </label>
+  <div id="showcase-panel" hidden>
+    <p class="im-showcase-hint">{{ _('Group the sessions into units by date. A student must attend enough sessions of a unit to be eligible for its showcase. Each unit has its own Save button.') }}</p>
+    <div id="showcase-units"></div>
+    <button type="button" id="showcase-add" class="im-btn-outline im-showcase-add">{{ _('Add showcase unit') }}</button>
+  </div>
+  <p id="showcase-status" class="im-showcase-error" hidden></p>
+</section>
+
+<template id="showcase-unit-template">
+  <div class="im-showcase-unit">
+    <label class="im-showcase-field">
+      <span class="im-form-label">{{ _('Unit name') }}</span>
+      <input type="text" class="im-input" data-field="name" maxlength="80">
+    </label>
+    <div class="im-showcase-row">
+      <label class="im-showcase-field">
+        <span class="im-form-label">{{ _('Starts') }}</span>
+        <input type="date" class="im-input" data-field="start_date">
+      </label>
+      <label class="im-showcase-field">
+        <span class="im-form-label">{{ _('Ends') }}</span>
+        <input type="date" class="im-input" data-field="end_date">
+      </label>
+    </div>
+    <div class="im-showcase-row">
+      <label class="im-showcase-field">
+        <span class="im-form-label">{{ _('Students must attend') }}</span>
+        <input type="number" class="im-input" data-field="threshold_value" min="1" step="1">
+      </label>
+      <label class="im-showcase-field">
+        <span class="im-form-label">{{ _('Counted as') }}</span>
+        <select class="im-select" data-field="threshold_type">
+          <option value="percent">{{ _('Percent of sessions') }}</option>
+          <option value="sessions">{{ _('number of sessions') }}</option>
+        </select>
+      </label>
+    </div>
+    <p class="im-showcase-line" data-role="summary"></p>
+    <p class="im-showcase-warn" data-role="warning" hidden></p>
+    <p class="im-showcase-error" data-role="error" hidden></p>
+    <div class="im-showcase-actions">
+      <button type="button" class="im-btn-outline" data-action="remove">{{ _('Remove unit') }}</button>
+      <button type="button" class="im-btn-primary" data-action="save">{{ _('Save unit') }}</button>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function () {
+    const FIELDS = ['name', 'start_date', 'end_date', 'threshold_type', 'threshold_value'];
+    const DEFAULT_REQUIREMENT = { threshold_type: 'percent', threshold_value: 70 };
+    let currentClassId = null;
+
+    const el = (id) => document.getElementById(id);
+    const field = (row, name) => row.querySelector('[data-field="' + name + '"]');
+    const role = (row, name) => row.querySelector('[data-role="' + name + '"]');
+
+    function say(node, text) {
+      node.textContent = text || '';
+      node.hidden = !text;
+    }
+
+    async function request(url, method, body) {
+      try {
+        const res = await fetch(url, {
+          method: method, headers: { 'Content-Type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body),
+        });
+        const data = await res.json().catch(function () { return {}; });
+        return { ok: res.ok && data.ok, status: res.status, data: data };
+      } catch (e) {
+        return { ok: false, status: 0, data: { error: imT('Lost the signal. Try again in a moment.') } };
+      }
+    }
+
+    // ── One unit row ─────────────────────────────────────────────────────────
+    function summaryText(unit) {
+      if (!unit.total_sessions) return imT('No sessions in these dates yet.');
+      const text = imT('Needs {required} of {total} sessions');
+      return text.replace('{required}', unit.required_sessions).replace('{total}', unit.total_sessions);
+    }
+
+    function showSaved(row, unit) {
+      row.dataset.unitId = unit.id;
+      row.classList.remove('is-unsaved');
+      say(role(row, 'summary'), summaryText(unit));
+      say(role(row, 'warning'), unit.unreachable ? imT('That is more than the unit has, so nobody could qualify yet.') : '');
+      say(role(row, 'error'), '');
+    }
+
+    function markUnsaved(row) {
+      row.classList.add('is-unsaved');
+      say(role(row, 'summary'), imT('Unsaved changes. Save the unit to see the session count.'));
+      say(role(row, 'warning'), '');
+    }
+
+    function readRow(row) {
+      const body = {};
+      FIELDS.forEach(function (name) { body[name] = field(row, name).value; });
+      body.threshold_value = body.threshold_value === '' ? null : Number(body.threshold_value);
+      return body;
+    }
+
+    function buildRow(unit) {
+      const row = el('showcase-unit-template').content.firstElementChild.cloneNode(true);
+      FIELDS.forEach(function (name) { field(row, name).value = unit[name] === undefined || unit[name] === null ? '' : unit[name]; });
+      row.addEventListener('input', function () { markUnsaved(row); });
+      row.addEventListener('change', function () { markUnsaved(row); });
+      row.querySelector('[data-action="save"]').addEventListener('click', function () { saveRow(row); });
+      row.querySelector('[data-action="remove"]').addEventListener('click', function () { removeRow(row); });
+      if (unit.id) showSaved(row, unit); else markUnsaved(row);
+      return row;
+    }
+
+    async function saveRow(row) {
+      const button = row.querySelector('[data-action="save"]');
+      const unitId = row.dataset.unitId;
+      const url = unitId ? '/api/showcase-units/' + unitId + '/update' : '/api/class/' + currentClassId + '/showcase-units';
+      button.disabled = true;
+      const result = await request(url, 'POST', readRow(row));
+      button.disabled = false;
+      if (!result.ok) { say(role(row, 'error'), result.data.error || imT('Could not save changes.')); return; }
+      showSaved(row, result.data.unit);
+    }
+
+    async function removeRow(row) {
+      const unitId = row.dataset.unitId;
+      if (unitId) {
+        const confirmed = await imConfirm({
+          title: imT('Remove this showcase unit?'), message: field(row, 'name').value || '',
+          okLabel: imT('Remove'), danger: true,
+        });
+        if (!confirmed) return;
+        const result = await request('/api/showcase-units/' + unitId + '/delete', 'POST', {});
+        if (!result.ok) { say(role(row, 'error'), result.data.error || imT('Action failed.')); return; }
+      }
+      row.remove();
+    }
+
+    // ── Panel: switch and list ───────────────────────────────────────────────
+    function render(data) {
+      el('showcase-switch').checked = data.has_showcases;
+      el('showcase-panel').hidden = !data.has_showcases;
+      const list = el('showcase-units');
+      list.replaceChildren.apply(list, data.units.map(buildRow));
+      say(el('showcase-status'), '');
+      el('showcase-editor').hidden = false;
+    }
+
+    async function load(classId) {
+      currentClassId = classId;
+      el('showcase-editor').hidden = true;
+      const result = await request('/api/class/' + classId + '/showcases', 'GET');
+      if (classId !== currentClassId || !result.ok) return;  // another class opened meanwhile, or module off / not staff
+      render(result.data);
+    }
+
+    async function onSwitch(event) {
+      const wanted = event.target.checked;
+      const result = await request('/api/class/' + currentClassId + '/showcases/switch', 'POST', { enabled: wanted });
+      if (!result.ok) {
+        event.target.checked = !wanted;
+        say(el('showcase-status'), result.data.error || imT('Action failed.'));
+        return;
+      }
+      say(el('showcase-status'), '');
+      el('showcase-panel').hidden = !wanted;
+    }
+
+    function addDraft() {
+      el('showcase-units').appendChild(buildRow(Object.assign({ name: imT('Showcase') }, DEFAULT_REQUIREMENT)));
+    }
+
+    el('showcase-switch').addEventListener('change', onSwitch);
+    el('showcase-add').addEventListener('click', addDraft);
+    window.showcaseEditorLoad = load;
+  })();
+</script>
