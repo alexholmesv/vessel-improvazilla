@@ -5,6 +5,7 @@
       <p class="im-ndt-count" id="im-ndt-count" aria-live="polite"></p>
       <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">{{ _('What do you want to do today?') }}</div>
       <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">{{ _('Type it in, or pick one below.') }}</div>
+      <div id="im-ndt-showcase" hidden aria-live="polite" style="margin:-14px 0 24px;display:flex;flex-direction:column;gap:6px;"></div>
       <form id="im-ndt-form" style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
         <input id="im-ndt-search" class="im-input" type="search" autocomplete="off"
                placeholder="{{ _('Type what you want to do…') }}" aria-label="{{ _('Search actions') }}"
@@ -327,8 +328,24 @@
     });
     $('im-ndt-none').hidden = n > 0;
   }
+  // Home status: attended / needed per showcase unit, so nobody has to open the flow to see where they stand (2026-11-19).
+  const HOME_SHOWCASE_MAX = 3;
+  function renderShowcaseStatus(cards) {
+    const box = $('im-ndt-showcase'); box.textContent = '';
+    cards.slice(0, HOME_SHOWCASE_MAX).forEach(function (c) {
+      const p = c.progress;
+      const row = el('div', 'im-ndt-sub');
+      row.appendChild(el('strong', null, c.unit.name + ' · ' + c.class_name));
+      row.appendChild(el('div', null, imT('{attended} of {required} sessions attended').replace('{attended}', p.attended).replace('{required}', p.required)
+        + ' — ' + (c.status === 'eligible' ? imT('You are eligible for this showcase.')
+          : c.status === 'cannot_qualify' ? imT('You can no longer reach the requirement for this unit.')
+          : imT('Attend {n} more sessions to be eligible.').replace('{n}', p.to_go))));
+      box.appendChild(row);
+    });
+    box.hidden = !box.children.length;
+  }
   api('/api/my/showcases').then(function (r) {
-    if (r && r.ok && r.enabled) { ACTIONS.find(function (a) { return a.id === 'showcase'; }).off = false; filter(); }
+    if (r && r.ok && r.enabled) { ACTIONS.find(function (a) { return a.id === 'showcase'; }).off = false; filter(); renderShowcaseStatus(r.cards || []); }
   });
   $('im-ndt-search').addEventListener('input', filter);
   $('im-ndt-form').addEventListener('submit', function (e) {

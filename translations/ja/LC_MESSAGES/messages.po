@@ -1925,8 +1925,8 @@ msgstr "名前またはメール宛て(近日公開。下の一斉送信先を�
 msgid "TODAY"
 msgstr "今日"
 
-msgid "TOKYO COMEDY STORE PRESENTS"
-msgstr "TOKYO COMEDY STORE PRESENTS"
+msgid "STUDIO GOKKO PRESENTS"
+msgstr "STUDIO GOKKO PRESENTS"
 
 msgid "TOTAL CAPACITY"
 msgstr "総定員"
@@ -2582,8 +2582,8 @@ msgstr "あなた"
 msgid "you@example.com"
 msgstr "you@example.com"
 
-msgid "© 2026 Tokyo Comedy Store · IMPROVAZILLA"
-msgstr "© 2026 Tokyo Comedy Store · IMPROVAZILLA"
+msgid "© 2026 Studio Gokko · IMPROVAZILLA"
+msgstr "© 2026 Studio Gokko · IMPROVAZILLA"
 
 msgid "— make it something only you know. Minimum 6 characters."
 msgstr "— あなただけが知っているものに。6文字以上。"
