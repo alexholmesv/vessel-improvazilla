@@ -2465,7 +2465,7 @@ msgstr "件記録。出席簿はあなたに借りができました。"
 msgid "not matched, link on Meetup Aliases"
 msgstr "未照合。Meetupエイリアスで紐づけてください"
 
-msgid "number of sessions"
+msgid "Number of sessions"
 msgstr "セッション数"
 
 msgid "owes"
