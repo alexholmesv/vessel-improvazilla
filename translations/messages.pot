@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 04:53+0000\n"
+"POT-Creation-Date: 2026-11-20 07:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -242,9 +242,9 @@ msgstr ""
 
 #: instances/improvazilla/templates/admin.html:179
 #: instances/improvazilla/templates/base.html:212
-#: instances/improvazilla/templates/finances.html:44
-#: instances/improvazilla/templates/finances.html:60
-#: instances/improvazilla/templates/finances.html:74
+#: instances/improvazilla/templates/finances.html:75
+#: instances/improvazilla/templates/finances.html:91
+#: instances/improvazilla/templates/finances.html:105
 msgid "Student"
 msgstr ""
 
@@ -369,7 +369,7 @@ msgid "Tuesday Night Improv Jam"
 msgstr ""
 
 #: instances/improvazilla/templates/admin.html:407
-#: instances/improvazilla/templates/finances.html:94
+#: instances/improvazilla/templates/finances.html:125
 msgid "Date"
 msgstr ""
 
@@ -830,20 +830,20 @@ msgid "absent"
 msgstr ""
 
 #: instances/improvazilla/templates/class_reports.html:41
-#: instances/improvazilla/templates/finances.html:24
+#: instances/improvazilla/templates/finances.html:31
 #: instances/improvazilla/templates/partials/_i18n_js.html:73
 msgid "Collected"
 msgstr ""
 
 #: instances/improvazilla/templates/class_reports.html:42
-#: instances/improvazilla/templates/finances.html:24
+#: instances/improvazilla/templates/finances.html:31
 #: instances/improvazilla/templates/partials/_i18n_js.html:122
 msgid "Expenses"
 msgstr ""
 
 #: instances/improvazilla/templates/class_reports.html:43
-#: instances/improvazilla/templates/finances.html:24
-#: instances/improvazilla/templates/finances.html:94
+#: instances/improvazilla/templates/finances.html:31
+#: instances/improvazilla/templates/finances.html:125
 #: instances/improvazilla/templates/partials/_i18n_js.html:279
 msgid "Net"
 msgstr ""
@@ -988,9 +988,9 @@ msgid "Find a class"
 msgstr ""
 
 #: instances/improvazilla/templates/classes.html:200
-#: instances/improvazilla/templates/finances.html:24
-#: instances/improvazilla/templates/finances.html:60
-#: instances/improvazilla/templates/finances.html:86
+#: instances/improvazilla/templates/finances.html:31
+#: instances/improvazilla/templates/finances.html:91
+#: instances/improvazilla/templates/finances.html:117
 #: instances/improvazilla/templates/partials/_class_summary_modal.html:8
 #: instances/improvazilla/templates/partials/_i18n_js.html:64
 #: instances/improvazilla/templates/profile.html:92
@@ -1008,7 +1008,6 @@ msgid "Instructor"
 msgstr ""
 
 #: instances/improvazilla/templates/classes.html:200
-#: instances/improvazilla/templates/finances.html:24
 msgid "Enrolled"
 msgstr ""
 
@@ -1453,181 +1452,222 @@ msgid "Yen in, yen out. Treat these numbers like the party's balance sheet."
 msgstr ""
 
 #: instances/improvazilla/templates/finances.html:18
-msgid "GROSS INCOME"
+msgid "From"
 msgstr ""
 
 #: instances/improvazilla/templates/finances.html:19
-msgid "EXPENSES"
+msgid "To"
 msgstr ""
 
 #: instances/improvazilla/templates/finances.html:20
-msgid "NET BALANCE"
+msgid "SHOW"
 msgstr ""
 
 #: instances/improvazilla/templates/finances.html:24
+msgid "GROSS INCOME"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:25
+msgid "EXPENSES"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:26
+msgid "NET BALANCE"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:29
+msgid ""
+"Fees are paid per session, so expected = people who came × the session "
+"fee."
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:31
+msgid "Fee / session"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:31
+msgid "Attended"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:31
 #: instances/improvazilla/templates/partials/_i18n_js.html:121
 msgid "Expected"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:36
-#: instances/improvazilla/templates/partials/_i18n_js.html:288
-msgid "No classes yet."
+#: instances/improvazilla/templates/finances.html:31
+msgid "Outstanding"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:41
+#: instances/improvazilla/templates/finances.html:35
+msgid "Toggle sessions"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:46
+msgid "Free"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:46
+msgid "Guests"
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:58
+msgid "No sessions in this period."
+msgstr ""
+
+#: instances/improvazilla/templates/finances.html:72
 msgid "WHO PAID WHAT"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:42
+#: instances/improvazilla/templates/finances.html:73
 msgid ""
 "Owed = class fee × sessions attended. Record payments from a class "
 "session (Ensemble Room or Classes & Cohorts → click the class → PAY)."
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:42
+#: instances/improvazilla/templates/finances.html:73
 msgid "Collected so far:"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:44
+#: instances/improvazilla/templates/finances.html:75
 #: instances/improvazilla/templates/partials/_i18n_js.html:319
 msgid "Owed"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:44
+#: instances/improvazilla/templates/finances.html:75
 #: instances/improvazilla/templates/partials/_i18n_js.html:325
 #: instances/improvazilla/templates/profile.html:87
 msgid "Paid"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:44
+#: instances/improvazilla/templates/finances.html:75
 msgid "Balance"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:48
+#: instances/improvazilla/templates/finances.html:79
 #: instances/improvazilla/templates/partials/_i18n_js.html:490
 #: instances/improvazilla/templates/profile.html:88
 msgid "owes"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:48
+#: instances/improvazilla/templates/finances.html:79
 #: instances/improvazilla/templates/partials/_i18n_js.html:465
 #: instances/improvazilla/templates/profile.html:89
 msgid "ahead by"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:48
+#: instances/improvazilla/templates/finances.html:79
 #: instances/improvazilla/templates/partials/_i18n_js.html:507
 #: instances/improvazilla/templates/profile.html:90
 msgid "square"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:50
+#: instances/improvazilla/templates/finances.html:81
 #: instances/improvazilla/templates/partials/_i18n_js.html:292
 msgid "No payments or attendance yet. The till is quiet."
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:56
+#: instances/improvazilla/templates/finances.html:87
 msgid "PAYMENT LEDGER"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:57
+#: instances/improvazilla/templates/finances.html:88
 msgid "EXPORT LEDGER CSV"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:60
+#: instances/improvazilla/templates/finances.html:91
 #: instances/improvazilla/templates/profile.html:92
 msgid "Paid on"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:60
+#: instances/improvazilla/templates/finances.html:91
 #: instances/improvazilla/templates/profile.html:92
 msgid "Session"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:60
+#: instances/improvazilla/templates/finances.html:91
 #: instances/improvazilla/templates/profile.html:92
 msgid "Amount"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:60
+#: instances/improvazilla/templates/finances.html:91
 #: instances/improvazilla/templates/profile.html:92
 msgid "Note"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:64
+#: instances/improvazilla/templates/finances.html:95
 #: instances/improvazilla/templates/partials/_i18n_js.html:55
 #: instances/improvazilla/templates/profile.html:94
 msgid "COMPED"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:66
+#: instances/improvazilla/templates/finances.html:97
 #: instances/improvazilla/templates/partials/_i18n_js.html:310
 msgid "Nothing in the ledger yet."
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:71
+#: instances/improvazilla/templates/finances.html:102
 msgid "WHO MIGHT WALK"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:72
+#: instances/improvazilla/templates/finances.html:103
 msgid ""
 "Plain rules, no crystal ball: no class in 21 days, two absences in a row,"
 " attendance falling off, or money owed. High = two or more signals."
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:74
+#: instances/improvazilla/templates/finances.html:105
 msgid "Risk"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:74
+#: instances/improvazilla/templates/finances.html:105
 #: instances/improvazilla/templates/partials/_i18n_js.html:247
 msgid "Last class"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:74
+#: instances/improvazilla/templates/finances.html:105
 msgid "Why"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:77
+#: instances/improvazilla/templates/finances.html:108
 #: instances/improvazilla/templates/partials/_i18n_js.html:232
 msgid "HIGH"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:77
+#: instances/improvazilla/templates/finances.html:108
 #: instances/improvazilla/templates/partials/_i18n_js.html:432
 msgid "WATCH"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:79
+#: instances/improvazilla/templates/finances.html:110
 #: instances/improvazilla/templates/partials/_i18n_js.html:298
 msgid "Nobody is heading for the exit. Standing ovation."
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:84
+#: instances/improvazilla/templates/finances.html:115
 msgid "Where to point the marketing"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:86
+#: instances/improvazilla/templates/finances.html:117
 msgid "High"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:86
+#: instances/improvazilla/templates/finances.html:117
 msgid "Watch"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:92
+#: instances/improvazilla/templates/finances.html:123
 msgid "SHOWS"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:94
+#: instances/improvazilla/templates/finances.html:125
 msgid "Show"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:94
+#: instances/improvazilla/templates/finances.html:125
 msgid "Tickets"
 msgstr ""
 
-#: instances/improvazilla/templates/finances.html:94
+#: instances/improvazilla/templates/finances.html:125
 msgid "Gross"
 msgstr ""
 
@@ -3199,6 +3239,10 @@ msgstr ""
 
 #: instances/improvazilla/templates/partials/_i18n_js.html:287
 msgid "No classes yet"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html:288
+msgid "No classes yet."
 msgstr ""
 
 #: instances/improvazilla/templates/partials/_i18n_js.html:289

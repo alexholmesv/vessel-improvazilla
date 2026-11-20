@@ -2,7 +2,7 @@
   finances.html — Improvazilla Finances
   Route: vessel_engine/routes/finance.py::backstage_finances()
   Context: ledger, kpi, total_gross, total_expenses, net_balance,
-  class_balances (list of {title,enrolled,per_student,gross,fees,net}),
+  class_sessions (per class: sessions[], expected, collected, outstanding, expenses, net), period_from/to, period_gross/expenses/net,
   show_balances (empty for Improvazilla — shows module off by default),
   filter_date_from, filter_date_to.
 #}
@@ -14,29 +14,60 @@
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('MONEY MAKES THE WORLD') }} <span style="color:var(--im-red-600);">{{ _('GO ROUND') }}</span></h1>
 <p style="margin:0 0 20px;font-size:15px;color:var(--im-ink-500);">{{ _('Yen in, yen out. Treat these numbers like the party\'s balance sheet.') }}</p>
 
+<form method="get" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:0 0 14px;">
+  <label style="font-size:13px;color:var(--im-ink-500);">{{ _('From') }}<br><input type="date" name="date_from" value="{{ period_from }}"></label>
+  <label style="font-size:13px;color:var(--im-ink-500);">{{ _('To') }}<br><input type="date" name="date_to" value="{{ period_to }}"></label>
+  <button class="im-btn-outline" type="submit">{{ _('SHOW') }}</button>
+</form>
+
 <div class="im-statgrid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
-  <div class="im-statcard"><p class="im-stat-label">{{ _('GROSS INCOME') }}</p><p class="im-stat-value" style="color:var(--im-teal-600);">&yen;{{ '{:,.0f}'.format(total_gross) }}</p></div>
-  <div class="im-statcard"><p class="im-stat-label">{{ _('EXPENSES') }}</p><p class="im-stat-value" style="color:var(--im-red-700);">&yen;{{ '{:,.0f}'.format(total_expenses) }}</p></div>
-  <div class="im-statcard" style="background:var(--im-gold-300);"><p class="im-stat-label">{{ _('NET BALANCE') }}</p><p class="im-stat-value">&yen;{{ '{:,.0f}'.format(net_balance) }}</p></div>
+  <div class="im-statcard"><p class="im-stat-label">{{ _('GROSS INCOME') }}</p><p class="im-stat-value" style="color:var(--im-teal-600);">&yen;{{ '{:,.0f}'.format(period_gross) }}</p></div>
+  <div class="im-statcard"><p class="im-stat-label">{{ _('EXPENSES') }}</p><p class="im-stat-value" style="color:var(--im-red-700);">&yen;{{ '{:,.0f}'.format(period_expenses) }}</p></div>
+  <div class="im-statcard" style="background:var(--im-gold-300);"><p class="im-stat-label">{{ _('NET BALANCE') }}</p><p class="im-stat-value">&yen;{{ '{:,.0f}'.format(period_net) }}</p></div>
 </div>
 
+<p style="margin:0 0 10px;font-size:14px;color:var(--im-ink-500);">{{ _('Fees are paid per session, so expected = people who came × the session fee.') }}</p>
 <table class="im-table nd-t-fin-classes">
-  <thead><tr><th>{{ _('Class') }}</th><th>{{ _('Enrolled') }}</th><th>{{ _('Collected') }}</th><th>{{ _('Expected') }}</th><th>{{ _('Expenses') }}</th><th>{{ _('Net') }}</th></tr></thead>
-  <tbody>
-    {% for c in class_balances %}
-    <tr>
-      <td>{{ c.title }}</td>
-      <td>{{ c.enrolled }}</td>
-      <td>&yen;{{ '{:,.0f}'.format(c.collected or 0) }}</td>
-      <td>&yen;{{ '{:,.0f}'.format(c.gross) }}</td>
-      <td>&yen;{{ '{:,.0f}'.format(c.fees) }}</td>
+  <thead><tr><th>{{ _('Class') }}</th><th>{{ _('Fee / session') }}</th><th>{{ _('Attended') }}</th><th>{{ _('Expected') }}</th><th>{{ _('Collected') }}</th><th>{{ _('Outstanding') }}</th><th>{{ _('Expenses') }}</th><th>{{ _('Net') }}</th></tr></thead>
+  {% for c in class_sessions %}
+  <tbody data-fin-class="{{ c.class_id }}">
+    <tr style="font-weight:600;">
+      <td><button type="button" class="im-btn-outline" data-fin-toggle aria-expanded="false" aria-label="{{ _('Toggle sessions') }}" style="padding:0 8px;margin-right:6px;">&#9656;</button>{{ c.title }} <span style="font-weight:400;color:var(--im-ink-500);">({{ c.sessions|length }})</span></td>
+      <td>&yen;{{ '{:,.0f}'.format(c.fee) }}</td>
+      <td>{{ c.attended }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(c.expected) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(c.collected) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(c.outstanding) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(c.expenses) }}</td>
       <td>&yen;{{ '{:,.0f}'.format(c.net) }}</td>
     </tr>
-    {% else %}
-    <tr><td colspan="6" style="text-align:center;color:var(--im-ink-300);">{{ _('No classes yet.') }}</td></tr>
+    {% for r in c.sessions %}
+    <tr hidden data-fin-session style="background:var(--im-gold-300);">
+      <td style="padding-left:34px;">{{ r.date }}{% if r.free or r.guests %} <span style="color:var(--im-ink-500);font-size:12px;">· {{ _('Free') }} {{ r.free }} · {{ _('Guests') }} {{ r.guests }}</span>{% endif %}</td>
+      <td>&yen;{{ '{:,.0f}'.format(r.fee) }}</td>
+      <td>{{ r.attended }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(r.expected) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(r.collected) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(r.outstanding) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(r.expenses) }}</td>
+      <td>&yen;{{ '{:,.0f}'.format(r.net) }}</td>
+    </tr>
     {% endfor %}
   </tbody>
+  {% else %}
+  <tbody><tr><td colspan="8" style="text-align:center;color:var(--im-ink-300);">{{ _('No sessions in this period.') }}</td></tr></tbody>
+  {% endfor %}
 </table>
+<script>
+document.querySelectorAll('[data-fin-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var body = b.closest('tbody'), open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.innerHTML = open ? '&#9662;' : '&#9656;';
+    body.querySelectorAll('[data-fin-session]').forEach(function (r) { r.hidden = !open; });
+  });
+});
+</script>
 
 <h2 class="im-display" style="font-size:18px;margin:28px 0 4px;">{{ _('WHO PAID WHAT') }}</h2>
 <p style="margin:0 0 10px;font-size:14px;color:var(--im-ink-500);">{{ _('Owed = class fee × sessions attended. Record payments from a class session (Ensemble Room or Classes & Cohorts → click the class → PAY).') }} {{ _('Collected so far:') }} <strong>&yen;{{ '{:,.0f}'.format(collected_total or 0) }}</strong></p>

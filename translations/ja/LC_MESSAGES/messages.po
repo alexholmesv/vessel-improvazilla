@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Improvazilla VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 04:53+0000\n"
+"POT-Creation-Date: 2026-11-20 07:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -964,6 +964,15 @@ msgstr "ひと回り"
 msgid "Yen in, yen out. Treat these numbers like the party's balance sheet."
 msgstr "入る円、出る円。この数字はパーティーの帳簿だと思ってください。"
 
+msgid "From"
+msgstr "開始日"
+
+msgid "To"
+msgstr "終了日"
+
+msgid "SHOW"
+msgstr "表示"
+
 msgid "GROSS INCOME"
 msgstr "総収入"
 
@@ -973,11 +982,32 @@ msgstr "支出"
 msgid "NET BALANCE"
 msgstr "純収支"
 
+msgid "Fees are paid per session, so expected = people who came × the session fee."
+msgstr "料金はセッションごとの支払いです。見込み = 参加した人数 × セッション料金。"
+
+msgid "Fee / session"
+msgstr "料金/セッション"
+
+msgid "Attended"
+msgstr "出席"
+
 msgid "Expected"
 msgstr "見込み"
 
-msgid "No classes yet."
-msgstr "クラスはまだありません。"
+msgid "Outstanding"
+msgstr "未回収"
+
+msgid "Toggle sessions"
+msgstr "セッションの表示切替"
+
+msgid "Free"
+msgstr "無料"
+
+msgid "Guests"
+msgstr "ゲスト"
+
+msgid "No sessions in this period."
+msgstr "この期間にセッションはありません。"
 
 msgid "WHO PAID WHAT"
 msgstr "誰がいくら払った"
@@ -2213,6 +2243,9 @@ msgstr "生徒のいるクラスがまだありません。"
 
 msgid "No classes yet"
 msgstr "まだクラスがありません"
+
+msgid "No classes yet."
+msgstr "クラスはまだありません。"
 
 msgid "No library prompts yet: write your own"
 msgstr "ライブラリにお題はまだありません。自分で書いてみましょう"
