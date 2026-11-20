@@ -1,0 +1,107 @@
+/* promotions.css — Improvazilla Prize Draw (Phase 17.6, 2026-11-20).
+   Student Redeem page, the win modal, the printable ticket and the Profile link card.
+   Tokens only (tokens.css): no hardcoded colours, so a theme swap or the dark theme carries through. */
+
+.im-rp { max-width: 1080px; margin: 0 auto; }
+.im-rp [hidden], .im-rp-reel[hidden] { display: none !important; } /* WHY: the reel sits outside .im-rp and its display:flex beat the hidden attribute, covering the whole page */
+.im-rp-title { font-size: var(--im-t-h1); margin: 0 0 var(--im-sp-3); }
+.im-rp-hint { margin: 0 0 var(--im-sp-4); font-size: var(--im-t-body); color: var(--im-ink-700); }
+.im-rp-h2 { margin: var(--im-sp-6) 0 var(--im-sp-3); font-family: var(--im-f-display); font-size: var(--im-t-h3); color: var(--im-ink-900); }
+.im-rp-error { margin: var(--im-sp-3) 0 0; color: var(--im-red-600); font-size: var(--im-t-caption); font-weight: 700; }
+.im-rp-note { margin: var(--im-sp-3) 0 0; font-size: var(--im-t-caption); color: var(--im-ink-700); }
+
+/* Balance + the big draw button */
+.im-rp-balance { padding: var(--im-sp-5); text-align: center; }
+.im-rp-balance-label { margin: 0; font-family: var(--im-f-mono); font-size: var(--im-t-label); font-weight: 700; letter-spacing: .15em; color: var(--im-ink-500); }
+.im-rp-balance-num { margin: 0 0 var(--im-sp-3); font-size: var(--im-t-hero); color: var(--im-gold-700); }
+.im-rp-draw { min-height: 56px; padding: 0 var(--im-sp-6); font-size: var(--im-t-body-lg); }
+.im-rp-draw:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Prize cards: treasure-style, gold face with ink linework */
+.im-rp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--im-sp-4); }
+.im-rp-card {
+  display: flex; flex-direction: column; gap: var(--im-sp-2); padding: var(--im-sp-4);
+  background: var(--im-gold-300); color: var(--im-on-gold); border: var(--im-bd-thick);
+  border-radius: var(--im-r-md); box-shadow: var(--im-shadow-sm);
+}
+.im-rp-card.is-locked { background: var(--im-surface-200); color: var(--im-ink-700); border-style: dashed; box-shadow: none; opacity: .85; }
+.im-rp-card-icon { font-size: 30px; line-height: 1; }
+.im-rp-card-badge { font-family: var(--im-f-display); font-size: var(--im-t-h2); line-height: 1.05; text-transform: uppercase; }
+.im-rp-card-title { margin: 0; font-size: var(--im-t-body); font-weight: 700; }
+.im-rp-card-desc { margin: 0; font-size: var(--im-t-caption); }
+.im-rp-card-cost { margin-top: auto; font-family: var(--im-f-mono); font-size: var(--im-t-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+/* My tickets */
+.im-rp-tickets { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--im-sp-3); }
+.im-rp-tickets li {
+  display: flex; align-items: center; gap: var(--im-sp-3); flex-wrap: wrap; padding: var(--im-sp-3) var(--im-sp-4);
+  background: var(--im-surface-200); border: var(--im-bd); border-radius: var(--im-r-sm);
+}
+.im-rp-tickets .im-rp-tk-main { flex: 1 1 200px; min-width: 0; }
+.im-rp-tk-title { margin: 0; font-weight: 700; color: var(--im-ink-900); overflow-wrap: anywhere; }
+.im-rp-tk-meta { margin: 0; font-size: var(--im-t-caption); color: var(--im-ink-700); }
+.im-rp-tk-code { font-family: var(--im-f-mono); font-weight: 700; letter-spacing: .12em; color: var(--im-ink-900); }
+
+/* The draw reel (a quick shuffle of prize names before the reveal) */
+.im-rp-reel {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: var(--im-sp-4);
+  background: var(--im-ink-900); color: var(--im-gold-300); text-align: center;
+  font-family: var(--im-f-display); font-size: var(--im-t-hero); text-transform: uppercase; overflow-wrap: anywhere;
+}
+
+/* The win modal */
+.im-rp-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-start; justify-content: center;
+  padding: var(--im-sp-4); overflow-y: auto; background: var(--im-ink-900);
+}
+.im-rp-modal { width: 100%; max-width: 560px; margin: auto; text-align: center; }
+.im-rp-modal-title { margin: 0 0 var(--im-sp-4); font-family: var(--im-f-display); font-size: var(--im-t-h1); text-transform: uppercase; color: var(--im-gold-300); }
+.im-rp-modal-actions { display: flex; gap: var(--im-sp-3); justify-content: center; flex-wrap: wrap; margin-top: var(--im-sp-4); }
+.im-rp-modal-actions button { min-height: 48px; }
+
+/* The prize ticket: shown in the modal, printed, and drawn into the PNG (keep the three in step) */
+.im-rp-ticket {
+  background: var(--im-surface-200); color: var(--im-ink-900); border: var(--im-bd-thick); border-radius: var(--im-r-md);
+  overflow: hidden; text-align: center; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.im-rp-ticket-head { background: var(--im-red-600); color: var(--im-on-red); padding: var(--im-sp-4); border-bottom: var(--im-bd-thick); }
+.im-rp-ticket-eyebrow { margin: 0 0 var(--im-sp-1); font-family: var(--im-f-mono); font-size: var(--im-t-label); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--im-gold-300); }
+.im-rp-ticket-head h3 { margin: 0; font-family: var(--im-f-display); font-size: var(--im-t-h2); font-weight: 400; text-transform: uppercase; }
+.im-rp-ticket-stripe { height: 8px; background: var(--im-gold-500); border-bottom: var(--im-bd-thick); }
+.im-rp-ticket-body { padding: var(--im-sp-5) var(--im-sp-4); }
+.im-rp-ticket-icon { font-size: 36px; line-height: 1; }
+.im-rp-ticket-prize { margin: var(--im-sp-2) 0; font-family: var(--im-f-display); font-size: var(--im-t-hero); line-height: 1.02; text-transform: uppercase; overflow-wrap: anywhere; }
+.im-rp-ticket-badge {
+  display: inline-block; padding: var(--im-sp-1) var(--im-sp-4); background: var(--im-red-600); color: var(--im-on-red);
+  border: var(--im-bd); border-radius: var(--im-r-sm); font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+.im-rp-ticket-code { margin: var(--im-sp-4) 0 0; font-family: var(--im-f-mono); font-size: var(--im-t-h2); font-weight: 700; letter-spacing: .18em; }
+.im-rp-ticket-foot { padding: var(--im-sp-3) var(--im-sp-4); background: var(--im-surface-300); border-top: 2px dashed var(--im-ink-500); font-size: var(--im-t-caption); color: var(--im-ink-700); }
+.im-rp-ticket-foot p { margin: 0; }
+.im-rp-ticket-used { margin: var(--im-sp-2) 0 0; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--im-red-600); }
+
+/* Profile link card (the one entry point on the dashboard) */
+.im-rp-linkcard {
+  display: flex; align-items: center; gap: var(--im-sp-4); margin-bottom: var(--im-sp-4); padding: var(--im-sp-4);
+  background: var(--im-gold-300); color: var(--im-on-gold); border: var(--im-bd-thick); border-radius: var(--im-r-md);
+  box-shadow: var(--im-shadow-sm); text-decoration: none;
+}
+.im-rp-linkcard:hover, .im-rp-linkcard:focus-visible { box-shadow: var(--im-shadow-md); }
+.im-rp-linkcard-icon { font-size: 34px; line-height: 1; }
+.im-rp-linkcard-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.im-rp-linkcard-title { font-family: var(--im-f-display); font-size: var(--im-t-h3); }
+.im-rp-linkcard-sub { font-size: var(--im-t-caption); }
+.im-rp-linkcard-go { font-size: 26px; font-weight: 800; }
+
+/* Print: only the ticket goes to paper */
+#rp-print { display: none; }
+/* Phones: the prize name stays the hero but must leave room for the buttons without a long scroll */
+@media (max-width: 480px) {
+  .im-rp-ticket-prize { font-size: var(--im-t-h1); }
+  .im-rp-modal-title { font-size: var(--im-t-h2); }
+}
+
+@media print {
+  body.im-rp-printing > *:not(#rp-print) { display: none !important; }
+  body.im-rp-printing #rp-print { display: block; max-width: 640px; margin: 0 auto; padding: 24px 0; }
+}

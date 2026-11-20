@@ -27,6 +27,7 @@ module.exports = {
     },
     fontFamily: {
       display: ["Anton", "Impact", "'Arial Narrow'", 'sans-serif'],
+      mono: ["'JetBrains Mono'", "'Courier New'", 'monospace'],
       sans: ["Mulish", "'Helvetica Neue'", 'Arial', 'sans-serif'],
     },
     // px, not rem: many mail clients mishandle rem.

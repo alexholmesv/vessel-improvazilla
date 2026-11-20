@@ -1,0 +1,11 @@
+{# _redeem_card.html — the ONE card on the student dashboard (Profile) that leads to the Prize Draw. Phase 17.6.
+   No redeem UI lives here; everything happens on /redeem-points (templates/redeem_points.html). #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/promotions.css') }}">
+<a class="im-rp-linkcard" href="/redeem-points">
+  <span class="im-rp-linkcard-icon" aria-hidden="true">🎟️</span>
+  <span class="im-rp-linkcard-text">
+    <span class="im-rp-linkcard-title">{{ _('PRIZE DRAW') }}</span>
+    <span class="im-rp-linkcard-sub">{{ _('Your Yes-And points can win a mystery prize. You say yes, the universe picks.') }}</span>
+  </span>
+  <span class="im-rp-linkcard-go" aria-hidden="true">→</span>
+</a>

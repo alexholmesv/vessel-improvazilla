@@ -89,3 +89,6 @@ Every Improvazilla email must look like Improvazilla, and its styling is Tailwin
   vessel styling, so changing this folder cannot alter any other vessel. BigYes keeps its own inline-styled emails; a new vessel adds its own `email/` folder.
 - The look: gold page, cream card, red header band with Anton headline, gold stripe, ink linework, "Studio Gokko presents" eyebrow. Win email: the prize is the
   centrepiece (huge Anton title on a dashed ticket stub, red badge, points cost in bold below). Copy is improv voice (money/login mails stay plain).
+
+## Prize Draw page (2026-11-20)
+`/redeem-points` (link card on Profile only, no sidebar entry). Tokens only, styles in `static/css/promotions.css`, logic in `static/js/redeem-points.js`. Balance banner, one DRAW button (random prize the student can afford, confirm via `imConfirm`), reel animation (skipped under reduced motion), then a win modal: "YES, AND... YOU WON!", the prize ticket (prize name large, badge, `XXX-XXX` code, cost, date), confetti (`window.ndConfetti`), Save ticket (canvas PNG, colours read from tokens), Print ticket (`#rp-print` + `@media print`), Esc/Back closes. "My tickets" lists past tickets with View ticket; staff mark a ticket used by code.

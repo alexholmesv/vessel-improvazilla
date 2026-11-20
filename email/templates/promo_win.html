@@ -1,5 +1,5 @@
 {#- Promotion win email. Tailwind classes only; the engine inlines email/tailwind-build.css at send time.
-    Context: brand, headline, student_name, intro[], title, badge, cost, balance, outro[] -#}
+    Context: brand, headline, student_name, intro[], title, badge, code, cost, balance, outro[] -#}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-im-surface-100">
  <tr><td align="center" class="p-6">
   <table role="presentation" width="540" cellpadding="0" cellspacing="0" border="0" class="w-full max-w-email bg-im-surface-200 border-4 border-solid border-im-ink-900 rounded-md">
@@ -20,8 +20,11 @@
      <tr><td align="center" class="px-4 py-1">
        <p class="m-0 font-display text-5xl font-normal uppercase leading-none text-im-ink-900">{{ title }}</p>
      </td></tr>
-     <tr><td align="center" class="px-4 pt-2 pb-5">
+     <tr><td align="center" class="px-4 pt-2 pb-3">
        <span class="font-sans text-lg font-extrabold uppercase tracking-widest text-im-surface-200 bg-im-red-600 border-2 border-solid border-im-ink-900 rounded-md px-4 py-1">{{ badge }}</span>
+     </td></tr>
+     <tr><td align="center" class="px-4 pb-5">
+       <p class="m-0 font-mono text-lg font-bold tracking-widest text-im-ink-900">TICKET {{ code }}</p>
      </td></tr>
     </table>
    </td></tr>

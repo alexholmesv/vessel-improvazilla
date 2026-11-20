@@ -69,7 +69,7 @@
     return min + Math.random() * (max - min);
   }
 
-  function spawnConfetti(originEl) {
+  function spawnConfetti(originEl, count) {
     if (!originEl || typeof originEl.animate !== 'function') return;
     var rect = originEl.getBoundingClientRect();
     var originX = rect.left + rect.width / 2;
@@ -88,7 +88,8 @@
     document.body.appendChild(container);
 
     var longest = 0;
-    for (var i = 0; i < CONFETTI_COUNT; i++) {
+    var pieces = count || CONFETTI_COUNT;
+    for (var i = 0; i < pieces; i++) {
       var piece = document.createElement('span');
       var size = rand(6, 11);
       piece.style.position = 'absolute';
@@ -122,6 +123,9 @@
       if (container.parentNode) container.parentNode.removeChild(container);
     }, longest + 60);
   }
+
+  // Reused by the prize-win modal (redeem-points.js): a bigger burst from any element.
+  window.ndConfetti = spawnConfetti;
 
   window.ndCelebrate = function (message) {
     var n = tallyBump();

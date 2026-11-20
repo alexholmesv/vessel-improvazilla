@@ -1,0 +1,42 @@
+{#
+  redeem_points.html — Improvazilla student "Redeem points" page (Prize Draw), Phase 17.6 (2026-11-20).
+  Route: vessel_engine/modules/promotions/routes.py::redeem_points_page() (/redeem-points).
+  Data: GET /api/my/prizes, POST /api/my/prizes/draw. A win opens a modal with confetti and the prize ticket,
+  which the student can save (PNG) or print. Styles: static/css/promotions.css (tokens only).
+  Text via _() here and imT() in static/js/redeem-points.js. Voice: improv, funny.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _('Prize Draw · Improvazilla') }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/promotions.css') }}">
+<div id="rp-page" class="im-rp" data-eyebrow="{{ _('Studio Gokko presents') }}">
+  <h1 class="im-display im-rp-title">{{ _('PRIZE DRAW') }}</h1>
+  <p class="im-rp-hint">{{ _("Spend your Yes-And points on a mystery prize. You don't pick it, the universe does. Your only job is to say yes.") }}</p>
+
+  <section class="im-panel im-rp-balance" aria-live="polite">
+    <p class="im-rp-balance-label">{{ _('YES-AND POINTS') }}</p>
+    <p id="rp-balance" class="im-display im-rp-balance-num">–</p>
+    <button type="button" id="rp-draw" class="im-btn-primary im-rp-draw" disabled>{{ _('Say yes, and draw!') }}</button>
+    <p id="rp-draw-note" class="im-rp-note"></p>
+    <p id="rp-error" class="im-rp-error" role="alert" hidden></p>
+  </section>
+
+  <h2 class="im-rp-h2">{{ _('IN THE DRAW') }}</h2>
+  <div id="rp-eligible" class="im-rp-grid"></div>
+  <p id="rp-eligible-empty" class="im-rp-hint" hidden>{{ _('Nothing in the draw yet. Go earn some points in a scene, then come back.') }}</p>
+
+  <div id="rp-locked-wrap" hidden>
+    <h2 class="im-rp-h2">{{ _('NOT YET (KEEP SAYING YES)') }}</h2>
+    <div id="rp-locked" class="im-rp-grid"></div>
+  </div>
+
+  <div id="rp-tickets-wrap" hidden>
+    <h2 class="im-rp-h2">{{ _('MY TICKETS') }}</h2>
+    <ul id="rp-tickets" class="im-rp-tickets"></ul>
+  </div>
+</div>
+<div id="rp-reel" class="im-rp-reel" role="status" aria-live="polite" hidden><span id="rp-reel-text"></span></div>
+<script src="{{ url_for('static', filename='js/nd-celebrate.js') }}"></script>
+<script src="{{ url_for('static', filename='js/im-dialog.js') }}"></script>
+<script src="{{ url_for('static', filename='js/redeem-points.js') }}" defer></script>
+{% endblock %}
