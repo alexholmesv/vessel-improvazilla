@@ -1,0 +1,3 @@
+/* Improvazilla email styles = Tailwind utilities only (no base layer: it would emit var(--tw-*) defaults
+   and a `*` reset that mail clients mishandle). The engine inlines the compiled file at send time. */
+@tailwind utilities;

@@ -77,3 +77,15 @@ Student cards: `.im-sc-card` on `--im-surface-200` with a teal progress bar; the
 - `/showcases`: class cards with unit rows (tokens only, `.im-scd-*` in showcases.css). ND version is a step flow (`.im-ndt-*`).
 - ND switch tooltip (`.im-tipwrap`/`.im-tip`, components.css): explains ND = neurodivergent.
 - Phones (<=600px): `.im-table` scrolls sideways, stat grids wrap, ND choice buttons wrap long text (`nd-mode.css`).
+
+## Emails (2026-11-20)
+Every Improvazilla email must look like Improvazilla, and its styling is Tailwind like the rest of the app. Source lives in `email/`:
+`templates/<name>.html` (Jinja + Tailwind classes only), `tailwind.config.js`, `input.css`, `build.sh`, and the generated, committed `tailwind-build.css`.
+- Email clients cannot read CSS variables or stylesheets, so the email Tailwind config is separate from `static/tailwind.config.js`: literal hex colours copied
+  from `tokens.css` (day values), px instead of rem, preflight and the opacity plugins off. When `tokens.css` changes, update the hexes in the same step.
+- After editing a template or the config run `bash email/build.sh` (from `instances/improvazilla`) and commit `tailwind-build.css`.
+- Preflight is off, so any element with a partial border (`border-b-4`, `border-t-2`) also needs `border-0`, or the other sides draw a default 3px border.
+- At send time the engine (`shared_backend/services/vessel_email.py`, `premailer`) renders the template and inlines this CSS into `style=""`. The engine has no
+  vessel styling, so changing this folder cannot alter any other vessel. BigYes keeps its own inline-styled emails; a new vessel adds its own `email/` folder.
+- The look: gold page, cream card, red header band with Anton headline, gold stripe, ink linework, "Studio Gokko presents" eyebrow. Win email: the prize is the
+  centrepiece (huge Anton title on a dashed ticket stub, red badge, points cost in bold below). Copy is improv voice (money/login mails stay plain).
