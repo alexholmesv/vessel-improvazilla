@@ -3021,3 +3021,15 @@ msgstr "それは劇場共通のパスワードで、みんな知っています
 msgid "Password must mix letters and numbers, like a good ensemble."
 msgstr "パスワードは英字と数字を混ぜてください。いいアンサンブルのように。"
 
+msgid "Send reset link"
+msgstr "リセットリンクを送る"
+
+msgid "Send a reset link?"
+msgstr "リセットリンクを送りますか？"
+
+msgid "We will email a one-time link to the address on file. It works for 24 hours, and only they will see it."
+msgstr "登録のメールアドレスに、一度だけ使えるリンクを送ります。24時間有効で、本人にしか届きません。"
+
+msgid "Reset link sent to"
+msgstr "リセットリンクを送信しました："
+

@@ -229,6 +229,9 @@
           <button type="button" id="edit-person-toggle" onclick="togglePersonActive()" class="im-btn-outline" style="flex:1;">{{ _('Deactivate') }}</button>
           <button type="button" onclick="deletePerson()" class="im-btn-outline" style="flex:1;color:var(--im-red-600);border-color:var(--im-red-600);">{{ _('Send offstage') }}</button>
         </div>
+        <div style="margin-top:10px;">
+          <button type="button" id="edit-person-reset" onclick="sendResetLink()" class="im-btn-outline" style="width:100%;">{{ _('Send reset link') }}</button>
+        </div>
         <div id="edit-person-status" class="hidden" style="margin-top:14px;font-size:15px;font-weight:600;color:var(--im-red-600);"></div>
       </div>
       <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
@@ -760,7 +763,7 @@
       if (window.imBalances) { _ff.classList.remove('hidden'); document.getElementById('edit-person-free').textContent = String((_bal && _bal.free) || 0); } else { _ff.classList.add('hidden'); }
       _personActive = btn.dataset.active === '1';
       document.getElementById('edit-person-toggle').textContent = _personActive ? 'Deactivate' : 'Reactivate';
-      document.getElementById('edit-person-status').classList.add('hidden');
+      document.getElementById('edit-person-status').classList.add('hidden'); document.getElementById('edit-person-status').style.color = 'var(--im-red-600)';
       openModal('modal-edit-person');
     }
     async function _personPost(url, body) {
@@ -784,6 +787,19 @@
     async function togglePersonActive() {
       const id = document.getElementById('edit-person-id').value;
       if (await _personPost('/api/person/set-active', { person_id: id, is_active: !_personActive })) location.reload();
+    }
+    async function sendResetLink() {
+      const id = document.getElementById('edit-person-id').value;
+      const st = document.getElementById('edit-person-status'), btn = document.getElementById('edit-person-reset');
+      if (!await imConfirm({ title: imT('Send a reset link?'), message: imT('We will email a one-time link to the address on file. It works for 24 hours, and only they will see it.'), okLabel: imT('Send reset link'), cancelLabel: imT('Never mind') })) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/person/send-reset-link', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ person_id: id }) });
+        const data = await res.json();
+        st.style.color = data.ok ? 'var(--im-ink-700)' : 'var(--im-red-600)';
+        st.textContent = data.ok ? imT('Reset link sent to') + ' ' + data.sent_to : (data.error || imT('Action failed.'));
+      } catch (e) { st.style.color = 'var(--im-red-600)'; st.textContent = imT('Lost the signal. Try again in a moment.'); }
+      st.classList.remove('hidden'); btn.disabled = false;
     }
     async function deletePerson() {
       const id = document.getElementById('edit-person-id').value;

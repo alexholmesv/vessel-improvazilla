@@ -4311,3 +4311,19 @@ msgstr ""
 #: instances/improvazilla/templates/partials/_forced_pw_modal.html:79
 msgid "Password must mix letters and numbers, like a good ensemble."
 msgstr ""
+
+#: templates/admin.html
+msgid "Send reset link"
+msgstr ""
+
+#: templates/admin.html
+msgid "Send a reset link?"
+msgstr ""
+
+#: templates/admin.html
+msgid "We will email a one-time link to the address on file. It works for 24 hours, and only they will see it."
+msgstr ""
+
+#: templates/admin.html
+msgid "Reset link sent to"
+msgstr ""
