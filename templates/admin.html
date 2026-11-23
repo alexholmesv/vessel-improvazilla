@@ -797,7 +797,7 @@
         const res = await fetch('/api/person/send-reset-link', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ person_id: id }) });
         const data = await res.json();
         st.style.color = data.ok ? 'var(--im-ink-700)' : 'var(--im-red-600)';
-        st.textContent = data.ok ? imT('Reset link sent to') + ' ' + data.sent_to : (data.error || imT('Action failed.'));
+        st.textContent = data.ok ? imT('Reset link sent to') + ' ' + data.sent_to : (data.error || imT('Action failed.')) + (data.detail ? ' (' + data.detail + ')' : '');
       } catch (e) { st.style.color = 'var(--im-red-600)'; st.textContent = imT('Lost the signal. Try again in a moment.'); }
       st.classList.remove('hidden'); btn.disabled = false;
     }
