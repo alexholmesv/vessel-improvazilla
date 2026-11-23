@@ -1869,7 +1869,7 @@ msgid "How many sessions to attend?"
 msgstr "何回出席が必要ですか？"
 
 msgid "70 percent of the sessions"
-msgstr "セッションの70%"
+msgstr "セッションの70%%"
 
 msgid "A fixed number of sessions"
 msgstr "決まった回数"
@@ -2944,7 +2944,7 @@ msgid "Counted as"
 msgstr "数え方"
 
 msgid "Percent of sessions"
-msgstr "セッションの割合(%)"
+msgstr "セッションの割合(%%)"
 
 msgid "Date (leave empty if not set yet)"
 msgstr "日付(未定なら空欄)"
