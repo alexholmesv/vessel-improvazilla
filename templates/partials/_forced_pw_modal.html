@@ -19,7 +19,7 @@
     <div class="px-6 py-5">
       <p class="text-sm leading-relaxed mb-4" style="color: var(--im-ink-700); font-family: var(--im-f-sans);">
         {{ _('Before you step on stage, you need to set your own password.') }}
-        <strong style="color: var(--im-ink-900);">{{ _('Yes, And') }}</strong> {{ _('— make it something only you know. Minimum 6 characters.') }}
+        <strong style="color: var(--im-ink-900);">{{ _('Yes, And') }}</strong> {{ _('— make it something only you know. At least 8 characters, with letters and numbers.') }}
       </p>
 
       <div class="space-y-3">
@@ -72,8 +72,13 @@
 
     errEl.classList.add('hidden');
 
-    if (newPw.length < 6) {
-      errEl.textContent = imT('Password must be at least 6 characters.');
+    // Mirrors vessel_engine/password_policy.py (the server re-checks everything).
+    let problem = '';
+    if (newPw.toLowerCase() === 'yesand123') problem = imT('That is the house password, and everyone knows it. Pick one only you know.');
+    else if (newPw.length < 8) problem = imT('Password must be at least 8 characters.');
+    else if (!(/[A-Za-z]/.test(newPw) && /[0-9]/.test(newPw))) problem = imT('Password must mix letters and numbers, like a good ensemble.');
+    if (problem) {
+      errEl.textContent = problem;
       errEl.classList.remove('hidden');
       return;
     }

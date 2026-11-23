@@ -4299,3 +4299,15 @@ msgstr ""
 msgid "View all logs →"
 msgstr ""
 
+
+#: instances/improvazilla/templates/partials/_forced_pw_modal.html:22
+msgid "— make it something only you know. At least 8 characters, with letters and numbers."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_forced_pw_modal.html:77
+msgid "That is the house password, and everyone knows it. Pick one only you know."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_forced_pw_modal.html:79
+msgid "Password must mix letters and numbers, like a good ensemble."
+msgstr ""
