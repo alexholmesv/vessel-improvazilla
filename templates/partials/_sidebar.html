@@ -41,6 +41,9 @@
     <a href="/performers" class="nav-item {% if request.path == '/performers' %}active{% endif %}">
       {{ _('Performers') }}
     </a>
+    <a href="/backstage/meetup-aliases" class="nav-item {% if request.path == '/backstage/meetup-aliases' %}active{% endif %}">
+      {{ _('Meetup Aliases') }}
+    </a>
     <a href="/classes" class="nav-item {% if request.path == '/classes' %}active{% endif %}">
       {{ _('Classes & Cohorts') }}
     </a>
@@ -94,11 +97,6 @@
     <a href="/backstage/scene-library" class="nav-item {% if request.path == '/backstage/scene-library' %}active{% endif %}">
       {{ _('Scene Library') }}
     </a>
-    {% if view_as_sm | default(true) %}
-    <a href="/backstage/meetup-aliases" class="nav-item {% if request.path == '/backstage/meetup-aliases' %}active{% endif %}">
-      {{ _('Meetup Aliases') }}
-    </a>
-    {% endif %}
     {% if view_can_finances | default(can_view_finances) %}
     <a href="/backstage/activity-log" class="nav-item {% if request.path == '/backstage/activity-log' %}active{% endif %}">
       {{ _('Activity Log') }}
