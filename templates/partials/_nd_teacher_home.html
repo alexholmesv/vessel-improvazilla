@@ -277,12 +277,30 @@
   };
 
   // Home grid + search
+  // Class code for self check-in (the task appears only when this teacher has a class today and the module is on)
+  let TODAY = [];
+  F.classcode = function () {
+    startFlow({ doneTitle: imT('Code shown'), doneLine: function () { return imT('Students type this in to check themselves in. It works from 15 minutes before class until 15 minutes after it ends.'); },
+      steps: TODAY.map(function (c) {
+        return { title: c.title, nextLabel: imT('DONE'), build: function (body) {
+          const card = el('div', 'im-ndt-bigcard'); body.appendChild(card);
+          card.appendChild(el('p', 'im-ndt-sub', c.time || ''));
+          api('/api/class/' + encodeURIComponent(c.class_id) + '/checkin-code').then(function (r) {
+            if (!r || !r.ok) { card.appendChild(el('p', 'im-ndt-big', imT('Could not load the code.'))); return; }
+            const big = el('p', 'im-ndt-big', r.code); big.style.letterSpacing = '.25em'; big.style.setProperty('font-size', '64px', 'important');
+            card.appendChild(big);
+            card.appendChild(el('p', 'im-ndt-sub', imT('Students type this in to check themselves in. It works from 15 minutes before class until 15 minutes after it ends.')));
+          });
+        } };
+      }) });
+  };
   const ACTIONS = [
     { id: 'classes', label: imT('View my classes'), kw: 'classes schedule roster students', run: F.classes, main: true },
     { id: 'attendance', label: imT('Mark / view attendance'), kw: 'attendance roll call present absent late here register', run: F.attendance, main: true },
     { id: 'notes', label: imT('Class notes'), kw: 'notes reflection session note write journal', run: F.notes, main: true },
     { id: 'ideas', label: imT('Get ideas for a class'), kw: 'ideas warm up game prompt scene spontaneity engine draw inspire plan lesson', run: F.ideas, main: true },
     { id: 'challenge', label: imT('Deploy a challenge to a class'), kw: 'challenge deploy live prompt shuffle post', run: F.challenge, main: true },
+    { id: 'classcode', off: true, label: imT('Show class code'), kw: 'class code check in checkin students arrive attendance self', run: F.classcode, main: true },
     { id: 'msgclass', label: imT('Message a class'), kw: 'message class email inbox announce tell everyone', run: F.msgclass, main: true },
     { id: 'msgstudent', label: imT('Message a student'), kw: 'message student private dm tell inbox', run: F.msgstudent, main: true },
     { id: 'review', label: imT('Review challenge answers'), kw: 'review challenge answers winner pick close favourite rate', run: F.review },
@@ -299,11 +317,19 @@
     const q = $('im-ndt-search').value.trim().toLowerCase(); let n = 0;
     ACTIONS.forEach(function (a) {
       const hay = (a.label + ' ' + a.kw).toLowerCase();
-      const hit = q ? q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; }) : !!a.main;
+      const hit = !a.off && (q ? q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; }) : !!a.main);
       a.node.hidden = !hit; if (hit) n += 1;
     });
     $('im-ndt-none').hidden = n > 0;
   }
+  api('/api/attendance-sheet/week').then(function (w) {   // show "Show class code" only when there is a class today and the module is on
+    if (!w || !w.ok) return;
+    TODAY = (w.sessions || []).filter(function (x) { return x.date === w.today; });
+    if (!TODAY.length) return;
+    return api('/api/class/' + encodeURIComponent(TODAY[0].class_id) + '/checkin-code').then(function (r) {
+      if (r && r.ok) { ACTIONS.find(function (a) { return a.id === 'classcode'; }).off = false; filter(); }
+    });
+  });
   $('im-ndt-search').addEventListener('input', filter);
   $('im-ndt-form').addEventListener('submit', function (e) {
     e.preventDefault();

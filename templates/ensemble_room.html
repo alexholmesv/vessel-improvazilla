@@ -71,6 +71,8 @@
     {% endif %}
   </section>
 
+  {% if feature_enabled(g.tenant, 'self_checkin') %}{% include 'partials/_class_code_card.html' %}{% endif %}
+
   {# Attendance has its own page (sidebar → Attendance): one row per class instance, per week. #}
   <section style="margin-bottom:28px;">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('ATTENDANCE') }}</h2>

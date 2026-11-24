@@ -4955,3 +4955,83 @@ msgstr ""
 #: instances/improvazilla/templates/trophies.html
 msgid "Improvazilla — Trophies"
 msgstr ""
+
+#: instances/improvazilla/templates/partials/_checkin_card.html
+msgid "CHECK IN"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_checkin_card.html
+msgid "Ask your teacher for the code on their screen."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_class_code_card.html
+msgid "CLASS CODE"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Check in"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "4-digit class code"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "You are in! Welcome to the stage."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "FRONT ROW! You were first through the door."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "You are already checked in."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "That code is not right. {n} tries left."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Too many wrong codes. Ask your teacher to check you in."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Your teacher marked you absent. Ask them to change it."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Check-in is closed for this class."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Show class code"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Hide code"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Could not load the code."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Students type this in to check themselves in. It works from 15 minutes before class until 15 minutes after it ends."
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Self check-in"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Check in to class"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Checked in"
+msgstr ""
+
+#: instances/improvazilla/templates/partials/_i18n_js.html
+msgid "Code shown"
+msgstr ""

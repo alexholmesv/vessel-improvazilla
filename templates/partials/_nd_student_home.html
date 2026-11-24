@@ -320,6 +320,29 @@
         })) });
     });
   };
+  // 5. Check in to class (self check-in; the task appears only while a class's window is open)
+  let OPEN = [];
+  const CI_REFUSALS = { already_checked_in: 'You are already checked in.', marked_absent: 'Your teacher marked you absent. Ask them to change it.',
+    locked: 'Too many wrong codes. Ask your teacher to check you in.' };
+  F.checkin = function () {
+    startFlow({ doneTitle: imT('Checked in'), doneLine: function (S) { return S.front ? imT('FRONT ROW! You were first through the door.') : imT('You are in! Welcome to the stage.'); },
+      steps: OPEN.filter(function (c) { return c.status !== 'present' && c.status !== 'late'; }).map(function (c, k, all) {
+        return { title: c.name, nextLabel: imT('Check in'), ready: function (S) { return /^[0-9]{4}$/.test((S['code' + k] || '').trim()); },
+          build: function (body, S, rf) {
+            bigCard(body, imT('4-digit class code'), imT('Ask your teacher for the code on their screen.'));
+            const t = el('input', 'im-input im-ndt-field'); t.type = 'text'; t.inputMode = 'numeric'; t.maxLength = 4; t.autocomplete = 'one-time-code';
+            t.value = S['code' + k] || ''; t.setAttribute('aria-label', imT('4-digit class code'));
+            t.oninput = function () { S['code' + k] = t.value; rf(); };
+            body.appendChild(t); setTimeout(function () { t.focus(); }, 30);
+          },
+          commit: async function (S) {
+            const r = await api('/api/my/checkin', { class_id: c.class_id, code: (S['code' + k] || '').trim() });
+            if (r.ok) { if (r.front_row) S.front = true; return r; }
+            return { ok: false, error: r.code === 'wrong_code' ? imT('That code is not right. {n} tries left.').replace('{n}', r.tries_left)
+              : imT(CI_REFUSALS[r.code] || r.error || 'Check-in is closed for this class.') };
+          } };
+      }) });
+  };
   const ACTIONS = [
     { id: 'challenge', label: imT('Answer a challenge'), kw: 'challenge answer live prompt accept respond favourite', run: F.challenge, main: true },
     { id: 'vote', label: imT('Vote on answers'), kw: 'vote favourite favorite answers pick best winner', run: F.vote, main: true },
@@ -327,6 +350,7 @@
     { id: 'trophies', label: imT('My trophies and points'), kw: 'trophies points achievements score yes-and rewards', run: F.trophies, main: true },
     { id: 'showcase', off: true, label: imT('My showcases'), kw: 'showcase show sign up perform eligible unit', run: F.showcase, main: true },
     { id: 'prizes', off: true, label: imT('Prize draw'), kw: 'prize prizes draw redeem points spend win ticket reward', run: function () { location.href = '/redeem-points'; }, main: true },
+    { id: 'checkin', off: true, label: imT('Check in to class'), kw: 'check in checkin attendance present code class arrive', run: F.checkin, main: true },
     { id: 'msgteacher', label: imT('Message my teacher'), kw: 'message teacher email inbox ask tell', run: F.msgteacher, main: true },
   ];
   const grid = $('im-ndt-grid');
@@ -361,6 +385,12 @@
   }
   api('/api/my/showcases').then(function (r) {
     if (r && r.ok && r.enabled) { ACTIONS.find(function (a) { return a.id === 'showcase'; }).off = false; filter(); renderShowcaseStatus(r.cards || []); }
+  });
+  api('/api/my/checkin').then(function (r) {   // the Check in task shows only while a class's window is open and the student is not in yet
+    if (r && r.ok) {
+      OPEN = r.classes || [];
+      if (OPEN.some(function (c) { return c.status !== 'present' && c.status !== 'late'; })) { ACTIONS.find(function (a) { return a.id === 'checkin'; }).off = false; filter(); }
+    }
   });
   api('/api/my/prizes').then(function (r) {   // the Prize Draw entry shows only where the promotions module is on and the student has a record
     if (r && r.ok) { ACTIONS.find(function (a) { return a.id === 'prizes'; }).off = false; filter(); }

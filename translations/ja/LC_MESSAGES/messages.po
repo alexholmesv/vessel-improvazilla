@@ -3512,3 +3512,64 @@ msgstr "限定トロフィーの勝者はまだいません。"
 msgid "Improvazilla — Trophies"
 msgstr "Improvazilla — トロフィー"
 
+msgid "CHECK IN"
+msgstr "チェックイン"
+
+msgid "Ask your teacher for the code on their screen."
+msgstr "先生の画面に出ているコードを聞いてね。"
+
+msgid "CLASS CODE"
+msgstr "クラスコード"
+
+msgid "Check in"
+msgstr "チェックインする"
+
+msgid "4-digit class code"
+msgstr "4桁のクラスコード"
+
+msgid "You are in! Welcome to the stage."
+msgstr "入場完了！ステージへようこそ。"
+
+msgid "FRONT ROW! You were first through the door."
+msgstr "最前列！いちばん乗りです。"
+
+msgid "You are already checked in."
+msgstr "もうチェックイン済みです。"
+
+#, python-brace-format
+msgid "That code is not right. {n} tries left."
+msgstr "コードが違います。あと{n}回。"
+
+msgid "Too many wrong codes. Ask your teacher to check you in."
+msgstr "間違いが続きました。先生にチェックインしてもらってください。"
+
+msgid "Your teacher marked you absent. Ask them to change it."
+msgstr "先生が欠席にしています。変更をお願いしてください。"
+
+msgid "Check-in is closed for this class."
+msgstr "このクラスのチェックインは終了しました。"
+
+msgid "Show class code"
+msgstr "クラスコードを表示"
+
+msgid "Hide code"
+msgstr "コードを隠す"
+
+msgid "Could not load the code."
+msgstr "コードを読み込めませんでした。"
+
+msgid "Students type this in to check themselves in. It works from 15 minutes before class until 15 minutes after it ends."
+msgstr "生徒はこれを入力して自分でチェックインします。開始15分前から終了15分後まで使えます。"
+
+msgid "Self check-in"
+msgstr "セルフチェックイン"
+
+msgid "Check in to class"
+msgstr "クラスにチェックイン"
+
+msgid "Checked in"
+msgstr "チェックイン完了"
+
+msgid "Code shown"
+msgstr "コードを表示しました"
+

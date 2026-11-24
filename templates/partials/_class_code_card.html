@@ -1,0 +1,7 @@
+{# Class code for teachers (Phase 18.7). Hidden unless this teacher has a class today. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/checkin.css') }}">
+<section id="im-cc" class="nd-hide" style="margin-bottom:28px;" hidden>
+  <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('CLASS CODE') }}</h2>
+  <div class="im-panel" id="im-cc-list"></div>
+</section>
+<script src="{{ url_for('static', filename='js/checkin-code.js') }}" defer></script>

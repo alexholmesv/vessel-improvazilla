@@ -1,0 +1,15 @@
+/* Self check-in (Phase 18.7): student card + teacher class code. Tokens only. */
+.im-ci-class { padding: var(--im-sp-3) 0; border-top: 1px solid var(--im-line); }
+.im-ci-class:first-of-type { border-top: 0; }
+.im-ci-name { font-weight: 700; font-size: var(--im-t-body); margin: 0 0 var(--im-sp-2); }
+.im-ci-time { margin-left: var(--im-sp-2); font-family: var(--im-f-mono); font-size: 12px; color: var(--im-ink-500); }
+.im-ci-form { display: flex; gap: var(--im-sp-2); flex-wrap: wrap; align-items: center; }
+.im-ci-input { width: 7.5em; min-height: 48px; font-family: var(--im-f-mono); font-size: 24px; letter-spacing: .3em; text-align: center;
+  border: 2px solid var(--im-line-strong); border-radius: 4px; background: var(--im-paper-100); color: var(--im-ink-900); }
+.im-ci-msg { margin: var(--im-sp-2) 0 0; font-size: var(--im-t-body); }
+.im-ci-msg[data-ok="1"] { color: var(--im-teal-600); font-weight: 700; }
+.im-ci-msg[data-ok="0"] { color: var(--im-red-600); }
+.im-cc-code { font-family: var(--im-f-mono); font-size: 56px; font-weight: 800; letter-spacing: .25em; color: var(--im-ink-900); margin: var(--im-sp-2) 0; }
+.im-cc-row { display: flex; align-items: center; justify-content: space-between; gap: var(--im-sp-3); flex-wrap: wrap; padding: var(--im-sp-2) 0; border-top: 1px solid var(--im-line); }
+.im-cc-row:first-of-type { border-top: 0; }
+.im-self-tag { margin-left: var(--im-sp-2); font-family: var(--im-f-mono); font-size: 12px; font-weight: 700; color: var(--im-teal-600); }

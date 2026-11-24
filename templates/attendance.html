@@ -6,6 +6,7 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Improvazilla — Attendance') }}{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/checkin.css') }}">
 {% include 'partials/_showcase_badges.html' %}
 <style>
   #at-list { transition: opacity .15s ease; }
@@ -81,6 +82,10 @@
     body.textContent = '';
     if (!data.ok) { say(data.error || imT('Could not load attendance.'), false); return; }
     const people = data.attendees || [];
+    // Self check-ins (module may be off -> not ok -> no labels). Stage Managers/owners also get the IP address.
+    const selfMap = {};
+    const selfRes = await api('/api/attendance-sheet/self?class_id=' + encodeURIComponent(s.class_id) + '&date=' + encodeURIComponent(s.date));
+    if (selfRes && selfRes.ok) selfRes.self_checkins.forEach(c => { selfMap[c.client_id] = c; });
     if (!people.length) { body.appendChild(el('p', 'color:var(--im-ink-500);', imT('Nobody signed up yet.'))); return; }
     if (window.imShowcaseHeader) imShowcaseHeader(body, data.showcase);
     const matched = people.filter(a => a.client_id);
@@ -96,6 +101,12 @@
     people.forEach(a => {
       const row = el('div', 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--im-line);flex-wrap:wrap;');
       row.appendChild(el('span', 'font-size:16px;color:var(--im-ink-900);', a.name + (a.guests ? ' +' + a.guests : '') + (a.matched ? '' : ' — ' + imT('not matched, link on Meetup Aliases'))));
+      if (a.client_id && selfMap[a.client_id]) {
+        const c = selfMap[a.client_id], d = new Date(String(c.at || '').replace(' ', 'T') + 'Z');
+        const t = isNaN(d) ? '' : ' · ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const tag = el('span', null, imT('Self check-in') + t + (c.ip ? ' · ' + c.ip : '')); tag.className = 'im-self-tag';
+        row.firstChild.appendChild(tag);
+      }
       if (a.client_id) {
         const group = el('span', 'display:flex;gap:6px;');
         ['present', 'late', 'absent'].forEach(st => {
