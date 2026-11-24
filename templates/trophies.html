@@ -1,0 +1,44 @@
+{#- Backstage Trophies (Phase 18.6): the whole catalog, read-only. Stage Managers only (route-guarded).
+    Context: open_trophies[], exclusives[] ({slug, icon, name, description, points}), winners[] ({slug, moment, holder, when}).
+    Tables use .im-table; js/im-table-scroll.js makes them scroll sideways on phones. -#}
+{% extends "base.html" %}
+{% block title %}{{ _('Improvazilla — Trophies') }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/trophies.css') }}">
+<div class="im-tb">
+  <h1 class="im-display im-tb-title">{{ _('Trophies') }}</h1>
+  <p class="im-tb-hint">{{ _('Every trophy students can earn, what it takes, and the points it pays. Read-only.') }}</p>
+
+  <h2 class="im-tr-h3">{{ _('Open trophies') }} <span class="im-tb-sub">{{ _('Earned once each') }}</span></h2>
+  <table class="im-table nd-t-trophies">
+    <thead><tr><th>{{ _('Trophy') }}</th><th>{{ _('How to earn it') }}</th><th>{{ _('Points') }}</th></tr></thead>
+    <tbody>
+    {% for t in open_trophies %}
+      <tr><td class="im-tb-name"><span class="im-tr-icon" aria-hidden="true">{{ t.icon }}</span> {{ t.name }}</td>
+          <td>{{ t.description }}</td><td class="im-tb-pts">{{ t.points }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2 class="im-tr-h3">{{ _('Exclusive trophies') }} <span class="im-tb-sub">{{ _('Won again every time') }}</span></h2>
+  <p class="im-tb-hint">{{ _('One winner each time. Anyone can win them again at the next showcase, challenge or class.') }}</p>
+  <table class="im-table">
+    <thead><tr><th>{{ _('Trophy') }}</th><th>{{ _('How to earn it') }}</th><th>{{ _('Points') }}</th></tr></thead>
+    <tbody>
+    {% for t in exclusives %}
+      <tr><td class="im-tb-name"><span class="im-tr-icon" aria-hidden="true">{{ t.icon }}</span> {{ t.name }}</td>
+          <td>{{ t.description }}</td><td class="im-tb-pts">{{ t.points }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2 class="im-tr-h3">{{ _('Recent winners') }}</h2>
+  {% if winners %}
+    {% for w in winners %}
+    <p class="im-tr-taken-row"><strong>{{ w.holder }}</strong> · {{ w.moment }}</p>
+    {% endfor %}
+  {% else %}
+    <p class="im-tr-empty">{{ _('No exclusive winners yet.') }}</p>
+  {% endif %}
+</div>
+{% endblock %}

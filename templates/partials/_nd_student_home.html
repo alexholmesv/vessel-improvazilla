@@ -226,13 +226,27 @@
             c.appendChild(el('p', null, PB.attendance_count + ' ' + imT('sessions attended') + ' · ' + PB.challenges_count + ' ' + imT('challenges answered') + ' · ' + PB.challenges_wins + ' ' + imT('won')));
             c.appendChild(el('p', 'im-ndt-sub', next + ' ' + imT('points to your next 100')));
           } },
-        { title: imT('Your trophies'), nextLabel: imT('DONE'), build: function (body) {
+        { title: imT('Your trophies'), nextLabel: imT('NEXT'), build: function (body) {
             if (!TROPHIES.length) { bigCard(body, imT('No trophies yet. Keep showing up!')); return; }
             TROPHIES.forEach(function (t) {
               const c = el('div', 'im-ndt-bigcard');
               c.appendChild(el('p', 'im-ndt-big', t.icon + ' ' + t.name));
               c.appendChild(el('p', 'im-ndt-sub', t.desc || ''));
               body.appendChild(c);
+            });
+          } },
+        { title: imT('Up for grabs'), nextLabel: imT('DONE'), build: function (body) {
+            api('/api/my/trophies').then(function (r) {
+              const list = (r && r.ok && r.up_for_grabs) || [];
+              if (!list.length) { bigCard(body, imT('Nothing to grab right now. Check back soon.')); return; }
+              list.forEach(function (t) {
+                const c = el('div', 'im-ndt-bigcard');
+                c.appendChild(el('p', 'im-ndt-big', t.icon + ' ' + t.name));
+                c.appendChild(el('p', 'im-ndt-sub', t.trigger || ''));
+                if (t.kind === 'exclusive') c.appendChild(el('p', 'im-ndt-sub', imT('Only one winner each time') + (t.moments && t.moments.length ? ' · ' + imT('Open now') + ': ' + t.moments[0] : '')));
+                else if (t.progress) c.appendChild(el('p', 'im-ndt-sub', t.progress.have + ' / ' + t.progress.need));
+                body.appendChild(c);
+              });
             });
           } }] });
   };

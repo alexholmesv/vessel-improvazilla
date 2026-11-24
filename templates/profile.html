@@ -96,7 +96,20 @@
   </section>
   {% endif %}
 
-  <section class="nd-hide">
+  {% if feature_enabled(g.tenant, 'trophy_scheme') %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/trophies.css') }}">
+  <section id="im-tr" class="nd-hide" style="margin-bottom:24px;" hidden>
+    <h2 class="im-tr-h2">{{ _('TROPHIES') }}</h2>
+    <div id="im-tr-earned" class="im-tr-earned-box"></div>
+    <h3 class="im-tr-h3">{{ _('UP FOR GRABS') }}</h3>
+    <div id="im-tr-grabs" class="im-tr-grabs"></div>
+    <h3 class="im-tr-h3">{{ _('RECENTLY TAKEN') }}</h3>
+    <div id="im-tr-taken"></div>
+  </section>
+  <script src="{{ url_for('static', filename='js/trophies-section.js') }}" defer></script>
+  {% endif %}
+
+  <section id="im-tr-legacy" class="nd-hide">
     <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('ACHIEVEMENTS') }}</h2>
     {% if not trophies %}
     <p style="margin:0;color:var(--im-ink-500);font-size:16px;">{{ _('No trophies yet — keep showing up!') }}</p>

@@ -4571,3 +4571,387 @@ msgstr ""
 #: vessel_engine/modules/promotions/notify.py
 msgid "there"
 msgstr ""
+
+#: instances/improvazilla/static/js/redeem-points.js
+msgid "Not yet"
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "Nothing to grab right now. Check back soon."
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "Only one winner each time"
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "Open now"
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "No one has taken an exclusive trophy yet."
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "Up for grabs"
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "TROPHIES"
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "UP FOR GRABS"
+msgstr ""
+
+#: instances/improvazilla/templates/profile.html
+msgid "RECENTLY TAKEN"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "First Scene"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Accept your very first challenge"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "First \"Yes, And…\""
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Submit your first challenge response"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Scene Veteran"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Accept 5 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Stage Regular"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Accept 10 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Daredevil"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Accept 15 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Unstoppable"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Accept 20 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Crowd Pleaser"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Win your first challenge"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Five-Time Champion"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Win 5 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Decathlon Victor"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Win 10 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Fifteen-Laurel Star"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Win 15 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Grand Champion"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Win 20 challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Crowd Favorite"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Get 10 favorites on your responses"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Social Butterfly"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Rate 5 different challenges"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Iron Will"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Respond within 10 seconds of accepting"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Rising Star"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Earn 50 points over time"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Improv Adept"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Earn 150 points over time"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Improv Master"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Earn 300 points over time"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Curtain Up"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend your very first class"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Regular Cast Member"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 10 classes"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Ensemble Backbone"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 25 classes"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Half-Century Hero"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 50 classes"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Centurion of the Stage"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 100 classes"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Hot Streak"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 6 sessions of a class in a row"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "On a Roll"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 9 sessions of a class in a row"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Unmissable"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 12 sessions of a class in a row"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Clockwork Cast"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 14 sessions of a class in a row"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Iron Attendance"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Miss no class for 3 months"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Perfect Attendance"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend every class in a term without missing a single session"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Opening Night"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend your first showcase"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Showcase Trio"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 3 sessions in a row in a showcase unit"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Showcase Regular"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 5 showcases"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Showcase Headliner"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 10 showcases"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Showcase Legend"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Attend 20 showcases"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Early Bird"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Be the first to sign up for a showcase"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "First Responder"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Send the first response to a new challenge"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Challenge Champion"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Win a challenge with the most votes"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Front Row"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Be the first to check in to a class session"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Trophies"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Every trophy students can earn, what it takes, and the points it pays. Read-only."
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Open trophies"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Exclusive trophies"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "One winner each time. Anyone can win them again at the next showcase, challenge or class."
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Trophy"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "How to earn it"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Points"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Earned once each"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Won again every time"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "Recent winners"
+msgstr ""
+
+#: vessel_engine/modules/trophy_scheme/config.py
+msgid "No exclusive winners yet."
+msgstr ""
+
+#: instances/improvazilla/templates/trophies.html
+msgid "Improvazilla — Trophies"
+msgstr ""

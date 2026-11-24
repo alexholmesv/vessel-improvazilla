@@ -102,6 +102,11 @@
       {{ _('Prizes') }}
     </a>
     {% endif %}
+    {% if view_as_sm | default(true) and (feature_enabled is defined) and feature_enabled(g.tenant, 'trophy_scheme') %}
+    <a href="/backstage/trophies" class="nav-item {% if request.path == '/backstage/trophies' %}active{% endif %}">
+      {{ _('Trophies') }}
+    </a>
+    {% endif %}
     {% if view_can_finances | default(can_view_finances) %}
     <a href="/backstage/activity-log" class="nav-item {% if request.path == '/backstage/activity-log' %}active{% endif %}">
       {{ _('Activity Log') }}

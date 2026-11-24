@@ -3224,3 +3224,291 @@ msgstr "送信元:%(brand)s"
 msgid "there"
 msgstr "ご参加のみなさん"
 
+msgid "Not yet"
+msgstr "まだやめとく"
+
+msgid "Nothing to grab right now. Check back soon."
+msgstr "いまはゲットできるものがありません。また見てね。"
+
+msgid "Only one winner each time"
+msgstr "毎回、勝者は1人だけ"
+
+msgid "Open now"
+msgstr "受付中"
+
+msgid "No one has taken an exclusive trophy yet."
+msgstr "限定トロフィーはまだ誰も獲得していません。"
+
+msgid "Up for grabs"
+msgstr "ゲットのチャンス"
+
+msgid "TROPHIES"
+msgstr "トロフィー"
+
+msgid "UP FOR GRABS"
+msgstr "ゲットのチャンス"
+
+msgid "RECENTLY TAKEN"
+msgstr "最近の獲得者"
+
+msgid "First Scene"
+msgstr "はじめてのシーン"
+
+msgid "Accept your very first challenge"
+msgstr "はじめてのチャレンジを受ける"
+
+msgid "First \"Yes, And…\""
+msgstr "はじめての「イエス、アンド…」"
+
+msgid "Submit your first challenge response"
+msgstr "はじめてチャレンジに回答する"
+
+msgid "Scene Veteran"
+msgstr "シーンのベテラン"
+
+msgid "Accept 5 challenges"
+msgstr "チャレンジを5回受ける"
+
+msgid "Stage Regular"
+msgstr "ステージの常連"
+
+msgid "Accept 10 challenges"
+msgstr "チャレンジを10回受ける"
+
+msgid "Daredevil"
+msgstr "怖いもの知らず"
+
+msgid "Accept 15 challenges"
+msgstr "チャレンジを15回受ける"
+
+msgid "Unstoppable"
+msgstr "止まらない"
+
+msgid "Accept 20 challenges"
+msgstr "チャレンジを20回受ける"
+
+msgid "Crowd Pleaser"
+msgstr "客席を沸かせる人"
+
+msgid "Win your first challenge"
+msgstr "はじめてチャレンジに勝つ"
+
+msgid "Five-Time Champion"
+msgstr "5回優勝"
+
+msgid "Win 5 challenges"
+msgstr "チャレンジに5回勝つ"
+
+msgid "Decathlon Victor"
+msgstr "10回優勝"
+
+msgid "Win 10 challenges"
+msgstr "チャレンジに10回勝つ"
+
+msgid "Fifteen-Laurel Star"
+msgstr "月桂冠15個のスター"
+
+msgid "Win 15 challenges"
+msgstr "チャレンジに15回勝つ"
+
+msgid "Grand Champion"
+msgstr "グランドチャンピオン"
+
+msgid "Win 20 challenges"
+msgstr "チャレンジに20回勝つ"
+
+msgid "Crowd Favorite"
+msgstr "みんなのお気に入り"
+
+msgid "Get 10 favorites on your responses"
+msgstr "回答に「お気に入り」を10個もらう"
+
+msgid "Social Butterfly"
+msgstr "社交の蝶"
+
+msgid "Rate 5 different challenges"
+msgstr "5つの別々のチャレンジを評価する"
+
+msgid "Iron Will"
+msgstr "鉄の意志"
+
+msgid "Respond within 10 seconds of accepting"
+msgstr "受けてから10秒以内に回答する"
+
+msgid "Rising Star"
+msgstr "ライジングスター"
+
+msgid "Earn 50 points over time"
+msgstr "累計で50ポイントをためる"
+
+msgid "Improv Adept"
+msgstr "インプロの達人"
+
+msgid "Earn 150 points over time"
+msgstr "累計で150ポイントをためる"
+
+msgid "Improv Master"
+msgstr "インプロのマスター"
+
+msgid "Earn 300 points over time"
+msgstr "累計で300ポイントをためる"
+
+msgid "Curtain Up"
+msgstr "開幕"
+
+msgid "Attend your very first class"
+msgstr "はじめてのクラスに出る"
+
+msgid "Regular Cast Member"
+msgstr "レギュラーキャスト"
+
+msgid "Attend 10 classes"
+msgstr "クラスに10回出る"
+
+msgid "Ensemble Backbone"
+msgstr "アンサンブルの背骨"
+
+msgid "Attend 25 classes"
+msgstr "クラスに25回出る"
+
+msgid "Half-Century Hero"
+msgstr "50回のヒーロー"
+
+msgid "Attend 50 classes"
+msgstr "クラスに50回出る"
+
+msgid "Centurion of the Stage"
+msgstr "ステージの百人隊長"
+
+msgid "Attend 100 classes"
+msgstr "クラスに100回出る"
+
+msgid "Hot Streak"
+msgstr "絶好調"
+
+msgid "Attend 6 sessions of a class in a row"
+msgstr "同じクラスに6回連続で出る"
+
+msgid "On a Roll"
+msgstr "波に乗ってる"
+
+msgid "Attend 9 sessions of a class in a row"
+msgstr "同じクラスに9回連続で出る"
+
+msgid "Unmissable"
+msgstr "見逃せない人"
+
+msgid "Attend 12 sessions of a class in a row"
+msgstr "同じクラスに12回連続で出る"
+
+msgid "Clockwork Cast"
+msgstr "時計仕掛けのキャスト"
+
+msgid "Attend 14 sessions of a class in a row"
+msgstr "同じクラスに14回連続で出る"
+
+msgid "Iron Attendance"
+msgstr "鉄の皆勤"
+
+msgid "Miss no class for 3 months"
+msgstr "3か月間、1回も休まない"
+
+msgid "Perfect Attendance"
+msgstr "パーフェクト出席"
+
+msgid "Attend every class in a term without missing a single session"
+msgstr "1学期のクラスを1回も休まず全部出る"
+
+msgid "Opening Night"
+msgstr "初日"
+
+msgid "Attend your first showcase"
+msgstr "はじめてのショーケースに出る"
+
+msgid "Showcase Trio"
+msgstr "ショーケース・トリオ"
+
+msgid "Attend 3 sessions in a row in a showcase unit"
+msgstr "ショーケースのユニットで3回連続で出る"
+
+msgid "Showcase Regular"
+msgstr "ショーケースの常連"
+
+msgid "Attend 5 showcases"
+msgstr "ショーケースに5回出る"
+
+msgid "Showcase Headliner"
+msgstr "ショーケースのヘッドライナー"
+
+msgid "Attend 10 showcases"
+msgstr "ショーケースに10回出る"
+
+msgid "Showcase Legend"
+msgstr "ショーケースの伝説"
+
+msgid "Attend 20 showcases"
+msgstr "ショーケースに20回出る"
+
+msgid "Early Bird"
+msgstr "早起きの鳥"
+
+msgid "Be the first to sign up for a showcase"
+msgstr "ショーケースに一番乗りで申し込む"
+
+msgid "First Responder"
+msgstr "ファーストレスポンダー"
+
+msgid "Send the first response to a new challenge"
+msgstr "新しいチャレンジに一番に回答する"
+
+msgid "Challenge Champion"
+msgstr "チャレンジ王"
+
+msgid "Win a challenge with the most votes"
+msgstr "最多票でチャレンジに勝つ"
+
+msgid "Front Row"
+msgstr "最前列"
+
+msgid "Be the first to check in to a class session"
+msgstr "クラスに一番乗りでチェックインする"
+
+msgid "Trophies"
+msgstr "トロフィー"
+
+msgid "Every trophy students can earn, what it takes, and the points it pays. Read-only."
+msgstr "生徒がもらえるトロフィーの一覧です。条件とポイントも載っています。閲覧のみ。"
+
+msgid "Open trophies"
+msgstr "だれでも狙えるトロフィー"
+
+msgid "Exclusive trophies"
+msgstr "限定トロフィー"
+
+msgid "One winner each time. Anyone can win them again at the next showcase, challenge or class."
+msgstr "毎回、勝者は1人だけ。次のショーケース、チャレンジ、クラスでまた誰でも狙えます。"
+
+msgid "Trophy"
+msgstr "トロフィー"
+
+msgid "How to earn it"
+msgstr "もらい方"
+
+msgid "Points"
+msgstr "ポイント"
+
+msgid "Earned once each"
+msgstr "各1回だけ"
+
+msgid "Won again every time"
+msgstr "毎回もらえる"
+
+msgid "Recent winners"
+msgstr "最近の勝者"
+
+msgid "No exclusive winners yet."
+msgstr "限定トロフィーの勝者はまだいません。"
+
+msgid "Improvazilla — Trophies"
+msgstr "Improvazilla — トロフィー"
+
