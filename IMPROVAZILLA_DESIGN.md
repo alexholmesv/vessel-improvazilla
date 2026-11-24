@@ -93,3 +93,7 @@ Every Improvazilla email must look like Improvazilla, and its styling is Tailwin
 
 ## Prize Draw page (2026-11-20)
 `/redeem-points` (link card on Profile only, no sidebar entry). Tokens only, styles in `static/css/promotions.css`, logic in `static/js/redeem-points.js`. Balance banner, one DRAW button (random prize the student can afford, confirm via `imConfirm`), reel animation (skipped under reduced motion), then a win modal: "YES, AND... YOU WON!", the prize ticket (prize name large, badge, `XXX-XXX` code, cost, date), confetti (`window.ndConfetti`), Save ticket (canvas PNG, colours read from tokens), Print ticket (`#rp-print` + `@media print`), Esc/Back closes. "My tickets" lists past tickets with View ticket; staff mark a ticket used by code.
+
+
+## Phones (2026-11-23)
+Every new view is checked at ~390px before commit. Tables: just use `<table class="im-table">`; `js/im-table-scroll.js` wraps it in `.im-table-scroll` (sideways scroll, 560px floor). Never put `display:block` on a table.

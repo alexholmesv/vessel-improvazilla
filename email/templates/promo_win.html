@@ -1,21 +1,21 @@
 {#- Promotion win email. Tailwind classes only; the engine inlines email/tailwind-build.css at send time.
-    Context: brand, headline, student_name, intro[], title, badge, code, cost, balance, outro[] -#}
+    Context: headline, presents, greeting, intro[], prize_label, title, badge, ticket_label, cost_label, spent, balance_label, outro[], sent_by (all pre-translated) -#}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-im-surface-100">
  <tr><td align="center" class="p-6">
   <table role="presentation" width="540" cellpadding="0" cellspacing="0" border="0" class="w-full max-w-email bg-im-surface-200 border-4 border-solid border-im-ink-900 rounded-md">
    <tr><td class="bg-im-red-600 px-7 py-6 border-0 border-b-4 border-solid border-im-ink-900">
-     <p class="m-0 mb-2 font-sans text-xs font-bold uppercase tracking-widest text-im-gold-300">Studio Gokko presents</p>
+     <p class="m-0 mb-2 font-sans text-xs font-bold uppercase tracking-widest text-im-gold-300">{{ presents }}</p>
      <h1 class="m-0 font-display text-3xl font-normal uppercase leading-tight text-im-surface-200">{{ headline }}</h1>
    </td></tr>
    <tr><td class="bg-im-gold-500 border-0 border-b-4 border-solid border-im-ink-900 text-[0px] leading-none h-2">&nbsp;</td></tr>
    <tr><td class="px-7 pt-6 pb-2">
-     <p class="m-0 mb-3 font-sans text-base text-im-ink-900">Hi {{ student_name }},</p>
+     <p class="m-0 mb-3 font-sans text-base text-im-ink-900">{{ greeting }}</p>
      {% for p in intro %}<p class="m-0 mb-3 font-sans text-base leading-relaxed text-im-ink-900">{{ p }}</p>{% endfor %}
    </td></tr>
    <tr><td class="px-7 py-3">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-im-gold-300 border-4 border-dashed border-im-ink-900 rounded-md">
      <tr><td align="center" class="px-4 pt-5 pb-1">
-       <p class="m-0 font-sans text-xs font-bold uppercase tracking-widest text-im-ink-700">Your prize</p>
+       <p class="m-0 font-sans text-xs font-bold uppercase tracking-widest text-im-ink-700">{{ prize_label }}</p>
      </td></tr>
      <tr><td align="center" class="px-4 py-1">
        <p class="m-0 font-display text-5xl font-normal uppercase leading-none text-im-ink-900">{{ title }}</p>
@@ -24,18 +24,18 @@
        <span class="font-sans text-lg font-extrabold uppercase tracking-widest text-im-surface-200 bg-im-red-600 border-2 border-solid border-im-ink-900 rounded-md px-4 py-1">{{ badge }}</span>
      </td></tr>
      <tr><td align="center" class="px-4 pb-5">
-       <p class="m-0 font-mono text-lg font-bold tracking-widest text-im-ink-900">TICKET {{ code }}</p>
+       <p class="m-0 font-mono text-lg font-bold tracking-widest text-im-ink-900">{{ ticket_label }}</p>
      </td></tr>
     </table>
    </td></tr>
    <tr><td align="center" class="px-7 pt-2 pb-3">
-     <p class="m-0 font-sans text-base text-im-ink-900"><strong class="text-xl font-extrabold">{{ cost }} Yes-And points</strong> spent &middot; <strong class="font-extrabold">{{ balance }}</strong> left</p>
+     <p class="m-0 font-sans text-base text-im-ink-900"><strong class="text-xl font-extrabold">{{ cost_label }}</strong> {{ spent }} &middot; <strong class="font-extrabold">{{ balance_label }}</strong></p>
    </td></tr>
    <tr><td class="px-7 pt-2 pb-2">
      {% for p in outro %}<p class="m-0 mb-3 font-sans text-base leading-relaxed text-im-ink-900">{{ p }}</p>{% endfor %}
    </td></tr>
    <tr><td class="px-4"><div class="border-0 border-t-2 border-dashed border-im-ink-500 h-0 leading-none text-[0px]">&nbsp;</div></td></tr>
-   <tr><td class="bg-im-surface-300 px-7 py-4 font-sans text-xs text-im-ink-500">Sent by {{ brand }}.</td></tr>
+   <tr><td class="bg-im-surface-300 px-7 py-4 font-sans text-xs text-im-ink-500">{{ sent_by }}</td></tr>
   </table>
  </td></tr>
 </table>

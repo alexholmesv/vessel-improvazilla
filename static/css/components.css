@@ -645,7 +645,18 @@ button, [role="button"], .im-btn-primary, .im-btn-outline { min-height: 32px; }
 .im-statcard .im-stat-label { overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 600px) {
   .im-statgrid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
-  .im-table { display: block; max-width: 100%; overflow-x: auto; }
-  .im-table td, .im-table th { overflow-wrap: anywhere; }
   .im-table .im-btn-outline, .im-table .im-btn-primary, .im-table .im-btn-danger { white-space: normal; }
+}
+
+/* ── Tables on phones (2026-11-23) ──
+   WHY: `display:block; overflow-x:auto` on the <table> itself squeezed every column to the screen width and
+   broke words letter by letter. Tables are now wrapped by im-table-scroll.js in a scroller; the table keeps
+   its natural layout with a floor width, so the wrapper scrolls sideways and all columns stay readable. */
+.im-table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.im-table-scroll:focus-visible { outline: 3px solid var(--im-gold-500); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .im-table-scroll > .im-table { min-width: 560px; }
+  .im-table th, .im-table td { padding: 10px 10px; overflow-wrap: normal; word-break: normal; }
+  .im-table th { white-space: nowrap; }
+  .im-table td .im-btn-outline, .im-table td .im-btn-primary, .im-table td .im-btn-danger { white-space: nowrap; }
 }

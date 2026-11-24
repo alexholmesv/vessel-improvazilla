@@ -3033,3 +3033,194 @@ msgstr "登録のメールアドレスに、一度だけ使えるリンクを送
 msgid "Reset link sent to"
 msgstr "リセットリンクを送信しました："
 
+msgid "Improvazilla — Prizes"
+msgstr "Improvazilla — プライズ"
+
+msgid "Prizes"
+msgstr "プライズ"
+
+msgid "PRIZE SHELF"
+msgstr "プライズ棚"
+
+msgid "What your performers can win with their Yes-And points. They don’t pick, the universe does. You stock the shelf."
+msgstr "パフォーマーがYes-Andポイントで当てられる景品です。選ぶのは本人ではなく宇宙。あなたは棚を整えるだけ。"
+
+msgid "GOT A TICKET?"
+msgstr "チケットをお持ちですか？"
+
+msgid "Type the code on it to see who won what, then mark it used."
+msgstr "チケットのコードを入力すると、誰が何を当てたか確認でき、使用済みにできます。"
+
+msgid "e.g. KQ7-M2P"
+msgstr "例：KQ7-M2P"
+
+msgid "Ticket code"
+msgstr "チケットコード"
+
+msgid "CHECK"
+msgstr "確認"
+
+msgid "ON THE SHELF"
+msgstr "棚にあるもの"
+
+msgid "ADD A PRIZE"
+msgstr "景品を追加"
+
+msgid "NO PRIZES YET"
+msgstr "まだ景品がありません"
+
+msgid "The shelf is bare. Add the first prize and give them something to say yes to."
+msgstr "棚はからっぽです。最初の景品を追加して、イエスと言いたくなる理由を用意しましょう。"
+
+msgid "Prize"
+msgstr "景品"
+
+msgid "Cost"
+msgstr "必要ポイント"
+
+msgid "How often"
+msgstr "頻度"
+
+msgid "Left"
+msgstr "残り"
+
+msgid "WHO WON WHAT"
+msgstr "誰が何を当てた？"
+
+msgid "Newest first. Tickets are used at the desk."
+msgstr "新しい順です。チケットは受付で使います。"
+
+msgid "No wins yet. The first one is coming."
+msgstr "まだ当選者はいません。最初の1人はもうすぐ。"
+
+msgid "Ticket"
+msgstr "チケット"
+
+msgid "Won"
+msgstr "当選日"
+
+msgid "Add Prize"
+msgstr "景品を追加"
+
+msgid "Edit Prize"
+msgstr "景品を編集"
+
+msgid "Prize name"
+msgstr "景品名"
+
+msgid "e.g. A free drink at the next showcase"
+msgstr "例：次のショーケースでドリンク1杯無料"
+
+msgid "Badge (the big words on the card, e.g. FREE DRINK)"
+msgstr "バッジ（カードの大きな文字。例：ドリンク無料）"
+
+msgid "Cost in Yes-And points"
+msgstr "必要なYes-Andポイント"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Icon"
+msgstr "アイコン"
+
+msgid "How often can one performer win it?"
+msgstr "1人が当てられる回数は？"
+
+msgid "Once each"
+msgstr "1人1回"
+
+msgid "As often as they like"
+msgstr "何度でも"
+
+msgid "In stock"
+msgstr "在庫数"
+
+msgid "Leave empty for no limit."
+msgstr "空欄なら無制限です。"
+
+msgid "Save Prize"
+msgstr "景品を保存"
+
+msgid "Cut this prize?"
+msgstr "この景品を削除しますか？"
+
+msgid "leaves the shelf for good. Tickets already won stay valid."
+msgstr "は棚から完全に外れます。すでに当選したチケットは有効なままです。"
+
+msgid "No limit"
+msgstr "無制限"
+
+#, python-brace-format
+msgid "{left} of {total} left"
+msgstr "残り {left} / {total}"
+
+msgid "Not used yet"
+msgstr "未使用"
+
+msgid "Used"
+msgstr "使用済み"
+
+msgid "MARK USED"
+msgstr "使用済みにする"
+
+msgid "UNDO"
+msgstr "取り消す"
+
+msgid "Won by"
+msgstr "当選者："
+
+msgid "Used on"
+msgstr "使用日："
+
+msgid "Enter the code first."
+msgstr "先にコードを入力してください。"
+
+msgid "Prize draw"
+msgstr "プライズ抽選"
+
+#, python-format
+msgid "Yes, and... you won: %(title)s!"
+msgstr "イエス、アンド…当選しました:%(title)s!"
+
+msgid "The universe said YES, AND..."
+msgstr "宇宙が「イエス、アンド…」と言いました"
+
+#, python-format
+msgid "You pulled the lever of destiny and the scene partner of fate gave you: %(title)s (%(badge)s). It cost %(cost)s Yes-And points, which leaves you with %(balance)s. Your ticket code is %(code)s: show it to a Stage Manager to collect, or save and print the full ticket from Redeem points. Keep it as proof that you committed to the bit."
+msgstr "運命のレバーを引いたら、運命のシーンパートナーが「%(title)s(%(badge)s)」をくれました。Yes-Andポイントを%(cost)s使って、残りは%(balance)sです。チケットコードは%(code)sです。ステージマネージャーに見せて受け取るか、ポイント交換ページからチケットを保存・印刷してください。ボケに全力で乗った証拠として大事にとっておいてくださいね。"
+
+msgid "You said yes to the draw, and the draw said yes right back."
+msgstr "抽選に「イエス」と答えたら、抽選も「イエス」と返してくれました。"
+
+msgid "Show this ticket to a Stage Manager to collect your prize, or save and print it from Redeem points. Keep it as proof that you committed to the bit."
+msgstr "このチケットをステージマネージャーに見せて賞品を受け取るか、ポイント交換ページから保存・印刷してください。ボケに全力で乗った証拠として大事にとっておいてくださいね。"
+
+msgid "Your prize"
+msgstr "あなたの賞品"
+
+#, python-format
+msgid "TICKET %(code)s"
+msgstr "チケット %(code)s"
+
+#, python-format
+msgid "%(cost)s Yes-And points"
+msgstr "%(cost)s Yes-Andポイント"
+
+msgid "spent"
+msgstr "使用"
+
+#, python-format
+msgid "%(balance)s left"
+msgstr "残り%(balance)s"
+
+#, python-format
+msgid "Hi %(name)s,"
+msgstr "%(name)sさん、こんにちは。"
+
+#, python-format
+msgid "Sent by %(brand)s."
+msgstr "送信元:%(brand)s"
+
+msgid "there"
+msgstr "ご参加のみなさん"
+

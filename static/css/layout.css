@@ -101,7 +101,6 @@ body {
 @media (max-width: 640px) {
   /* WHY: wide tables (Performers, Activity Log, Finances, Classes) pushed the
      whole page sideways; let the table itself scroll instead. */
-  .im-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .im-btn-primary, .im-btn-outline, .im-btn-danger { max-width: 100%; white-space: normal; }
 }
 

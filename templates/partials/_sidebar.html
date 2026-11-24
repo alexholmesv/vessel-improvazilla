@@ -97,6 +97,11 @@
     <a href="/backstage/scene-library" class="nav-item {% if request.path == '/backstage/scene-library' %}active{% endif %}">
       {{ _('Scene Library') }}
     </a>
+    {% if view_as_sm | default(true) and (feature_enabled is defined) and feature_enabled(g.tenant, 'promotions') %}
+    <a href="/promotions" class="nav-item {% if request.path == '/promotions' %}active{% endif %}">
+      {{ _('Prizes') }}
+    </a>
+    {% endif %}
     {% if view_can_finances | default(can_view_finances) %}
     <a href="/backstage/activity-log" class="nav-item {% if request.path == '/backstage/activity-log' %}active{% endif %}">
       {{ _('Activity Log') }}

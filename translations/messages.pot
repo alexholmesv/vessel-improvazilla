@@ -4327,3 +4327,247 @@ msgstr ""
 #: templates/admin.html
 msgid "Reset link sent to"
 msgstr ""
+
+#: templates/promotions.html
+msgid "Improvazilla — Prizes"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Prizes"
+msgstr ""
+
+#: templates/promotions.html
+msgid "PRIZE SHELF"
+msgstr ""
+
+#: templates/promotions.html
+msgid "What your performers can win with their Yes-And points. They don’t pick, the universe does. You stock the shelf."
+msgstr ""
+
+#: templates/promotions.html
+msgid "GOT A TICKET?"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Type the code on it to see who won what, then mark it used."
+msgstr ""
+
+#: templates/promotions.html
+msgid "e.g. KQ7-M2P"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Ticket code"
+msgstr ""
+
+#: templates/promotions.html
+msgid "CHECK"
+msgstr ""
+
+#: templates/promotions.html
+msgid "ON THE SHELF"
+msgstr ""
+
+#: templates/promotions.html
+msgid "ADD A PRIZE"
+msgstr ""
+
+#: templates/promotions.html
+msgid "NO PRIZES YET"
+msgstr ""
+
+#: templates/promotions.html
+msgid "The shelf is bare. Add the first prize and give them something to say yes to."
+msgstr ""
+
+#: templates/promotions.html
+msgid "Prize"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Cost"
+msgstr ""
+
+#: templates/promotions.html
+msgid "How often"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Left"
+msgstr ""
+
+#: templates/promotions.html
+msgid "WHO WON WHAT"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Newest first. Tickets are used at the desk."
+msgstr ""
+
+#: templates/promotions.html
+msgid "No wins yet. The first one is coming."
+msgstr ""
+
+#: templates/promotions.html
+msgid "Ticket"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Won"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Add Prize"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Edit Prize"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Prize name"
+msgstr ""
+
+#: templates/promotions.html
+msgid "e.g. A free drink at the next showcase"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Badge (the big words on the card, e.g. FREE DRINK)"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Cost in Yes-And points"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Details"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Icon"
+msgstr ""
+
+#: templates/promotions.html
+msgid "How often can one performer win it?"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Once each"
+msgstr ""
+
+#: templates/promotions.html
+msgid "As often as they like"
+msgstr ""
+
+#: templates/promotions.html
+msgid "In stock"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Leave empty for no limit."
+msgstr ""
+
+#: templates/promotions.html
+msgid "Save Prize"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Cut this prize?"
+msgstr ""
+
+#: templates/promotions.html
+msgid "leaves the shelf for good. Tickets already won stay valid."
+msgstr ""
+
+#: templates/promotions.html
+msgid "No limit"
+msgstr ""
+
+#: templates/promotions.html
+msgid "{left} of {total} left"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Not used yet"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Used"
+msgstr ""
+
+#: templates/promotions.html
+msgid "MARK USED"
+msgstr ""
+
+#: templates/promotions.html
+msgid "UNDO"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Won by"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Used on"
+msgstr ""
+
+#: templates/promotions.html
+msgid "Enter the code first."
+msgstr ""
+
+#: templates/partials/_nd_student_home.html
+msgid "Prize draw"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "Yes, and... you won: %(title)s!"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "The universe said YES, AND..."
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "You pulled the lever of destiny and the scene partner of fate gave you: %(title)s (%(badge)s). It cost %(cost)s Yes-And points, which leaves you with %(balance)s. Your ticket code is %(code)s: show it to a Stage Manager to collect, or save and print the full ticket from Redeem points. Keep it as proof that you committed to the bit."
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "You said yes to the draw, and the draw said yes right back."
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "Show this ticket to a Stage Manager to collect your prize, or save and print it from Redeem points. Keep it as proof that you committed to the bit."
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "Your prize"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "TICKET %(code)s"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "%(cost)s Yes-And points"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "spent"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "%(balance)s left"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "Hi %(name)s,"
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "Sent by %(brand)s."
+msgstr ""
+
+#: vessel_engine/modules/promotions/notify.py
+msgid "there"
+msgstr ""

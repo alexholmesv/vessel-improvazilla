@@ -1,0 +1,104 @@
+{#
+  promotions.html — Improvazilla "Prize Shelf": the Stage Manager's maintainer for promotions (Phase 17.5, 2026-11-23).
+  Route: vessel_engine/modules/promotions/routes.py::promotions_page() (/promotions, Backstage, Stage Managers + owners).
+  Data: GET /api/promotions, GET /api/promotions/redemptions, GET /api/promotions/tickets/lookup, and the POST endpoints
+  next to them; all wired in static/js/promotions-admin.js. Styles: static/css/promotions.css (tokens only).
+  ND mode: the prize list becomes one card at a time (same pattern as the Scene Library); the edit form is the same
+  slide-over, which nd-wizard.js turns into a step flow. The ticket check stays on top in both modes.
+#}
+{% extends "base.html" %}
+{% block title %}{{ _('Improvazilla — Prizes') }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/promotions.css') }}">
+<div id="pa-page" class="im-pa">
+  <h1 class="im-display im-pa-title">{{ _('PRIZE SHELF') }}</h1>
+  <p class="im-pa-hint">{{ _('What your performers can win with their Yes-And points. They don’t pick, the universe does. You stock the shelf.') }}</p>
+  <p id="pa-status" class="im-pa-status" role="status" aria-live="polite" hidden></p>
+
+  <section class="im-panel im-pa-ticket" aria-labelledby="pa-ticket-h">
+    <h2 id="pa-ticket-h" class="im-pa-h2">{{ _('GOT A TICKET?') }}</h2>
+    <p class="im-pa-hint">{{ _('Type the code on it to see who won what, then mark it used.') }}</p>
+    <div class="im-pa-row">
+      <input id="pa-code" class="im-input im-pa-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"
+             placeholder="{{ _('e.g. KQ7-M2P') }}" aria-label="{{ _('Ticket code') }}">
+      <button type="button" id="pa-check" class="im-btn-primary">{{ _('CHECK') }}</button>
+    </div>
+    <div id="pa-ticket-result" class="im-pa-result" hidden></div>
+  </section>
+
+  <div class="im-pa-bar">
+    <h2 class="im-pa-h2">{{ _('ON THE SHELF') }}</h2>
+    <button type="button" id="pa-add" class="im-btn-primary">{{ _('ADD A PRIZE') }}</button>
+  </div>
+
+  <div id="pa-empty" class="im-empty" hidden>
+    <div class="im-display" style="font-size:22px;">{{ _('NO PRIZES YET') }}</div>
+    <p style="margin:0;max-width:420px;color:var(--im-ink-500);font-size:16px;">{{ _('The shelf is bare. Add the first prize and give them something to say yes to.') }}</p>
+  </div>
+
+  {% if nd_declutter %}
+  <div class="im-nd-modal-card im-pa-nd" id="pa-nd">
+    <p class="im-ndt-count" id="pa-nd-count" aria-live="polite"></p>
+    <div id="pa-nd-card" class="im-ndt-bigcard" style="text-align:center;"></div>
+    <div class="im-ndt-nav">
+      <button type="button" class="im-btn-outline" id="pa-nd-prev">{{ _('BACK') }}</button>
+      <button type="button" class="im-btn-primary" id="pa-nd-next">{{ _('NEXT') }}</button>
+    </div>
+    {% include 'partials/_nd_exit.html' %}
+  </div>
+  {% else %}
+  <div class="im-pa-scroll">
+    <table class="im-table" id="pa-table" hidden>
+      <thead><tr><th>{{ _('Prize') }}</th><th>{{ _('Cost') }}</th><th>{{ _('How often') }}</th><th>{{ _('Left') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead>
+      <tbody id="pa-body"></tbody>
+    </table>
+  </div>
+
+  <h2 class="im-pa-h2 im-pa-h2--gap">{{ _('WHO WON WHAT') }}</h2>
+  <p class="im-pa-hint">{{ _('Newest first. Tickets are used at the desk.') }}</p>
+  <p id="pa-wins-empty" class="im-pa-hint" hidden>{{ _('No wins yet. The first one is coming.') }}</p>
+  <div class="im-pa-scroll">
+    <table class="im-table" id="pa-wins" hidden>
+      <thead><tr><th>{{ _('Performer') }}</th><th>{{ _('Prize') }}</th><th>{{ _('Ticket') }}</th><th>{{ _('Won') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead>
+      <tbody id="pa-wins-body"></tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+
+<div id="modal-prize" class="im-slideover hidden">
+  <div class="im-slideover-overlay" onclick="closeModal('modal-prize')"></div>
+  <div class="im-slideover-inner">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
+      <h3 id="pa-form-title" style="margin:0;font-family:var(--im-f-display);font-size:20px;color:var(--im-ink-900);">{{ _('Add Prize') }}</h3>
+      <button type="button" onclick="closeModal('modal-prize')" aria-label="{{ _('Close') }}" style="background:none;border:none;cursor:pointer;min-width:40px;min-height:40px;font-size:20px;color:var(--im-ink-500);">&times;</button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:20px;">
+      <input type="hidden" id="pa-id">
+      <div class="im-field"><label class="im-form-label" for="pa-title">{{ _('Prize name') }}</label>
+        <input type="text" id="pa-title" class="im-input" maxlength="80" placeholder="{{ _('e.g. A free drink at the next showcase') }}"></div>
+      <div class="im-field"><label class="im-form-label" for="pa-badge">{{ _('Badge (the big words on the card, e.g. FREE DRINK)') }}</label>
+        <input type="text" id="pa-badge" class="im-input" maxlength="24"></div>
+      <div class="im-field"><label class="im-form-label" for="pa-cost">{{ _('Cost in Yes-And points') }}</label>
+        <input type="number" id="pa-cost" class="im-input" min="1" max="100000" inputmode="numeric"></div>
+      <div class="im-field"><label class="im-form-label" for="pa-desc">{{ _('Details') }}</label>
+        <textarea id="pa-desc" class="im-textarea" rows="3" maxlength="300"></textarea></div>
+      <div class="im-field"><span class="im-form-label" id="pa-icon-label">{{ _('Icon') }}</span>
+        <div id="pa-icons" class="im-pa-icons" role="group" aria-labelledby="pa-icon-label"></div></div>
+      <div class="im-field"><label class="im-form-label" for="pa-limit">{{ _('How often can one performer win it?') }}</label>
+        <select id="pa-limit" class="im-select">
+          <option value="once">{{ _('Once each') }}</option><option value="repeat">{{ _('As often as they like') }}</option>
+        </select></div>
+      <div class="im-field"><label class="im-form-label" for="pa-stock">{{ _('In stock') }}</label>
+        <input type="number" id="pa-stock" class="im-input" min="1" max="100000" inputmode="numeric">
+        <p class="im-pa-hint" style="margin:6px 0 0;">{{ _('Leave empty for no limit.') }}</p></div>
+      <div id="pa-form-error" class="hidden" role="alert" style="margin-top:12px;font-size:15px;font-weight:600;color:var(--im-red-600);"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-shrink:0;padding:16px 20px;border-top:var(--im-bd);">
+      <button type="button" onclick="closeModal('modal-prize')" class="im-btn-outline" style="flex:1;">{{ _('Never mind') }}</button>
+      <button type="button" id="pa-save" class="im-btn-primary" style="flex:1;">{{ _('Save Prize') }}</button>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/promotions-admin.js') }}" defer></script>
+{% endblock %}

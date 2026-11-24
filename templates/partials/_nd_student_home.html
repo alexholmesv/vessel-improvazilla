@@ -312,6 +312,7 @@
     { id: 'classes', label: imT('My classes'), kw: 'classes schedule teacher enrolled', run: F.classes, main: true },
     { id: 'trophies', label: imT('My trophies and points'), kw: 'trophies points achievements score yes-and rewards', run: F.trophies, main: true },
     { id: 'showcase', off: true, label: imT('My showcases'), kw: 'showcase show sign up perform eligible unit', run: F.showcase, main: true },
+    { id: 'prizes', off: true, label: imT('Prize draw'), kw: 'prize prizes draw redeem points spend win ticket reward', run: function () { location.href = '/redeem-points'; }, main: true },
     { id: 'msgteacher', label: imT('Message my teacher'), kw: 'message teacher email inbox ask tell', run: F.msgteacher, main: true },
   ];
   const grid = $('im-ndt-grid');
@@ -346,6 +347,9 @@
   }
   api('/api/my/showcases').then(function (r) {
     if (r && r.ok && r.enabled) { ACTIONS.find(function (a) { return a.id === 'showcase'; }).off = false; filter(); renderShowcaseStatus(r.cards || []); }
+  });
+  api('/api/my/prizes').then(function (r) {   // the Prize Draw entry shows only where the promotions module is on and the student has a record
+    if (r && r.ok) { ACTIONS.find(function (a) { return a.id === 'prizes'; }).off = false; filter(); }
   });
   $('im-ndt-search').addEventListener('input', filter);
   $('im-ndt-form').addEventListener('submit', function (e) {
