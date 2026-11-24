@@ -251,7 +251,7 @@
       </div>
       <div style="flex:1;overflow-y:auto;padding:20px;">
         <div class="im-field">
-          <p style="margin:0 0 8px;font-size:15px;color:var(--im-ink-700);">{{ _('Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password (all optional). Older .xls files must be saved as .xlsx first.') }}</p>
+          <p style="margin:0 0 8px;font-size:15px;color:var(--im-ink-700);">{{ _('Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password, meetup_alias (all optional). A meetup_alias links the person to their Meetup sign-ups right away. Older .xls files must be saved as .xlsx first.') }}</p>
           <a href="/api/person/import-template?format=xlsx" download style="font-size:15px;">{{ _('Download template (.xlsx)') }}</a>
           &nbsp;&middot;&nbsp;
           <a href="/api/person/import-template?format=csv" download style="font-size:15px;">{{ _('.csv') }}</a>
