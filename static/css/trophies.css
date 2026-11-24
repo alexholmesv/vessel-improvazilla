@@ -30,3 +30,19 @@
 .im-tb-sub { margin-left: var(--im-sp-2); font-family: var(--im-f-mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--im-ink-500); }
 .im-tb-name { white-space: nowrap; font-weight: 700; }
 .im-tb-pts { font-weight: 800; color: var(--im-teal-600); }
+
+/* WHY: on phones a 3-column table needs a 560px floor and scrolls sideways, which hid "How to earn it" and the
+   points off-screen. Backstage trophy tables become stacked cards instead: name + points on one line, the
+   description under it. Nothing scrolls sideways. The "+" before the points replaces the hidden header. */
+@media (max-width: 640px) {
+  .im-tb .im-table-scroll > .im-table { min-width: 0; width: 100%; }
+  .im-tb .im-table thead { display: none; }
+  .im-tb .im-table, .im-tb .im-table tbody { display: block; }
+  .im-tb .im-table tr { display: grid; grid-template-columns: 1fr auto; column-gap: var(--im-sp-3); align-items: baseline;
+    padding: var(--im-sp-3) 0; border-bottom: 1px solid var(--im-line); }
+  .im-tb .im-table td { display: block; padding: 0; border: 0; }
+  .im-tb .im-table td.im-tb-name { white-space: normal; grid-column: 1; }
+  .im-tb .im-table td.im-tb-pts { grid-column: 2; grid-row: 1; text-align: right; }
+  .im-tb .im-table td.im-tb-pts::before { content: "+"; }
+  .im-tb .im-table td:nth-child(2) { grid-column: 1 / -1; margin-top: var(--im-sp-1); color: var(--im-ink-700); }
+}
