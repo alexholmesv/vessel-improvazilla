@@ -306,6 +306,7 @@
     { id: 'review', label: imT('Review challenge answers'), kw: 'review challenge answers winner pick close favourite rate', run: F.review },
     { id: 'reports', label: imT('Class reports'), kw: 'class reports report attendance history', href: '/backstage/class-reports' },
     { id: 'library', label: imT('Scene library'), kw: 'scene library prompts locations objects emotions relationships add edit', href: '/backstage/scene-library' },
+    { id: 'showcases', off: {{ (not (feature_enabled is defined and feature_enabled(g.tenant, 'showcases'))) | tojson }}, label: imT('Look at showcases'), kw: 'showcase showcases unit eligible sign-ups venue', href: '/showcases', main: true },
   ];
   const grid = $('im-ndt-grid');
   ACTIONS.forEach(function (a) {

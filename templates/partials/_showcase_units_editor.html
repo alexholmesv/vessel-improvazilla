@@ -146,6 +146,10 @@
       FIELDS.forEach(function (name) { field(row, name).value = unit[name] === undefined || unit[name] === null ? '' : unit[name]; });
       // Fields of the showcase box (data-sfield) save on their own button: they never make the unit "unsaved".
       const unitEdited = function (event) { if (!event.target.dataset.sfield) markUnsaved(row); };
+      // A percentage makes no sense as a number of sessions (70% is not 70 sessions), so changing the type resets it.
+      field(row, 'threshold_type').addEventListener('change', function (event) {
+        field(row, 'threshold_value').value = event.target.value === DEFAULT_REQUIREMENT.threshold_type ? DEFAULT_REQUIREMENT.threshold_value : '';
+      });
       row.addEventListener('input', unitEdited);
       row.addEventListener('change', unitEdited);
       row.querySelector('[data-action="save"]').addEventListener('click', function () { saveRow(row); });
@@ -207,6 +211,7 @@
       }
       say(el('showcase-status'), '');
       el('showcase-panel').hidden = !wanted;
+      document.dispatchEvent(new CustomEvent('showcase-switched', { detail: { classId: currentClassId, enabled: wanted } }));
     }
 
     function addDraft() {

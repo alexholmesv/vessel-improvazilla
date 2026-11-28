@@ -34,7 +34,7 @@
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  let week = null, openKey = null;
+  let week = null, openKey = null, drawTurn = 0;
   function el(tag, css, text) { const e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
   function say(msg, ok) { const s = $('at-status'); s.textContent = msg; s.style.color = ok ? 'var(--im-teal-600,#2E7D6B)' : 'var(--im-red-600)'; }
   async function api(url, body) {
@@ -65,7 +65,8 @@
       const head = el('button', 'width:100%;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;color:var(--im-ink-900);cursor:' + (s.cancelled || s.is_future ? 'default' : 'pointer') + ';display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;');
       head.type = 'button'; if (s.cancelled || s.is_future) head.disabled = true;
       head.appendChild(el('span', 'font-weight:700;font-size:17px;' + (s.cancelled ? 'text-decoration:line-through;opacity:.6;' : s.is_future ? 'opacity:.6;' : ''), s.title + (s.time ? ' · ' + s.time : '')));
-      head.appendChild(el('span', 'font-size:15px;color:var(--im-ink-500);', s.cancelled ? imT('Cancelled') : s.is_future ? imT('Not yet — attendance opens on the day') : s.signed_up + ' ' + imT('signed up') + ' · ' + s.marked + ' ' + imT('marked')));
+      const count = el('span', 'font-size:15px;color:var(--im-ink-500);', countText(s)); count.dataset.count = key;
+      head.appendChild(count);
       card.appendChild(head);
       const body = el('div', 'padding:0 14px 12px;'); body.hidden = key !== openKey; card.appendChild(body);
       head.addEventListener('click', () => { const was = openKey === key; openKey = was ? null : key; renderList(); if (!was) openSession(s); });
@@ -73,19 +74,38 @@
       if (key === openKey) { body.hidden = false; body.dataset.key = key; }
     });
   }
+  function countText(s) {
+    if (s.cancelled) return imT('Cancelled');
+    if (s.is_future) return imT('Not yet — attendance opens on the day');
+    return s.signed_up + ' ' + imT('signed up') + ' · ' + s.marked + ' ' + imT('marked');
+  }
+  // After a mark: redraw the session's total, showcase numbers and badges in place.
+  async function refreshSession(s) {
+    const data = await api('/api/attendance-sheet/week?start=' + encodeURIComponent(week.week_start));
+    const fresh = data.ok && data.sessions.find(x => x.class_id === s.class_id && x.date === s.date);
+    if (fresh) {
+      s.marked = fresh.marked;
+      const label = Array.from(document.querySelectorAll('#at-list span[data-count]')).find(e => e.dataset.count === s.class_id + '|' + s.date);
+      if (label) label.textContent = countText(s);
+    }
+    await openSession(s);
+  }
   async function openSession(s) {
     const key = s.class_id + '|' + s.date;
     const body = Array.from(document.querySelectorAll('#at-list div[data-key]')).find(b => b.dataset.key === key);
     if (!body) return;
-    body.appendChild(el('p', 'color:var(--im-ink-500);', '…'));
+    const turn = ++drawTurn;   // only the newest request may draw; the old rows stay until it answers
+    if (!body.childElementCount) body.appendChild(el('p', 'color:var(--im-ink-500);', '…'));
     const data = await api('/api/class/' + encodeURIComponent(s.class_id) + '/summary?date=' + encodeURIComponent(s.date));
-    body.textContent = '';
-    if (!data.ok) { say(data.error || imT('Could not load attendance.'), false); return; }
+    if (turn !== drawTurn) return;
+    if (!data.ok) { body.textContent = ''; say(data.error || imT('Could not load attendance.'), false); return; }
     const people = data.attendees || [];
     // Self check-ins (module may be off -> not ok -> no labels). Stage Managers/owners also get the IP address.
     const selfMap = {};
     const selfRes = await api('/api/attendance-sheet/self?class_id=' + encodeURIComponent(s.class_id) + '&date=' + encodeURIComponent(s.date));
+    if (turn !== drawTurn) return;
     if (selfRes && selfRes.ok) selfRes.self_checkins.forEach(c => { selfMap[c.client_id] = c; });
+    body.textContent = '';
     if (!people.length) { body.appendChild(el('p', 'color:var(--im-ink-500);', imT('Nobody signed up yet.'))); return; }
     if (window.imShowcaseHeader) imShowcaseHeader(body, data.showcase);
     const matched = people.filter(a => a.client_id);
@@ -115,14 +135,14 @@
           b.addEventListener('click', async () => {
             const r = await api('/api/attendance', { student_id: a.client_id, class_id: s.class_id, status: st, date: s.date });
             if (!r.ok) { say(r.error || imT('Could not save attendance.'), false); return; }
-            paint(r.status); say(imT('Saved.'), true);
+            paint(r.status); say(imT('Saved.'), true); await refreshSession(s);
           });
           group.appendChild(b); if (a.status === st) setTimeout(() => paint(st), 0);
         });
         row.appendChild(group);
       }
       body.appendChild(row);
-      if (window.imShowcaseBadge && a.client_id) imShowcaseBadge(body, row, data.showcase, a.client_id, a.name, () => { body.textContent = ''; openSession(s); });
+      if (window.imShowcaseBadge && a.client_id) imShowcaseBadge(body, row, data.showcase, a.client_id, a.name, () => openSession(s));
     });
   }
   $('at-prev').addEventListener('click', () => loadWeek(week && week.prev, 'prev'));

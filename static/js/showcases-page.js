@@ -30,12 +30,16 @@
 
   function classCard(cls) {
     const card = node('article', 'im-scd-card');
+    card.dataset.classId = cls.id;
     const head = node('div', 'im-scd-card-head');
     const titles = node('div');
     titles.appendChild(node('h2', 'im-scd-class', cls.name));
     titles.appendChild(node('p', 'im-scd-line', [cls.schedule_day, cls.schedule_time, cls.instructor].filter(Boolean).join(' · ')));
     head.appendChild(titles);
-    head.appendChild(node('span', 'im-badge ' + (cls.has_showcases ? 'im-badge-teal' : 'im-badge-surface'), cls.has_showcases ? imT('Showcases on') : imT('Showcases off')));
+    const badge = node('span');
+    paintBadge(badge, cls.has_showcases);
+    badge.dataset.role = 'badge';
+    head.appendChild(badge);
     card.appendChild(head);
 
     const body = node('div', 'im-scd-body');
@@ -48,21 +52,49 @@
       const manage = node('div', 'im-scd-manage'); manage.hidden = true;
       const button = node('button', 'im-btn-outline', cls.has_showcases ? imT('Manage units') : imT('Enable showcases'));
       button.type = 'button';
-      button.addEventListener('click', function () { toggle(cls.id, button, manage, body); });
+      button.dataset.role = 'manage-button';
+      button.addEventListener('click', function () { toggle(cls); });
       card.appendChild(button); card.appendChild(manage);
     }
     return card;
   }
 
-  async function toggle(classId, button, manage, body) {
-    if (open && open.classId === classId) { await close(); return; }
-    if (open) await close();
-    manage.hidden = false; body.hidden = true;
+  function paintBadge(badge, on) {
+    badge.className = 'im-badge ' + (on ? 'im-badge-teal' : 'im-badge-surface');
+    badge.textContent = on ? imT('Showcases on') : imT('Showcases off');
+  }
+
+  // "Enable showcases" really switches them on, then opens the units editor.
+  async function enable(classId) {
+    const result = await window.showcaseRequest('/api/class/' + classId + '/showcases/switch', 'POST', { enabled: true });
+    say(result.ok ? '' : (result.data.error || imT('Action failed.')));
+    return result.ok;
+  }
+
+  async function toggle(cls) {
+    if (open && open.classId === cls.id) { await close(); return; }
+    if (open) await close();   // redraws the cards, so the card is looked up again below
+    if (!cls.has_showcases) {
+      if (!(await enable(cls.id))) return;
+      await load();
+    }
+    const card = list.querySelector('[data-class-id="' + cls.id + '"]');
+    if (card) openEditor(cls.id, card);
+  }
+
+  function openEditor(classId, card) {
+    const button = card.querySelector('[data-role="manage-button"]');
+    const manage = card.querySelector('.im-scd-manage');
+    manage.hidden = false; card.querySelector('.im-scd-body').hidden = true;
     manage.appendChild(document.getElementById('showcase-editor'));
     button.textContent = imT('Done');
-    open = { classId: classId, button: button };
+    open = { classId: classId, badge: card.querySelector('[data-role="badge"]') };
     window.showcaseEditorLoad(classId);
   }
+
+  document.addEventListener('showcase-switched', function (event) {
+    if (open && open.classId === event.detail.classId) paintBadge(open.badge, event.detail.enabled);
+  });
 
   async function close() {  // the editor goes back to its holder before the cards are redrawn
     if (holder) holder.appendChild(document.getElementById('showcase-editor'));
