@@ -30,7 +30,7 @@
     const p = card.progress;
     if (card.status === 'eligible') return card.overridden ? imT('Staff made you eligible for this showcase.') : imT('You are eligible for this showcase.');
     if (card.status === 'cannot_qualify') return imT('You can no longer reach the requirement for this unit.');
-    return fill(imT('Attend {n} more sessions to be eligible.'), { n: p.to_go });
+    return fill(imT('Attend {n} more sessions to be able to sign up.'), { n: p.to_go });
   }
 
   function buildCard(card, reload) {

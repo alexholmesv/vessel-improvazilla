@@ -5127,3 +5127,45 @@ msgstr ""
 #: instances/improvazilla/templates/partials/_class_students_panel.html
 msgid "{n} left the class."
 msgstr ""
+
+msgid "Attend {n} more sessions to be able to sign up."
+msgstr ""
+
+msgid "Attendance checked"
+msgstr ""
+
+msgid "Could not load your attendance."
+msgstr ""
+
+msgid "MARK SIGN-UPS PRESENT"
+msgstr ""
+
+msgid "MY ATTENDANCE"
+msgstr ""
+
+msgid "My attendance"
+msgstr ""
+
+msgid "No sessions on your record yet. Your first entrance awaits."
+msgstr ""
+
+msgid "No sign-up"
+msgstr ""
+
+msgid "Pick it, type the code, and you are in for today only."
+msgstr ""
+
+msgid "Show all ({n})"
+msgstr ""
+
+msgid "Walk-in"
+msgstr ""
+
+msgid "Walking in to another class?"
+msgstr ""
+
+msgid "Which class are you in?"
+msgstr ""
+
+msgid "Your attendance is on the record. Take a bow."
+msgstr ""

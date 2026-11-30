@@ -1,5 +1,6 @@
 /* checkin-section.js — Improvazilla student self check-in card (Phase 18.7, 2026-11-24).
- * GET /api/my/checkin lists today's classes whose window is open; POST sends the teacher's 4-digit code.
+ * GET /api/my/checkin lists today's classes whose window is open (the student's own, plus walk-in options folded
+ * away); POST sends the teacher's 4-digit code. A walk-in counts for that session only.
  * Text via textContent; strings via imT(). Loaded only when the self_checkin module is on. */
 (function () {
   'use strict';
@@ -47,6 +48,7 @@
       btn.disabled = false;
       if (r.ok) {
         form.remove();
+        document.dispatchEvent(new Event('im:checked-in'));
         say(msg, imT('You are in! Welcome to the stage.') + (r.front_row ? ' ' + imT('FRONT ROW! You were first through the door.') : ''), true);
       } else if (r.code === 'network') {
         say(msg, imT('Lost the signal. Try again in a moment.'), false);
@@ -59,9 +61,21 @@
     return box;
   }
 
+  function walkIns(classes) {
+    const box = node('details', 'im-ci-walk');
+    box.appendChild(node('summary', 'im-ci-walk-title', imT('Walking in to another class?')));
+    box.appendChild(node('p', 'im-tb-hint', imT('Pick it, type the code, and you are in for today only.')));
+    classes.forEach(function (c) { box.appendChild(card(c)); });
+    box.open = classes.some(function (c) { return c.status === 'present' || c.status === 'late'; });
+    return box;
+  }
+
   fetch('/api/my/checkin').then(function (res) { return res.json(); }).then(function (r) {
     if (!r.ok || !r.classes.length) return;
-    list.replaceChildren.apply(list, r.classes.map(card));
+    const mine = r.classes.filter(function (c) { return !c.walk_in; });
+    const others = r.classes.filter(function (c) { return c.walk_in; });
+    list.replaceChildren.apply(list, mine.map(card));
+    if (others.length) list.appendChild(walkIns(others));
     root.hidden = false;
   }).catch(function () { /* no card is better than a broken one */ });
 })();

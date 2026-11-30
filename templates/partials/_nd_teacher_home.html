@@ -190,19 +190,35 @@
         } };
       }) });
   };
-  F.attendance = function () {
+  // The calendar only knows synced sessions; add this and last week's from the register, so no class is left out.
+  function addRegisterSessions() {
+    const weekAgo = new Date(Date.parse(today) - 7 * 864e5).toISOString().slice(0, 10);
+    return Promise.all(['', '?start=' + weekAgo].map(function (q) { return api('/api/attendance-sheet/week' + q); })).then(function (weeks) {
+      weeks.forEach(function (w) {
+        ((w && w.sessions) || []).forEach(function (x) {
+          const known = SESSIONS.some(function (k) { return k.class_id === x.class_id && k.date === x.date; });
+          if (!known && !x.is_future && !x.cancelled) SESSIONS.push({ class_id: x.class_id, date: x.date, status: 'scheduled' });
+        });
+      });
+    });
+  }
+  F.attendance = function () { addRegisterSessions().then(rollCall); };
+  function rollCall() {
     startFlow({ doneTitle: imT('Roll call done'), doneLine: function (S) { return (S.marked || 0) + ' ' + imT('marked. The register is in your debt.'); },
       steps: [classStep(), sessionStep(),
         { title: imT('Who was here?'), nextLabel: imT('FINISH'), build: function (body, S) {
-            const studs = (S.cls.students || []).filter(function (s) { return s.name; }); S.marked = 0; S.si = 0;
+            let studs = []; S.marked = 0; S.si = 0;
             const holder = el('div'); body.appendChild(holder); $('im-ndt-next').hidden = true;
-            api('/api/attendance/day?class_id=' + encodeURIComponent(S.cls.id) + '&date=' + S.date).then(function (d) {
-              const have = (d && d.statuses) || {};
+            // Same roll call as the Attendance page: sign-ups, enrolled members and walk-ins.
+            api('/api/class/' + encodeURIComponent(S.cls.id) + '/summary?date=' + S.date).then(function (d) {
+              if (!d.ok) { setErr(d.error || imT('Could not load attendance.')); return; }
+              studs = (d.attendees || []).filter(function (a) { return a.client_id; })
+                .map(function (a) { return { id: a.client_id, name: a.name, was: a.status, walkIn: a.walk_in }; });
               (function one() {
                 holder.textContent = '';
-                if (S.si >= studs.length) { holder.appendChild(el('p', 'im-ndt-big', imT('Everyone is accounted for.'))); $('im-ndt-next').hidden = false; $('im-ndt-next').disabled = false; return; }
+                if (S.si >= studs.length) { holder.appendChild(el('p', 'im-ndt-big', studs.length ? imT('Everyone is accounted for.') : imT('Nobody signed up yet.'))); $('im-ndt-next').hidden = false; $('im-ndt-next').disabled = false; return; }
                 const s = studs[S.si];
-                holder.appendChild(el('p', 'im-ndt-sub', (S.si + 1) + ' / ' + studs.length + (have[s.id] ? ' · ' + imT('already marked') + ': ' + have[s.id] : '')));
+                holder.appendChild(el('p', 'im-ndt-sub', (S.si + 1) + ' / ' + studs.length + (s.walkIn ? ' · ' + imT('Walk-in') : '') + (s.was ? ' · ' + imT('already marked') + ': ' + imT({ present: 'HERE', late: 'LATE', absent: 'ABSENT' }[s.was] || s.was) : '')));
                 holder.appendChild(el('p', 'im-ndt-big', s.name));
                 const row = el('div', 'im-ndt-choices');
                 [['present', imT('HERE')], ['late', imT('LATE')], ['absent', imT('ABSENT')]].forEach(function (o) {
@@ -219,7 +235,7 @@
               })();
             });
           } }] });
-  };
+  }
   F.notes = function () {
     startFlow({ doneTitle: imT('Note saved'), doneLine: function () { return pick([imT('Future you says thanks.'), imT('Written down before you forget. Rare talent.')]); },
       steps: [classStep(), sessionStep(),

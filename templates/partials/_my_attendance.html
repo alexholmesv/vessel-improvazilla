@@ -1,0 +1,9 @@
+{# Student attendance history on the Profile page (19.11). Data: GET /api/my/attendance (own records only).
+   Stacked rows, so it reads on a phone. ND mode shows it through the "My attendance" task instead. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/my-attendance.css') }}">
+<section id="im-ma" class="im-panel nd-hide" style="margin-bottom:24px;" hidden>
+  <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('MY ATTENDANCE') }}</h2>
+  <ul id="im-ma-list" class="im-ma-list"></ul>
+  <button type="button" id="im-ma-more" class="im-btn-outline" hidden></button>
+</section>
+<script src="{{ url_for('static', filename='js/my-attendance.js') }}" defer></script>

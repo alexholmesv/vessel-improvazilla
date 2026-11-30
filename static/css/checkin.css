@@ -13,3 +13,5 @@
 .im-cc-row { display: flex; align-items: center; justify-content: space-between; gap: var(--im-sp-3); flex-wrap: wrap; padding: var(--im-sp-2) 0; border-top: 1px solid var(--im-line); }
 .im-cc-row:first-of-type { border-top: 0; }
 .im-self-tag { margin-left: var(--im-sp-2); font-family: var(--im-f-mono); font-size: 12px; font-weight: 700; color: var(--im-teal-600); }
+.im-ci-walk { margin-top: var(--im-sp-3); border-top: 1px solid var(--im-line); }
+.im-ci-walk-title { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--im-ink-900); }

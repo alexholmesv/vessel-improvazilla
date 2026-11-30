@@ -306,7 +306,7 @@
           return { title: c.unit.name + ' · ' + c.class_name, nextLabel: imT('NEXT'), build: function (body) {
             const p = c.progress;
             const card = bigCard(body, imT('{attended} of {required} sessions attended').replace('{attended}', p.attended).replace('{required}', p.required),
-              c.status === 'eligible' ? imT('You are eligible for this showcase.') : c.status === 'cannot_qualify' ? imT('You can no longer reach the requirement for this unit.') : imT('Attend {n} more sessions to be eligible.').replace('{n}', p.to_go));
+              c.status === 'eligible' ? imT('You are eligible for this showcase.') : c.status === 'cannot_qualify' ? imT('You can no longer reach the requirement for this unit.') : imT('Attend {n} more sessions to be able to sign up.').replace('{n}', p.to_go));
             card.appendChild(el('p', 'im-ndt-sub', (c.showcase.show_date || imT('Date to be announced')) + (c.showcase.venue ? ' · ' + c.showcase.venue : '')));
             const msg = el('p', 'im-ndt-sub'); card.appendChild(msg);
             const act = function (kind) { api('/api/showcase-units/' + c.unit.id + '/' + kind, {}).then(function (r) { if (r.ok) { F.showcase(); } else { msg.textContent = r.error || imT('Action failed.'); } }); };
@@ -325,24 +325,64 @@
   const CI_REFUSALS = { already_checked_in: 'You are already checked in.', marked_absent: 'Your teacher marked you absent. Ask them to change it.',
     locked: 'Too many wrong codes. Ask your teacher to check you in.' };
   F.checkin = function () {
+    const waiting = OPEN.filter(function (c) { return c.status !== 'present' && c.status !== 'late'; });
     startFlow({ doneTitle: imT('Checked in'), doneLine: function (S) { return S.front ? imT('FRONT ROW! You were first through the door.') : imT('You are in! Welcome to the stage.'); },
-      steps: OPEN.filter(function (c) { return c.status !== 'present' && c.status !== 'late'; }).map(function (c, k, all) {
-        return { title: c.name, nextLabel: imT('Check in'), ready: function (S) { return /^[0-9]{4}$/.test((S['code' + k] || '').trim()); },
+      steps: [
+        { title: imT('Which class are you in?'), nextLabel: imT('NEXT'), ready: function (S) { return !!S.cls; },
           build: function (body, S, rf) {
-            bigCard(body, imT('4-digit class code'), imT('Ask your teacher for the code on their screen.'));
+            if (waiting.length === 1) S.cls = waiting[0];
+            choiceList(body, waiting.map(function (c) { return { id: c.class_id, label: c.name + ' · ' + (c.time || '') + (c.walk_in ? ' · ' + imT('Walk-in') : ''), c: c }; }),
+              S.cls && S.cls.class_id, function (it) { S.cls = it.c; rf(); });
+            rf();
+          } },
+        { title: imT('4-digit class code'), nextLabel: imT('Check in'), ready: function (S) { return /^[0-9]{4}$/.test((S.code || '').trim()); },
+          build: function (body, S, rf) {
+            bigCard(body, S.cls.name, imT('Ask your teacher for the code on their screen.'));
             const t = el('input', 'im-input im-ndt-field'); t.type = 'text'; t.inputMode = 'numeric'; t.maxLength = 4; t.autocomplete = 'one-time-code';
-            t.value = S['code' + k] || ''; t.setAttribute('aria-label', imT('4-digit class code'));
-            t.oninput = function () { S['code' + k] = t.value; rf(); };
+            t.value = S.code || ''; t.setAttribute('aria-label', imT('4-digit class code'));
+            t.oninput = function () { S.code = t.value; rf(); };
             body.appendChild(t); setTimeout(function () { t.focus(); }, 30);
           },
           commit: async function (S) {
-            const r = await api('/api/my/checkin', { class_id: c.class_id, code: (S['code' + k] || '').trim() });
-            if (r.ok) { if (r.front_row) S.front = true; return r; }
+            const r = await api('/api/my/checkin', { class_id: S.cls.class_id, code: (S.code || '').trim() });
+            if (r.ok) { if (r.front_row) S.front = true; S.cls.status = 'present'; return r; }
             return { ok: false, error: r.code === 'wrong_code' ? imT('That code is not right. {n} tries left.').replace('{n}', r.tries_left)
               : imT(CI_REFUSALS[r.code] || r.error || 'Check-in is closed for this class.') };
-          } };
-      }) });
+          } }] });
   };
+  // 6. My attendance: showcase progress first, then every session on record
+  const MARKS = { present: 'PRESENT', late: 'LATE', absent: 'ABSENT' };
+  function showcaseBar(box, p) {
+    const bar = el('div', 'im-sc-bar'); bar.setAttribute('aria-hidden', 'true');
+    const fillBar = el('i'); fillBar.style.width = (p.required ? Math.min(100, Math.round(p.attended / p.required * 100)) : 0) + '%';
+    bar.appendChild(fillBar); box.appendChild(bar);
+  }
+  F.attendance = function () {
+    Promise.all([api('/api/my/attendance'), api('/api/my/showcases')]).then(function (res) {
+      const history = (res[0] && res[0].history) || [], cards = (res[1] && res[1].ok && res[1].cards) || [];
+      startFlow({ doneTitle: imT('Attendance checked'), doneLine: function () { return imT('Your attendance is on the record. Take a bow.'); },
+        steps: [{ title: imT('My attendance'), nextLabel: imT('DONE'), build: function (body) {
+          cards.filter(function (c) { return c.phase !== 'past'; }).forEach(function (c) {
+            const card = bigCard(body, c.unit.name + ' · ' + c.class_name);
+            showcaseBar(card, c.progress);
+            card.appendChild(el('p', 'im-ndt-sub', showcaseLine(c)));
+          });
+          if (!history.length) { bigCard(body, res[0] && res[0].ok ? imT('No sessions on your record yet. Your first entrance awaits.') : imT('Could not load your attendance.')); return; }
+          const add = function (h) { bigCard(body, h.date + ' · ' + imT(MARKS[h.status]), h.class_name); };
+          history.slice(0, 5).forEach(add);
+          if (history.length <= 5) return;
+          const more = el('button', 'im-btn-outline', imT('Show all ({n})').replace('{n}', history.length)); more.type = 'button';
+          more.onclick = function () { more.remove(); history.slice(5).forEach(add); };
+          body.appendChild(more);
+        } }] });
+    });
+  };
+  function showcaseLine(c) {
+    const p = c.progress;
+    return imT('{attended} of {required} sessions attended').replace('{attended}', p.attended).replace('{required}', p.required) + ' — '
+      + (c.status === 'eligible' ? imT('You are eligible for this showcase.') : c.status === 'cannot_qualify' ? imT('You can no longer reach the requirement for this unit.')
+        : imT('Attend {n} more sessions to be able to sign up.').replace('{n}', p.to_go));
+  }
   const ACTIONS = [
     { id: 'challenge', label: imT('Answer a challenge'), kw: 'challenge answer live prompt accept respond favourite', run: F.challenge, main: true },
     { id: 'vote', label: imT('Vote on answers'), kw: 'vote favourite favorite answers pick best winner', run: F.vote, main: true },
@@ -351,6 +391,7 @@
     { id: 'showcase', off: true, label: imT('My showcases'), kw: 'showcase show sign up perform eligible unit', run: F.showcase, main: true },
     { id: 'prizes', off: true, label: imT('Prize draw'), kw: 'prize prizes draw redeem points spend win ticket reward', run: function () { location.href = '/redeem-points'; }, main: true },
     { id: 'checkin', off: true, label: imT('Check in to class'), kw: 'check in checkin attendance present code class arrive', run: F.checkin, main: true },
+    { id: 'attendance', label: imT('My attendance'), kw: 'attendance history present late absent sessions progress record', run: F.attendance, main: true },
     { id: 'msgteacher', label: imT('Message my teacher'), kw: 'message teacher email inbox ask tell', run: F.msgteacher, main: true },
   ];
   const grid = $('im-ndt-grid');
@@ -378,7 +419,8 @@
       row.appendChild(el('div', null, imT('{attended} of {required} sessions attended').replace('{attended}', p.attended).replace('{required}', p.required)
         + ' — ' + (c.status === 'eligible' ? imT('You are eligible for this showcase.')
           : c.status === 'cannot_qualify' ? imT('You can no longer reach the requirement for this unit.')
-          : imT('Attend {n} more sessions to be eligible.').replace('{n}', p.to_go))));
+          : imT('Attend {n} more sessions to be able to sign up.').replace('{n}', p.to_go))));
+      showcaseBar(row, p);
       box.appendChild(row);
     });
     box.hidden = !box.children.length;

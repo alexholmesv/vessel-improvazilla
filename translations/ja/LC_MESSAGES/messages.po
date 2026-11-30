@@ -3649,3 +3649,47 @@ msgstr "{n}人がキャストに加わりました。"
 msgid "{n} left the class."
 msgstr "{n}人がクラスを離れました。"
 
+#, python-brace-format
+msgid "Attend {n} more sessions to be able to sign up."
+msgstr "あと{n}回出席すると申し込めます。"
+
+msgid "Attendance checked"
+msgstr "出席記録を確認しました"
+
+msgid "Could not load your attendance."
+msgstr "出席記録を読み込めませんでした。"
+
+msgid "MARK SIGN-UPS PRESENT"
+msgstr "申込者を全員出席にする"
+
+msgid "MY ATTENDANCE"
+msgstr "出席記録"
+
+msgid "My attendance"
+msgstr "出席記録"
+
+msgid "No sessions on your record yet. Your first entrance awaits."
+msgstr "出席記録はまだありません。初登場をお待ちしています。"
+
+msgid "No sign-up"
+msgstr "申込なし"
+
+msgid "Pick it, type the code, and you are in for today only."
+msgstr "クラスを選んでコードを入力すると、今日の回だけ参加できます。"
+
+#, python-brace-format
+msgid "Show all ({n})"
+msgstr "すべて表示({n})"
+
+msgid "Walk-in"
+msgstr "飛び入り"
+
+msgid "Walking in to another class?"
+msgstr "ほかのクラスに飛び入りしますか?"
+
+msgid "Which class are you in?"
+msgstr "どのクラスに出ますか?"
+
+msgid "Your attendance is on the record. Take a bow."
+msgstr "出席はちゃんと記録されています。一礼をどうぞ。"
+

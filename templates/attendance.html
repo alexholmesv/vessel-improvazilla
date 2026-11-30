@@ -108,19 +108,22 @@
     body.textContent = '';
     if (!people.length) { body.appendChild(el('p', 'color:var(--im-ink-500);', imT('Nobody signed up yet.'))); return; }
     if (window.imShowcaseHeader) imShowcaseHeader(body, data.showcase);
-    const matched = people.filter(a => a.client_id);
+    const bySignup = data.attendee_source === 'signups';
+    const matched = people.filter(a => a.client_id && (!bySignup || a.signed_up));   // never sweep in people who did not sign up
     if (matched.length) {
-      const all = el('button', 'margin:8px 0;', imT('MARK EVERYONE PRESENT')); all.type = 'button'; all.className = 'im-btn-primary';
+      const all = el('button', 'margin:8px 0;', bySignup ? imT('MARK SIGN-UPS PRESENT') : imT('MARK EVERYONE PRESENT')); all.type = 'button'; all.className = 'im-btn-primary';
       all.addEventListener('click', async () => {
         const r = await api('/api/attendance-sheet/bulk', { class_id: s.class_id, date: s.date, student_ids: matched.map(a => a.client_id), status: 'present' });
         if (!r.ok) { say(r.error || imT('Could not save attendance.'), false); return; }
-        say(imT('Saved.'), true); s.marked = matched.length; renderList(); openSession(s);
+        say(imT('Saved.'), true); await refreshSession(s);
       });
       body.appendChild(all);
     }
     people.forEach(a => {
       const row = el('div', 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--im-line);flex-wrap:wrap;');
       row.appendChild(el('span', 'font-size:16px;color:var(--im-ink-900);', a.name + (a.guests ? ' +' + a.guests : '') + (a.matched ? '' : ' — ' + imT('not matched, link on Meetup Aliases'))));
+      const why = a.walk_in ? imT('Walk-in') : bySignup && !a.signed_up ? imT('No sign-up') : '';
+      if (why) { const tag = el('span', null, why); tag.className = 'im-self-tag'; row.firstChild.appendChild(tag); }
       if (a.client_id && selfMap[a.client_id]) {
         const c = selfMap[a.client_id], d = new Date(String(c.at || '').replace(' ', 'T') + 'Z');
         const t = isNaN(d) ? '' : ' · ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
