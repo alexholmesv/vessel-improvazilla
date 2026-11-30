@@ -1,0 +1,39 @@
+{# Students manager (2026-11-28): enroll or remove students of one class, one or many. Stage Manager only.
+   Shared slide-over (imClassStudents.open) plus the markup template that imClassStudents.mount() clones into the
+   Edit Class form and the ND class card. Data: /api/classes/<id>/students[/enroll|/remove].
+   Included once, by _class_summary_modal.html. All text goes through _() or imT() (AI_LAWS Law 11). #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/class-students.css') }}">
+
+<div id="modal-class-students" class="im-slideover hidden" data-nd-wizard-skip-all>
+  <div class="im-slideover-overlay" onclick="imClassStudents.close()"></div>
+  <div class="im-slideover-inner">
+    <div class="im-cst-head">
+      <h3 id="cst-title" class="im-cst-title">{{ _('Students') }}</h3>
+      <button type="button" class="im-cst-x" onclick="imClassStudents.close()" aria-label="{{ _('Close') }}">&times;</button>
+    </div>
+    <div class="im-cst-body"><div id="cst-panel-root"></div></div>
+    <div class="im-cst-foot">
+      <button type="button" class="im-btn-outline" onclick="imClassStudents.close()">{{ _('Close') }}</button>
+    </div>
+  </div>
+</div>
+
+<template id="im-cst-template">
+  <div class="im-cst">
+    <p class="im-cst-count" data-cst="count" aria-live="polite"></p>
+    <div class="im-cst-tabs">
+      <button type="button" class="im-tab active" data-view="enrolled" aria-pressed="true">{{ _('In this class') }}</button>
+      <button type="button" class="im-tab" data-view="available" aria-pressed="false">{{ _('Add students') }}</button>
+    </div>
+    <input type="search" class="im-input" data-cst="search" autocomplete="off"
+           placeholder="{{ _('Find a performer…') }}" aria-label="{{ _('Find a performer…') }}">
+    <div class="im-cst-tools">
+      <label class="im-cst-all"><input type="checkbox" data-cst="all"> <span>{{ _('Select all shown') }}</span></label>
+      <button type="button" data-cst="bulk" disabled></button>
+    </div>
+    <p class="im-cst-status" data-cst="status" aria-live="polite"></p>
+    <ul class="im-cst-list" data-cst="list"></ul>
+    <p class="im-cst-empty" data-cst="empty" hidden></p>
+  </div>
+</template>
+<script src="{{ url_for('static', filename='js/class-students.js') }}"></script>

@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 msgid "Improvazilla — Activity Log"
 msgstr "Improvazilla — 活動ログ"
@@ -3575,4 +3575,77 @@ msgstr "コードを表示しました"
 
 msgid "Upload an .xlsx or .csv file. Columns: name, email (both required), identity (student / teacher / stage_manager), role_type, password, meetup_alias (all optional). A meetup_alias links the person to their Meetup sign-ups right away. Older .xls files must be saved as .xlsx first."
 msgstr "アップロードするのは.xlsxまたは.csvファイルです。列:name、email(どちらも必須)、identity(student / teacher / stage_manager)、role_type、password、meetup_alias(いずれも任意)。meetup_aliasを入れると、その人がMeetupの申込みとすぐに紐づきます。古い.xlsファイルは、先に.xlsxで保存し直してください。"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add students"
+msgstr "生徒を追加"
+
+msgid "Could not load the students. Reload the page and try again."
+msgstr "生徒一覧を読み込めませんでした。ページを再読み込みして、もう一度どうぞ。"
+
+#, python-brace-format
+msgid "Enroll selected ({n})"
+msgstr "選んだ人を登録({n})"
+
+#, python-brace-format
+msgid "Enrolled: {n}"
+msgstr "登録人数:{n}"
+
+#, python-brace-format
+msgid "Enrolled: {n} of {cap}"
+msgstr "登録人数:{n} / 定員{cap}"
+
+msgid "Everyone is already in this class. Full house!"
+msgstr "全員がもうこのクラスにいます。満員御礼!"
+
+msgid "Gathering the cast…"
+msgstr "キャストを集合させています…"
+
+msgid "In this class"
+msgstr "このクラスのメンバー"
+
+msgid "Manage"
+msgstr "管理"
+
+msgid "Manage students"
+msgstr "生徒を管理"
+
+msgid "Nobody is in this class yet. Open “Add students” to cast it."
+msgstr "このクラスはまだ空っぽです。「生徒を追加」からキャスティングしましょう。"
+
+msgid "Over capacity"
+msgstr "定員オーバー"
+
+#, python-brace-format
+msgid "Remove selected ({n})"
+msgstr "選んだ人を外す({n})"
+
+msgid "Squeeze them in"
+msgstr "ぎゅっと詰めて入れる"
+
+msgid "Student changes save straight away. Save a new capacity before enrolling."
+msgstr "生徒の変更はすぐに保存されます。定員を変える場合は、登録の前に保存してください。"
+
+msgid "Students"
+msgstr "生徒"
+
+msgid "That didn’t take. Reload the page and try again."
+msgstr "うまくいきませんでした。ページを再読み込みして、もう一度どうぞ。"
+
+#, python-brace-format
+msgid "That puts the class {over} over its limit of {cap}. Enroll anyway?"
+msgstr "このクラスは定員{cap}人を{over}人超えます。それでも登録しますか?"
+
+msgid "Their attendance history stays."
+msgstr "出席の記録は残ります。"
+
+#, python-brace-format
+msgid "{n} joined the cast."
+msgstr "{n}人がキャストに加わりました。"
+
+#, python-brace-format
+msgid "{n} left the class."
+msgstr "{n}人がクラスを離れました。"
 

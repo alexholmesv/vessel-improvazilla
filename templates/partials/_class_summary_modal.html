@@ -1,7 +1,8 @@
 {# Class summary slide-over. Open with imClassSummary(classId, 'YYYY-MM-DD'). Used by the Teaching
    Dashboard calendar and the Classes & Cohorts page. Data: GET /api/class/<id>/summary. #}
 {% include 'partials/_showcase_badges.html' %}
-<div id="modal-class-summary" class="im-slideover hidden">
+{% if view_as_sm | default(is_sm_user) %}{% include 'partials/_class_students_panel.html' %}{% endif %}
+<div id="modal-class-summary" class="im-slideover hidden" data-nd-wizard-skip-all>
   <div class="im-slideover-overlay" onclick="closeModal('modal-class-summary')"></div>
   <div class="im-slideover-inner">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding:18px 20px;border-bottom:var(--im-bd);">
@@ -11,6 +12,7 @@
     <div style="flex:1;overflow-y:auto;padding:20px;">
       <div id="cs-info" style="font-size:16px;line-height:1.7;"></div>
       <div id="cs-session" style="margin-top:14px;"></div>
+      {% if view_as_sm | default(is_sm_user) %}<button type="button" id="cs-students" class="im-btn-primary" style="margin-top:14px;">{{ _('Manage students') }}</button>{% endif %}
       <h4 style="margin:18px 0 6px;font-size:16px;">{{ _('Attendees') }} <span id="cs-count" style="color:var(--im-ink-500);font-weight:400;"></span></h4>
       <div id="cs-attendees" style="font-size:16px;"></div>
       <div id="cs-fin" class="hidden" style="margin-top:14px;padding:12px;border:var(--im-bd);border-radius:4px;">
@@ -46,11 +48,17 @@ async function imClassSummary(classId, day) {
   el('cs-attendees').textContent = ''; el('cs-count').textContent = ''; el('cs-status').textContent = '';
   el('cs-notes').setAttribute('href', '/ensemble-room?class_id=' + encodeURIComponent(classId) + '&date=' + encodeURIComponent(day || '') + '#class-notes');
   openModal('modal-class-summary');
+  const students = el('cs-students');
+  if (students) students.onclick = () => imClassStudents.open(classId, el('cs-title').textContent);
+  // Only the newest request may draw: a student change reloads the summary and replies can overlap.
+  const seq = window.imSummarySeq = (window.imSummarySeq || 0) + 1;
+  window.imSummaryShown = { classId, day };
   let data;
   try {
     const res = await fetch('/api/class/' + encodeURIComponent(classId) + '/summary?date=' + encodeURIComponent(day || ''));
     data = await res.json();
   } catch (e) { el('cs-status').textContent = imT('Couldn’t pull up this class. Check the connection, or restart the server.'); return; }
+  if (seq !== window.imSummarySeq) return;
   if (!data.ok) { el('cs-status').textContent = data.error || imT('Couldn’t pull up this class.'); return; }
   const c = data.class, s = data.session;
   el('cs-title').textContent = c.name;
@@ -82,6 +90,7 @@ async function imClassSummary(classId, day) {
       if (pr.ok) { const pj = await pr.json(); if (pj.ok) window.imPayData = pj; }
     } catch (e) { /* payments are admin-only; a miss just hides the buttons */ }
   }
+  if (seq !== window.imSummarySeq) return;
   const fin = el('cs-fin');
   if (window.imPayData && window.imPayData.session) {
     const sf = window.imPayData.session;
@@ -127,6 +136,13 @@ async function imClassSummary(classId, day) {
   });
   el('cs-count').textContent = '(' + (data.attendee_source === 'enrolled' ? data.attendees.length : data.headcount) + (data.attendee_source === 'enrolled' ? ', enrolled' : '') + ')';
 }
+
+document.addEventListener('im:class-students', e => {
+  const shown = window.imSummaryShown, panel = document.getElementById('modal-class-summary');
+  if (e.detail.changed && shown && shown.classId === e.detail.classId && panel.classList.contains('open')) {
+    imClassSummary(shown.classId, shown.day);
+  }
+});
 
 async function imFinSave() {
   const c = window.imPayCtx, status = document.getElementById('cs-status');

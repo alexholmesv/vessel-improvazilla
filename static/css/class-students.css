@@ -1,0 +1,41 @@
+/* class-students.css — Students manager (shared slide-over, Edit Class section, ND class card). Tokens only.
+   Buttons, tabs and inputs come from components.css; only layout lives here. */
+.im-cst-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; padding: 18px 20px; border-bottom: var(--im-bd); }
+.im-cst-title { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: var(--im-f-display); font-size: 20px; color: var(--im-ink-900); }
+.im-cst-x { flex: none; min-width: 40px; min-height: 40px; border: none; background: none; cursor: pointer; font-size: 20px; color: var(--im-ink-500); }
+.im-cst-body { flex: 1; overflow-y: auto; padding: 0 20px 20px; }
+.im-cst-foot { display: flex; flex-shrink: 0; padding: 16px 20px; border-top: var(--im-bd); }
+.im-cst-foot > button { flex: 1; }
+
+.im-cst { text-align: left; min-width: 0; }
+.im-cst [hidden] { display: none; }
+.im-cst-count { margin: 12px 0 10px; font-family: var(--im-f-mono); font-size: 14px; font-weight: 700; color: var(--im-teal-600); }
+.im-cst-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.im-cst-tabs .im-tab { min-height: 40px; cursor: pointer; }
+.im-cst-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-bottom: 2px dashed var(--im-line-strong); background: var(--im-surface-200); }
+.im-cst-tools > button { min-height: 40px; }
+.im-cst-tools > button:disabled, .im-cst-one:disabled { opacity: .5; cursor: default; }
+/* WHY: in the slide-over the whole body scrolls, so the bulk button stays reachable at the top of a long list. */
+.im-cst-body .im-cst-tools { position: sticky; top: 0; z-index: 2; }
+.im-cst-all { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; cursor: pointer; }
+.im-cst input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--im-teal-600); }
+.im-cst-status { margin: 6px 0 0; min-height: 20px; font-size: 14px; color: var(--im-teal-600); }
+.im-cst-status.is-error { color: var(--im-red-600); }
+.im-cst-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.im-cst-body .im-cst-list { max-height: none; overflow: visible; }
+.im-cst-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--im-line); }
+.im-cst-pick { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: 44px; cursor: pointer; }
+.im-cst-name { min-width: 0; overflow-wrap: anywhere; font-size: 16px; }
+.im-cst-role { font-family: var(--im-f-mono); font-size: 12px; color: var(--im-ink-500); }
+.im-cst-one { flex: none; min-height: 40px; }
+.im-cst-empty { margin: 14px 0 0; font-size: 15px; color: var(--im-ink-500); }
+/* WHY: on a phone (worst in the ND card) the role squeezed names until they broke mid-word, so it goes underneath. */
+@media (max-width: 480px) {
+  .im-cst-pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 10px; }
+  .im-cst-pick input[type="checkbox"] { grid-row: span 2; }
+}
+
+/* Edit Class form */
+.im-cst-section { margin-top: 22px; padding-top: 16px; border-top: var(--im-bd); }
+.im-cst-section h4 { margin: 0 0 4px; font-size: 16px; }
+.im-cst-hint { margin: 0; font-size: 14px; color: var(--im-ink-500); }
