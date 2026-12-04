@@ -1,13 +1,13 @@
 {#
-  finances.html — Improvazilla Finances
+  finances.html — ImprovazApp Finances
   Route: vessel_engine/routes/finance.py::backstage_finances()
   Context: ledger, kpi, total_gross, total_expenses, net_balance,
   class_sessions (per class: sessions[], expected, collected, outstanding, expenses, net), period_from/to, period_gross/expenses/net,
-  show_balances (empty for Improvazilla — shows module off by default),
+  show_balances (empty for ImprovazApp — shows module off by default),
   filter_date_from, filter_date_to.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Improvazilla — Finances') }}{% endblock %}
+{% block title %}{{ _('ImprovazApp — Finances') }}{% endblock %}
 {% block content %}
 {% set nd_fin = nd_mode %}
 <div id="im-std-fin"{% if nd_fin %} hidden{% endif %}>

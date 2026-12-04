@@ -1,5 +1,5 @@
 {#
-  profile.html — Improvazilla Student Profile
+  profile.html — ImprovazApp Student Profile
   Route: vessel_engine/routes/settings.py::profile()
   Context (checked against the route, not guessed): user, student_id,
   classes (list of {title,schedule,teacher_name,teacher_email}), shows_json,
@@ -12,7 +12,7 @@
   fabricated; flagged in SESSION_STATE as a deferred wire-up.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Improvazilla — Profile') }}{% endblock %}
+{% block title %}{{ _('ImprovazApp — Profile') }}{% endblock %}
 {% block content %}
 {% set nd_student = nd_mode %}
 <div id="im-std-profile" style="max-width:1080px;margin:0 auto;"{% if nd_student %} hidden{% endif %}>
@@ -22,7 +22,7 @@
   {% include 'partials/_my_attendance.html' %}
   {% if feature_enabled(g.tenant, 'promotions') %}{% include 'partials/_redeem_card.html' %}{% endif %}
 
-  {# VOLUNTEER SHIFTS column removed 2026-11-08 — Improvazilla deliberately drops the
+  {# VOLUNTEER SHIFTS column removed 2026-11-08 — ImprovazApp deliberately drops the
      shifts feature entirely (per improvazilla-vessel.md), but this ribbon was ported
      verbatim from BigYes's profile.html and showed shifts_claimed unconditionally to
      every performer regardless of any feature flag. Reflowed 5→4 columns. #}

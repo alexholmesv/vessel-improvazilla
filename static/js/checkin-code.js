@@ -1,4 +1,4 @@
-/* checkin-code.js — Improvazilla teacher "class code" panel (Phase 18.7, 2026-11-24).
+/* checkin-code.js — ImprovazApp teacher "class code" panel (Phase 18.7, 2026-11-24).
  * Lists today's classes for this teacher (GET /api/attendance-sheet/week); "Show class code" fetches
  * GET /api/class/<id>/checkin-code and shows the 4-digit code big. Loaded only when self_checkin is on. */
 (function () {

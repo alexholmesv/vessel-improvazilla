@@ -1,4 +1,4 @@
-/* promotions-admin.js — Improvazilla Prize Shelf, the Stage Manager's maintainer (Phase 17.5, 2026-11-23).
+/* promotions-admin.js — ImprovazApp Prize Shelf, the Stage Manager's maintainer (Phase 17.5, 2026-11-23).
  * Lists prizes (table, or one card at a time in ND mode), adds/edits them in the slide-over, shows who won what,
  * and checks a ticket by its code. Everything typed by staff goes in with textContent. Strings through imT(). */
 (function () {

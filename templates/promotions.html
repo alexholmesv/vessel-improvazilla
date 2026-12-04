@@ -1,5 +1,5 @@
 {#
-  promotions.html — Improvazilla "Prize Shelf": the Stage Manager's maintainer for promotions (Phase 17.5, 2026-11-23).
+  promotions.html — ImprovazApp "Prize Shelf": the Stage Manager's maintainer for promotions (Phase 17.5, 2026-11-23).
   Route: vessel_engine/modules/promotions/routes.py::promotions_page() (/promotions, Backstage, Stage Managers + owners).
   Data: GET /api/promotions, GET /api/promotions/redemptions, GET /api/promotions/tickets/lookup, and the POST endpoints
   next to them; all wired in static/js/promotions-admin.js. Styles: static/css/promotions.css (tokens only).
@@ -7,7 +7,7 @@
   slide-over, which nd-wizard.js turns into a step flow. The ticket check stays on top in both modes.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Improvazilla — Prizes') }}{% endblock %}
+{% block title %}{{ _('ImprovazApp — Prizes') }}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/promotions.css') }}">
 <div id="pa-page" class="im-pa">

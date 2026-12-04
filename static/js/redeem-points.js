@@ -1,4 +1,4 @@
-/* redeem-points.js — Improvazilla Prize Draw page (Phase 17.6, 2026-11-20).
+/* redeem-points.js — ImprovazApp Prize Draw page (Phase 17.6, 2026-11-20).
  * Loads the student's prizes, runs the random draw, and shows the winner a modal with confetti and
  * the prize ticket (save as PNG, print). All text goes in with textContent (prize titles are staff-typed).
  * Strings through imT(); colours come from the CSS tokens (nothing hardcoded), also for the PNG. */

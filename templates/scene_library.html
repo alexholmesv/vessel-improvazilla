@@ -1,11 +1,11 @@
 {#
-  scene_library.html — Improvazilla Scene Library (prompt pool for Live Challenges)
+  scene_library.html — ImprovazApp Scene Library (prompt pool for Live Challenges)
   Route: vessel_engine/routes/bigyes.py::backstage_scene_library() -> prompts, categories_list.
   API: /api/scenes/add | /<id>/update | /<id>/delete (admin only). Prompts marked inactive are
   hidden from the Ensemble Room picker. Dynamic text is set with textContent / data-* attributes.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Improvazilla — Scene Library') }}{% endblock %}
+{% block title %}{{ _('ImprovazApp — Scene Library') }}{% endblock %}
 {% block content %}
 <div style="max-width:1000px;margin:0 auto;">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px;">

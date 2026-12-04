@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}{{ _('Improvazilla') }}{% endblock %}</title>
+  <title>{% block title %}{{ _('ImprovazApp') }}{% endblock %}</title>
 
   <!-- Google Fonts: Anton · Mulish · JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,7 @@
   {% include 'partials/_byselect.html' %}
 </head>
 
-{# 2026-11-08 — app-wide now, matching BigYes's own `{% if nd_mode %}` scope (not dashboard-only, which is what Improvazilla had been doing). Dashboard-only made "Show sidebar"/"Show navbar" functionally pointless everywhere except the one page where the action-box (admin.html) also covers the full viewport -- Alex: "show sidebar button is broken." The action-box itself stays scoped to just the dashboard-home branch by admin.html's own show_roster/show_section control flow, independent of this flag. #}
+{# 2026-11-08 — app-wide now, matching BigYes's own `{% if nd_mode %}` scope (not dashboard-only, which is what ImprovazApp had been doing). Dashboard-only made "Show sidebar"/"Show navbar" functionally pointless everywhere except the one page where the action-box (admin.html) also covers the full viewport -- Alex: "show sidebar button is broken." The action-box itself stays scoped to just the dashboard-home branch by admin.html's own show_roster/show_section control flow, independent of this flag. #}
 {% set nd_declutter = nd_mode %}
 {# Students live on one page (Profile): no sidebar in any mode. #}
 {% set solo_page = view_as_student | default(false) %}
@@ -50,7 +50,7 @@
 
 {% if nd_declutter %}
 <!-- ═══ ND declutter chrome controls (2026-11-08) — ported from BigYes's
-     #nd-chrome-controls / ndToggleChrome mechanism, adapted to Improvazilla's
+     #nd-chrome-controls / ndToggleChrome mechanism, adapted to ImprovazApp's
      architecture: header+sidebar are global (base.html), not per-template, so
      hiding them is a body-attribute + CSS rule (nd-mode.css) rather than
      BigYes's per-section inline treatment. Alex: "The ND flow has to be
@@ -149,7 +149,7 @@
           style="background: var(--im-surface-100); border-color: var(--im-ink-900);">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
-      <!-- Logo (2026-11-09, per Alex): the striped Improvazilla lockup now sits top-left.
+      <!-- Logo (2026-11-09, per Alex): the striped ImprovazApp lockup now sits top-left.
            The 2026-11-04 note about a duplicated wordmark is superseded by this request. -->
       <button type="button" id="im-nav-toggle" aria-label="{{ _('Menu') }}" aria-controls="main-sidebar"
               aria-expanded="false" onclick="imToggleNav()">
@@ -224,7 +224,7 @@
         <!-- ND Mode toggle — real control (was previously nowhere in the UI;
              Alex: "ND mode is nowhere to be seen/activated"). Calls the existing
              platform-level POST /api/me/accessibility-mode endpoint (already used
-             nowhere in Improvazilla's templates until now) then reloads so every
+             nowhere in ImprovazApp's templates until now) then reloads so every
              server-rendered nd_mode branch (nd-wizard.js/nd-celebrate.js includes,
              type-ramp overrides) picks up the new value, not just the CSS attr. -->
         <span class="im-tipwrap">
@@ -368,7 +368,7 @@
 
   <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
   <!-- Sidebar lives here in base.html (not per-template like BigYes) so
-       every Improvazilla page gets it automatically. The fixed top header
+       every ImprovazApp page gets it automatically. The fixed top header
        above stays as the single global header (profile/inbox/role-switcher);
        the sidebar sits in its own left column below it, not replacing it
        (2026-11-07 decision). lg:grid matches _sidebar.html's own
@@ -389,7 +389,7 @@
     <div class="mx-auto max-w-7xl flex items-center justify-between flex-wrap gap-4"
          style="font-family: var(--im-f-mono); font-size: 13px; letter-spacing: 0.1em;
                 text-transform: uppercase; color: var(--im-ink-500);">
-      <span>{{ _('© 2026 Studio Gokko · IMPROVAZILLA') }}
+      <span>{{ _('© 2026 Studio Gokko · IMPROVAZAPP') }}
         <span style="color: var(--im-ink-300);">{{ _('v0.1.0 "Mainstage"') }}</span>
       </span>
       <div class="flex items-center gap-4">
@@ -484,7 +484,7 @@
                 box-shadow:6px 6px 0 0 var(--im-ink-900);width:100%;max-width:420px;margin:0 16px;">
       <div style="background:var(--im-ink-900);padding:16px 20px;">
         <p style="font-family:var(--im-f-mono);font-size:12px;letter-spacing:.14em;
-                  text-transform:uppercase;color:var(--im-night-on);margin-bottom:4px;">{{ _('IMPROVAZILLA · Confirm') }}</p>
+                  text-transform:uppercase;color:var(--im-night-on);margin-bottom:4px;">{{ _('IMPROVAZAPP · Confirm') }}</p>
         <h3 id="im-confirm-title"
             style="font-family:var(--im-f-display);font-size:20px;color:#fff;line-height:1.1;"></h3>
       </div>

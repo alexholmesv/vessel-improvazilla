@@ -1,4 +1,4 @@
-/* trophies-section.js — Improvazilla student Trophies section (Phase 18.5, 2026-11-24).
+/* trophies-section.js — ImprovazApp student Trophies section (Phase 18.5, 2026-11-24).
  * Earned trophies (exclusives show how many times, x3), "Up for grabs" (3 random picks closest to earning,
  * exclusives only while a moment is open) and who recently took the exclusives. Data: GET /api/my/trophies.
  * All text via textContent; strings via imT(). Loaded only when the trophy_scheme module is on. */

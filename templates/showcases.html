@@ -1,12 +1,12 @@
 {#
-  showcases.html — Improvazilla Showcases dashboard (Stage menu), Phase 16 (2026-11-19).
+  showcases.html — ImprovazApp Showcases dashboard (Stage menu), Phase 16 (2026-11-19).
   Route: vessel_engine/modules/showcases/routes_dashboard.py::showcases_page() (/showcases). Context: can_edit.
   Data: GET /api/showcases/overview. One card per active class; "Manage units" moves the existing units editor
   (partials/_showcase_units_editor.html) into the card, so adding units works exactly as in Edit Class.
   Styles: static/css/showcases.css (tokens only). Text via _() here and imT() in static/js/showcases-page.js.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Showcases · Improvazilla') }}{% endblock %}
+{% block title %}{{ _('Showcases · ImprovazApp') }}{% endblock %}
 {% block content %}
 {% if nd_mode %}
 {% include 'partials/_nd_showcases_home.html' %}

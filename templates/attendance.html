@@ -1,10 +1,10 @@
 {#
-  attendance.html — Improvazilla Attendance. One row per class instance (a class on one day), one week at a time.
+  attendance.html — ImprovazApp Attendance. One row per class instance (a class on one day), one week at a time.
   Data: GET /api/attendance-sheet/week, roster from GET /api/class/<id>/summary, marks via POST /api/attendance and
   POST /api/attendance-sheet/bulk. Names are user-entered, so everything dynamic is set with textContent.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Improvazilla — Attendance') }}{% endblock %}
+{% block title %}{{ _('ImprovazApp — Attendance') }}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/checkin.css') }}">
 {% include 'partials/_showcase_badges.html' %}

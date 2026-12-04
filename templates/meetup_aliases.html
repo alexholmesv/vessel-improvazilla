@@ -1,10 +1,10 @@
 {#
-  meetup_aliases.html — Improvazilla "Meetup aliases": who is who on Meetup (admin only).
+  meetup_aliases.html — ImprovazApp "Meetup aliases": who is who on Meetup (admin only).
   Route: vessel_engine/routes/meetup_signups.py::meetup_aliases_page(); data from GET /api/backstage/meetup-aliases.
   Link = type their Meetup name; Unlink = clear it (their sign-ups go back to the review queue).
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Improvazilla — Meetup Aliases') }}{% endblock %}
+{% block title %}{{ _('ImprovazApp — Meetup Aliases') }}{% endblock %}
 {% block content %}
 <h1 class="im-display" style="font-size:28px;margin:0 0 4px;">{{ _('MEETUP ALIASES') }}</h1>
 <p style="margin:0 0 20px;font-size:16px;color:var(--im-ink-500);">{{ _('People sign up on Meetup with nicknames. Link each performer to the name they use there, or unlink one if it was a mix-up. Linked names are matched automatically on every sync.') }}</p>

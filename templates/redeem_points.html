@@ -1,12 +1,12 @@
 {#
-  redeem_points.html — Improvazilla student "Redeem points" page (Prize Draw), Phase 17.6 (2026-11-20).
+  redeem_points.html — ImprovazApp student "Redeem points" page (Prize Draw), Phase 17.6 (2026-11-20).
   Route: vessel_engine/modules/promotions/routes.py::redeem_points_page() (/redeem-points).
   Data: GET /api/my/prizes, POST /api/my/prizes/draw. A win opens a modal with confetti and the prize ticket,
   which the student can save (PNG) or print. Styles: static/css/promotions.css (tokens only).
   Text via _() here and imT() in static/js/redeem-points.js. Voice: improv, funny.
 #}
 {% extends "base.html" %}
-{% block title %}{{ _('Prize Draw · Improvazilla') }}{% endblock %}
+{% block title %}{{ _('Prize Draw · ImprovazApp') }}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/promotions.css') }}">
 <div id="rp-page" class="im-rp" data-eyebrow="{{ _('Studio Gokko presents') }}">

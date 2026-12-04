@@ -18,7 +18,7 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: instances/improvazilla/templates/activity_log.html:8
-msgid "Improvazilla — Activity Log"
+msgid "ImprovazApp — Activity Log"
 msgstr ""
 
 #: instances/improvazilla/templates/activity_log.html:10
@@ -538,7 +538,7 @@ msgid "GO TO ENSEMBLE ROOM"
 msgstr ""
 
 #: instances/improvazilla/templates/attendance.html:7
-msgid "Improvazilla — Attendance"
+msgid "ImprovazApp — Attendance"
 msgstr ""
 
 #: instances/improvazilla/templates/attendance.html:22
@@ -566,7 +566,7 @@ msgid "NEXT WEEK"
 msgstr ""
 
 #: instances/improvazilla/templates/base.html:6
-msgid "Improvazilla"
+msgid "ImprovazApp"
 msgstr ""
 
 #: instances/improvazilla/templates/base.html:60
@@ -632,7 +632,7 @@ msgid "Sign Out"
 msgstr ""
 
 #: instances/improvazilla/templates/base.html:391
-msgid "© 2026 Studio Gokko · IMPROVAZILLA"
+msgid "© 2026 Studio Gokko · IMPROVAZAPP"
 msgstr ""
 
 #: instances/improvazilla/templates/base.html:392
@@ -644,7 +644,7 @@ msgid "Privacy Center"
 msgstr ""
 
 #: instances/improvazilla/templates/base.html:486
-msgid "IMPROVAZILLA · Confirm"
+msgid "IMPROVAZAPP · Confirm"
 msgstr ""
 
 #: instances/improvazilla/templates/base.html:501
@@ -705,7 +705,7 @@ msgid "View Profile"
 msgstr ""
 
 #: instances/improvazilla/templates/callboard.html:17
-msgid "Improvazilla — Callboard"
+msgid "ImprovazApp — Callboard"
 msgstr ""
 
 #: instances/improvazilla/templates/callboard.html:19
@@ -797,7 +797,7 @@ msgid "No transmissions yet."
 msgstr ""
 
 #: instances/improvazilla/templates/class_reports.html:13
-msgid "Improvazilla — Class Reports"
+msgid "ImprovazApp — Class Reports"
 msgstr ""
 
 #: instances/improvazilla/templates/class_reports.html:15
@@ -877,7 +877,7 @@ msgid "No student notes yet."
 msgstr ""
 
 #: instances/improvazilla/templates/classes.html:26
-msgid "Classes & Cohorts · Improvazilla"
+msgid "Classes & Cohorts · ImprovazApp"
 msgstr ""
 
 #: instances/improvazilla/templates/classes.html:30
@@ -1141,7 +1141,7 @@ msgid "Scrap class"
 msgstr ""
 
 #: instances/improvazilla/templates/ensemble_room.html:17
-msgid "Improvazilla — Ensemble Room"
+msgid "ImprovazApp — Ensemble Room"
 msgstr ""
 
 #: instances/improvazilla/templates/ensemble_room.html:22
@@ -1436,7 +1436,7 @@ msgid "SEND TO CLASS"
 msgstr ""
 
 #: instances/improvazilla/templates/finances.html:10
-msgid "Improvazilla — Finances"
+msgid "ImprovazApp — Finances"
 msgstr ""
 
 #: instances/improvazilla/templates/finances.html:14
@@ -1672,7 +1672,7 @@ msgid "Gross"
 msgstr ""
 
 #: instances/improvazilla/templates/login.html:26
-msgid "Improvazilla · Sign In"
+msgid "ImprovazApp · Sign In"
 msgstr ""
 
 #: instances/improvazilla/templates/login.html:57
@@ -1708,7 +1708,7 @@ msgid "Forgot password? Ask your Stage Manager."
 msgstr ""
 
 #: instances/improvazilla/templates/meetup_aliases.html:7
-msgid "Improvazilla — Meetup Aliases"
+msgid "ImprovazApp — Meetup Aliases"
 msgstr ""
 
 #: instances/improvazilla/templates/meetup_aliases.html:10
@@ -1753,7 +1753,7 @@ msgid ""
 msgstr ""
 
 #: instances/improvazilla/templates/privacy.html:8
-msgid "Improvazilla — Privacy Center"
+msgid "ImprovazApp — Privacy Center"
 msgstr ""
 
 #: instances/improvazilla/templates/privacy.html:11
@@ -1797,7 +1797,7 @@ msgid "SIGN IN TO DOWNLOAD"
 msgstr ""
 
 #: instances/improvazilla/templates/profile.html:15
-msgid "Improvazilla — Profile"
+msgid "ImprovazApp — Profile"
 msgstr ""
 
 #: instances/improvazilla/templates/partials/_sidebar.html:86
@@ -1880,7 +1880,7 @@ msgid "No trophies yet — keep showing up!"
 msgstr ""
 
 #: instances/improvazilla/templates/redeem_points.html:9
-msgid "Prize Draw · Improvazilla"
+msgid "Prize Draw · ImprovazApp"
 msgstr ""
 
 #: instances/improvazilla/templates/redeem_points.html:12
@@ -1919,7 +1919,7 @@ msgid "MY TICKETS"
 msgstr ""
 
 #: instances/improvazilla/templates/reports.html:12
-msgid "Improvazilla — Reports"
+msgid "ImprovazApp — Reports"
 msgstr ""
 
 #: instances/improvazilla/templates/reports.html:14
@@ -1959,7 +1959,7 @@ msgid "Cost-to-stage versus box office, per production."
 msgstr ""
 
 #: instances/improvazilla/templates/scene_library.html:8
-msgid "Improvazilla — Scene Library"
+msgid "ImprovazApp — Scene Library"
 msgstr ""
 
 #: instances/improvazilla/templates/scene_library.html:12
@@ -2069,7 +2069,7 @@ msgid "Save Prompt"
 msgstr ""
 
 #: instances/improvazilla/templates/settings.html:12
-msgid "Improvazilla — Account + Config"
+msgid "ImprovazApp — Account + Config"
 msgstr ""
 
 #: instances/improvazilla/templates/settings.html:15
@@ -2126,7 +2126,7 @@ msgid "UPDATE PASSWORD"
 msgstr ""
 
 #: instances/improvazilla/templates/showcases.html:9
-msgid "Showcases · Improvazilla"
+msgid "Showcases · ImprovazApp"
 msgstr ""
 
 #: instances/improvazilla/templates/showcases.html:17
@@ -4087,7 +4087,7 @@ msgid "Ctrl+Enter to send"
 msgstr ""
 
 #: instances/improvazilla/templates/partials/_logo.html:3
-msgid "Improvazilla home"
+msgid "ImprovazApp home"
 msgstr ""
 
 #: instances/improvazilla/templates/partials/_nd_exit.html:4
@@ -4329,7 +4329,7 @@ msgid "Reset link sent to"
 msgstr ""
 
 #: templates/promotions.html
-msgid "Improvazilla — Prizes"
+msgid "ImprovazApp — Prizes"
 msgstr ""
 
 #: templates/promotions.html
@@ -4953,7 +4953,7 @@ msgid "No exclusive winners yet."
 msgstr ""
 
 #: instances/improvazilla/templates/trophies.html
-msgid "Improvazilla — Trophies"
+msgid "ImprovazApp — Trophies"
 msgstr ""
 
 #: instances/improvazilla/templates/partials/_checkin_card.html

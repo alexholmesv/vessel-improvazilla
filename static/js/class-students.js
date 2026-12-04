@@ -1,4 +1,4 @@
-/* class-students.js — Improvazilla. Students of one class: enroll or remove, one or many.
+/* class-students.js — ImprovazApp. Students of one class: enroll or remove, one or many.
  *   imClassStudents.mount(element, classId)   draw the manager inside any element
  *   imClassStudents.open(classId, className)  open it in the shared slide-over
  * Every successful load or change fires document event "im:class-students"

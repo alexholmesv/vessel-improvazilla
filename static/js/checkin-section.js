@@ -1,4 +1,4 @@
-/* checkin-section.js — Improvazilla student self check-in card (Phase 18.7, 2026-11-24).
+/* checkin-section.js — ImprovazApp student self check-in card (Phase 18.7, 2026-11-24).
  * GET /api/my/checkin lists today's classes whose window is open (the student's own, plus walk-in options folded
  * away); POST sends the teacher's 4-digit code. A walk-in counts for that session only.
  * Text via textContent; strings via imT(). Loaded only when the self_checkin module is on. */

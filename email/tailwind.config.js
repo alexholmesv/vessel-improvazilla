@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Improvazilla EMAIL Tailwind config. Separate from ../static/tailwind.config.js on purpose:
+// ImprovazApp EMAIL Tailwind config. Separate from ../static/tailwind.config.js on purpose:
 // email clients cannot read CSS variables, so every colour here is a literal hex copied from
 // static/css/tokens.css (day/Marquee values). When tokens.css changes, update the hexes below
 // in the same step, then run email/build.sh. Preflight and the opacity/var-based plugins are off

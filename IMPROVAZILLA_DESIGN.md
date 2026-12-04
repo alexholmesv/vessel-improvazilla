@@ -1,4 +1,7 @@
-# IMPROVAZILLA_DESIGN.md — Improvazilla frontend design authority
+# IMPROVAZILLA_DESIGN.md — ImprovazApp frontend design authority
+
+> **Name (2026-12-04):** the app is **ImprovazApp** (was Improvazilla); the logo reads IMPROVAZAPP. The vessel slug,
+> folder, this file's name and the `--im-` token prefix keep the old name on purpose.
 
 > **Status: provisional.** The current look is a stopgap. Alex has said it will be replaced as soon as a
 > better design language exists. Until then this file records what the code does today so new markup
@@ -79,7 +82,7 @@ Student cards: `.im-sc-card` on `--im-surface-200` with a teal progress bar; the
 - Phones (<=600px): `.im-table` scrolls sideways, stat grids wrap, ND choice buttons wrap long text (`nd-mode.css`).
 
 ## Emails (2026-11-20)
-Every Improvazilla email must look like Improvazilla, and its styling is Tailwind like the rest of the app. Source lives in `email/`:
+Every ImprovazApp email must look like ImprovazApp, and its styling is Tailwind like the rest of the app. Source lives in `email/`:
 `templates/<name>.html` (Jinja + Tailwind classes only), `tailwind.config.js`, `input.css`, `build.sh`, and the generated, committed `tailwind-build.css`.
 - Email clients cannot read CSS variables or stylesheets, so the email Tailwind config is separate from `static/tailwind.config.js`: literal hex colours copied
   from `tokens.css` (day values), px instead of rem, preflight and the opacity plugins off. When `tokens.css` changes, update the hexes in the same step.
