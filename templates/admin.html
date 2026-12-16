@@ -496,6 +496,7 @@
        ImprovazApp's own routes/modals rather than BigYes's. ══ #}
   <div id="im-nd-action-box">
     <div class="im-nd-modal-card" style="max-width:640px;">
+      {% if feature_enabled is defined and feature_enabled(g.tenant, 'self_checkin') %}{% set cc_nd = true %}{% include 'partials/_class_code_card.html' %}{% endif %}
       <div class="im-display" style="font-size:32px;color:var(--im-ink-900);line-height:1.1;margin-bottom:10px;">{{ _('What do you want to do today?') }}</div>
       <div style="font-size:16px;color:var(--im-ink-500);margin-bottom:28px;">{{ _('Type it in, or pick one below.') }}</div>
 
@@ -665,6 +666,7 @@
   </script>
   {% else %}
   {# ── Stage Manager Dashboard ── #}
+  {% if feature_enabled is defined and feature_enabled(g.tenant, 'self_checkin') %}{% include 'partials/_class_code_card.html' %}{% endif %}
   <section aria-label="{{ _('Overview stats') }}" class="im-statgrid">
     <div class="im-statcard">
       <p class="im-stat-label">{{ _('ACTIVE CLASSES') }}</p>

@@ -1,7 +1,16 @@
-{# Class code for teachers (Phase 18.7). Hidden unless this teacher has a class today. #}
+{# Attendance code card for staff (18.7; reworked 2026-12-16). GET /api/checkin-codes/today: each of today's classes
+   shows its improv word from 1 hour before the start until check-in closes (15 min after the end). Hidden when
+   there is nothing to show. Included on the dashboard (stage manager), Ensemble Room, Attendance page and the ND
+   dashboard; set cc_nd = true before including it where ND mode must still show it. #}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/checkin.css') }}">
-<section id="im-cc" class="nd-hide" style="margin-bottom:28px;" hidden>
-  <h2 class="im-display" style="font-size:20px;margin:0 0 12px;">{{ _('CLASS CODE') }}</h2>
-  <div class="im-panel" id="im-cc-list"></div>
+<section id="im-cc" class="im-panel im-cc{% if not cc_nd %} nd-hide{% endif %}" aria-labelledby="im-cc-h" hidden>
+  <h2 id="im-cc-h" class="im-display im-cc-h2">{{ _('ATTENDANCE CODE') }}</h2>
+  <p class="im-cc-hint">{{ _('Students type this word to check themselves in. Capitals and spaces do not matter.') }}</p>
+  <div id="im-cc-list" aria-live="polite"></div>
 </section>
+<div id="im-cc-big" class="im-cc-big" role="dialog" aria-modal="true" aria-label="{{ _('Attendance code') }}" hidden>
+  <p id="im-cc-big-name" class="im-cc-big-name"></p>
+  <p id="im-cc-big-code" class="im-cc-big-code"></p>
+  <button type="button" id="im-cc-big-close" class="im-btn-primary">{{ _('Close') }}</button>
+</div>
 <script src="{{ url_for('static', filename='js/checkin-code.js') }}" defer></script>

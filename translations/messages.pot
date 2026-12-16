@@ -5169,3 +5169,42 @@ msgstr ""
 
 msgid "Your attendance is on the record. Take a bow."
 msgstr ""
+
+msgid "ATTENDANCE CODE"
+msgstr ""
+
+msgid "Attendance code"
+msgstr ""
+
+msgid "Ask your teacher for today's class word."
+msgstr ""
+
+msgid "YOUR CLASS"
+msgstr ""
+
+msgid "OPEN NOW"
+msgstr ""
+
+msgid "STAFF PREVIEW"
+msgstr ""
+
+msgid "The code appears at {t}, one hour before class."
+msgstr ""
+
+msgid "Open now: students can check in until {close}."
+msgstr ""
+
+msgid "Only staff can see this for now. Students can use it from {open} until {close}."
+msgstr ""
+
+msgid "Show big"
+msgstr ""
+
+msgid "Class word"
+msgstr ""
+
+msgid "Class word from your teacher"
+msgstr ""
+
+msgid "Students type this word to check themselves in. Capitals and spaces do not matter."
+msgstr ""

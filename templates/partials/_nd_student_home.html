@@ -335,11 +335,12 @@
               S.cls && S.cls.class_id, function (it) { S.cls = it.c; rf(); });
             rf();
           } },
-        { title: imT('4-digit class code'), nextLabel: imT('Check in'), ready: function (S) { return /^[0-9]{4}$/.test((S.code || '').trim()); },
+        { title: imT('Class word from your teacher'), nextLabel: imT('Check in'), ready: function (S) { return /[A-Za-z0-9]/.test(S.code || ''); },
           build: function (body, S, rf) {
-            bigCard(body, S.cls.name, imT('Ask your teacher for the code on their screen.'));
-            const t = el('input', 'im-input im-ndt-field'); t.type = 'text'; t.inputMode = 'numeric'; t.maxLength = 4; t.autocomplete = 'one-time-code';
-            t.value = S.code || ''; t.setAttribute('aria-label', imT('4-digit class code'));
+            bigCard(body, S.cls.name, imT("Ask your teacher for today's class word."));
+            const t = el('input', 'im-input im-ndt-field'); t.type = 'text'; t.maxLength = 40; t.autocomplete = 'off';
+            t.setAttribute('autocapitalize', 'characters'); t.setAttribute('autocorrect', 'off'); t.spellcheck = false;
+            t.value = S.code || ''; t.setAttribute('aria-label', imT('Class word from your teacher'));
             t.oninput = function () { S.code = t.value; rf(); };
             body.appendChild(t); setTimeout(function () { t.focus(); }, 30);
           },

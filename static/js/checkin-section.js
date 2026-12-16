@@ -1,6 +1,6 @@
 /* checkin-section.js — ImprovazApp student self check-in card (Phase 18.7, 2026-11-24).
  * GET /api/my/checkin lists today's classes whose window is open (the student's own, plus walk-in options folded
- * away); POST sends the teacher's 4-digit code. A walk-in counts for that session only.
+ * away); POST sends the teacher's improv word (case and spaces do not matter). A walk-in counts for that session only.
  * Text via textContent; strings via imT(). Loaded only when the self_checkin module is on. */
 (function () {
   'use strict';
@@ -30,9 +30,11 @@
     msg.setAttribute('role', 'status');
     if (c.status === 'present' || c.status === 'late') { say(msg, imT('You are already checked in.'), true); box.appendChild(msg); return box; }
     const form = node('form', 'im-ci-form');
-    const input = node('input', 'im-ci-input');
-    input.type = 'text'; input.inputMode = 'numeric'; input.autocomplete = 'one-time-code'; input.maxLength = 4; input.pattern = '[0-9]{4}';
-    input.setAttribute('aria-label', imT('4-digit class code'));
+    const input = node('input', 'im-ci-input im-ci-input-word');
+    input.type = 'text'; input.autocomplete = 'off'; input.maxLength = 40; input.required = true;
+    input.setAttribute('autocapitalize', 'characters'); input.setAttribute('autocorrect', 'off'); input.spellcheck = false;
+    input.placeholder = imT('Class word');
+    input.setAttribute('aria-label', imT('Class word from your teacher'));
     const btn = node('button', 'im-btn-primary', imT('Check in'));
     btn.type = 'submit';
     form.append(input, btn);

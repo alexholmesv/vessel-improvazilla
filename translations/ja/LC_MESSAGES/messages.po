@@ -3693,3 +3693,45 @@ msgstr "どのクラスに出ますか?"
 msgid "Your attendance is on the record. Take a bow."
 msgstr "出席はちゃんと記録されています。一礼をどうぞ。"
 
+msgid "ATTENDANCE CODE"
+msgstr "出席の合言葉"
+
+msgid "Attendance code"
+msgstr "出席の合言葉"
+
+msgid "Ask your teacher for today's class word."
+msgstr "今日のクラスの合言葉を先生に聞いてね。"
+
+msgid "YOUR CLASS"
+msgstr "あなたのクラス"
+
+msgid "OPEN NOW"
+msgstr "受付中"
+
+msgid "STAFF PREVIEW"
+msgstr "スタッフのみ表示"
+
+#, python-brace-format
+msgid "The code appears at {t}, one hour before class."
+msgstr "合言葉はクラス開始1時間前の{t}に表示されます。"
+
+#, python-brace-format
+msgid "Open now: students can check in until {close}."
+msgstr "受付中:生徒は{close}までチェックインできます。"
+
+#, python-brace-format
+msgid "Only staff can see this for now. Students can use it from {open} until {close}."
+msgstr "今はスタッフだけに見えています。生徒は{open}から{close}まで使えます。"
+
+msgid "Show big"
+msgstr "大きく表示"
+
+msgid "Class word"
+msgstr "合言葉"
+
+msgid "Class word from your teacher"
+msgstr "先生から聞いた合言葉"
+
+msgid "Students type this word to check themselves in. Capitals and spaces do not matter."
+msgstr "生徒はこの言葉を入力して自分でチェックインします。大文字・小文字やスペースは気にしなくて大丈夫です。"
+

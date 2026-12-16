@@ -293,20 +293,22 @@
   };
 
   // Home grid + search
-  // Class code for self check-in (the task appears only when this teacher has a class today and the module is on)
+  // Attendance code for self check-in (2026-12-16): the task appears while one of this teacher's classes today has
+  // not closed yet; each class's improv word shows from 1 hour before the start (GET /api/checkin-codes/today).
   let TODAY = [];
+  function hhmm(iso) { return (iso || '').slice(11, 16); }
   F.classcode = function () {
-    startFlow({ doneTitle: imT('Code shown'), doneLine: function () { return imT('Students type this in to check themselves in. It works from 15 minutes before class until 15 minutes after it ends.'); },
+    startFlow({ doneTitle: imT('Code shown'), doneLine: function () { return imT('Students type this word to check themselves in. Capitals and spaces do not matter.'); },
       steps: TODAY.map(function (c) {
-        return { title: c.title, nextLabel: imT('DONE'), build: function (body) {
+        return { title: c.name, nextLabel: imT('DONE'), build: function (body) {
           const card = el('div', 'im-ndt-bigcard'); body.appendChild(card);
           card.appendChild(el('p', 'im-ndt-sub', c.time || ''));
-          api('/api/class/' + encodeURIComponent(c.class_id) + '/checkin-code').then(function (r) {
-            if (!r || !r.ok) { card.appendChild(el('p', 'im-ndt-big', imT('Could not load the code.'))); return; }
-            const big = el('p', 'im-ndt-big', r.code); big.style.letterSpacing = '.25em'; big.style.setProperty('font-size', '64px', 'important');
-            card.appendChild(big);
-            card.appendChild(el('p', 'im-ndt-sub', imT('Students type this in to check themselves in. It works from 15 minutes before class until 15 minutes after it ends.')));
-          });
+          if (!c.code) { card.appendChild(el('p', 'im-ndt-sub', imT('The code appears at {t}, one hour before class.').replace('{t}', hhmm(c.shows_at)))); return; }
+          const big = el('p', 'im-ndt-big', c.code); big.style.overflowWrap = 'anywhere'; big.style.setProperty('font-size', 'clamp(40px, 12vw, 72px)', 'important');
+          card.appendChild(big);
+          card.appendChild(el('p', 'im-ndt-sub', c.state === 'open'
+            ? imT('Open now: students can check in until {close}.').replace('{close}', hhmm(c.closes_at))
+            : imT('Only staff can see this for now. Students can use it from {open} until {close}.').replace('{open}', hhmm(c.opens_at)).replace('{close}', hhmm(c.closes_at))));
         } };
       }) });
   };
@@ -339,13 +341,10 @@
     });
     $('im-ndt-none').hidden = n > 0;
   }
-  api('/api/attendance-sheet/week').then(function (w) {   // show "Show class code" only when there is a class today and the module is on
-    if (!w || !w.ok) return;
-    TODAY = (w.sessions || []).filter(function (x) { return x.date === w.today; });
-    if (!TODAY.length) return;
-    return api('/api/class/' + encodeURIComponent(TODAY[0].class_id) + '/checkin-code').then(function (r) {
-      if (r && r.ok) { ACTIONS.find(function (a) { return a.id === 'classcode'; }).off = false; filter(); }
-    });
+  api('/api/checkin-codes/today').then(function (r) {   // "Show class code" only while a class today is still open (module on)
+    if (!r || !r.ok || !r.classes.length) return;
+    TODAY = r.classes;
+    ACTIONS.find(function (a) { return a.id === 'classcode'; }).off = false; filter();
   });
   $('im-ndt-search').addEventListener('input', filter);
   $('im-ndt-form').addEventListener('submit', function (e) {
