@@ -1,0 +1,26 @@
+{#- Sent to the old AND the new address after a sign-in email change (2026-12-17). Tailwind classes only (all already
+    used by password_reset.html, so email/tailwind-build.css needs no rebuild); the engine inlines that CSS.
+    Context: brand, student_name, old_email, new_email, by_staff -#}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-im-surface-100">
+ <tr><td align="center" class="p-6">
+  <table role="presentation" width="540" cellpadding="0" cellspacing="0" border="0" class="w-full max-w-email bg-im-surface-200 border-4 border-solid border-im-ink-900 rounded-md">
+   <tr><td class="bg-im-red-600 px-7 py-6 border-0 border-b-4 border-solid border-im-ink-900">
+     <p class="m-0 mb-2 font-sans text-xs font-bold uppercase tracking-widest text-im-gold-300">Studio Gokko presents</p>
+     <h1 class="m-0 font-display text-3xl font-normal uppercase leading-tight text-im-surface-200">New email, same you</h1>
+   </td></tr>
+   <tr><td class="bg-im-gold-500 border-0 border-b-4 border-solid border-im-ink-900 text-[0px] leading-none h-2">&nbsp;</td></tr>
+   <tr><td class="px-7 pt-6 pb-2">
+     <p class="m-0 mb-3 font-sans text-base text-im-ink-900">Hi {{ student_name }},</p>
+     <p class="m-0 mb-3 font-sans text-base leading-relaxed text-im-ink-900">{% if by_staff %}A stage manager changed{% else %}You changed{% endif %} the email you sign in with.</p>
+     <p class="m-0 mb-1 font-sans text-xs text-im-ink-500">Old</p>
+     <p class="m-0 mb-3 font-mono text-xs text-im-ink-700 break-all">{{ old_email }}</p>
+     <p class="m-0 mb-1 font-sans text-xs text-im-ink-500">New</p>
+     <p class="m-0 mb-3 font-mono text-xs text-im-ink-700 break-all">{{ new_email }}</p>
+     <p class="m-0 mb-3 font-sans text-base leading-relaxed text-im-ink-900">From now on, sign in with the new one. Your password stays the same.</p>
+     <p class="m-0 mb-3 font-sans text-base leading-relaxed text-im-ink-900">Didn't expect this? Tell a stage manager right away, before the next scene starts.</p>
+   </td></tr>
+   <tr><td class="px-4"><div class="border-0 border-t-2 border-dashed border-im-ink-500 h-0 leading-none text-[0px]">&nbsp;</div></td></tr>
+   <tr><td class="bg-im-surface-300 px-7 py-4 font-sans text-xs text-im-ink-500">Sent to your old and your new address. Sent by {{ brand }}.</td></tr>
+  </table>
+ </td></tr>
+</table>

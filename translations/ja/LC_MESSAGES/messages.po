@@ -3735,3 +3735,61 @@ msgstr "先生から聞いた合言葉"
 msgid "Students type this word to check themselves in. Capitals and spaces do not matter."
 msgstr "生徒はこの言葉を入力して自分でチェックインします。大文字・小文字やスペースは気にしなくて大丈夫です。"
 
+msgid "CHANGE EMAIL"
+msgstr "メールアドレスを変更"
+
+msgid "This is the email you sign in with. We will send a note to the old and the new address."
+msgstr "ログインに使うメールアドレスです。変更すると、古いアドレスと新しいアドレスの両方にお知らせを送ります。"
+
+msgid "CURRENT EMAIL"
+msgstr "現在のメールアドレス"
+
+msgid "NEW EMAIL"
+msgstr "新しいメールアドレス"
+
+msgid "UPDATE EMAIL"
+msgstr "メールアドレスを更新"
+
+msgid "Their sign-in email. If you change it, we email the old and the new address."
+msgstr "この人のログイン用メールアドレスです。変更すると、古いアドレスと新しいアドレスの両方にお知らせを送ります。"
+
+msgid "That does not look like an email address."
+msgstr "メールアドレスの形になっていないようです。"
+
+msgid "That is already your email."
+msgstr "それはもう今のメールアドレスです。"
+
+msgid "That email is already in use."
+msgstr "そのメールアドレスはすでに使われています。"
+
+msgid "This account is also used at another school, so only Kotodama support can change its email."
+msgstr "このアカウントは別のスクールでも使われているため、メールアドレスの変更はKotodamaサポートだけが行えます。"
+
+msgid "Current password is incorrect."
+msgstr "現在のパスワードが違います。"
+
+msgid "This account’s email is set by Kotodama support."
+msgstr "このアカウントのメールアドレスはKotodamaサポートが設定しています。"
+
+msgid "Type the new email and your password."
+msgstr "新しいメールアドレスとパスワードを入力してください。"
+
+msgid "Could not change your email."
+msgstr "メールアドレスを変更できませんでした。"
+
+msgid "Email changed. Sign in with the new one from now on."
+msgstr "メールアドレスを変更しました。これからは新しいアドレスでログインしてください。"
+
+msgid "You can change the email of performers and teachers only."
+msgstr "メールアドレスを変更できるのはパフォーマーと先生だけです。"
+
+msgid "Change their email?"
+msgstr "メールアドレスを変更しますか?"
+
+#, python-brace-format
+msgid "They sign in with {email} from now on. Their password stays the same, and we email the old and the new address."
+msgstr "これからは{email}でログインします。パスワードはそのままで、古いアドレスと新しいアドレスの両方にお知らせを送ります。"
+
+msgid "Change email"
+msgstr "メールアドレスを変更"
+

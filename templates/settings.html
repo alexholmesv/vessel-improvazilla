@@ -46,6 +46,18 @@
     <div id="s-pw-status" style="margin-bottom:10px;font-size:15px;"></div>
     <button class="im-btn-primary" onclick="imSavePassword()">{{ _('UPDATE PASSWORD') }}</button>
   </div>
+  <div class="im-panel" style="margin-top:16px;">
+    <h2 class="im-display" style="font-size:18px;margin:0 0 6px;">{{ _('CHANGE EMAIL') }}</h2>
+    <p style="margin:0 0 14px;font-size:15px;color:var(--im-ink-700);">{{ _('This is the email you sign in with. We will send a note to the old and the new address.') }}</p>
+    <label class="im-form-label">{{ _('CURRENT EMAIL') }}</label>
+    <p id="s-email-current" style="margin:0 0 14px;font-size:16px;word-break:break-all;">{{ current_user_email }}</p>
+    <label class="im-form-label" for="s-email-new">{{ _('NEW EMAIL') }}</label>
+    <input class="im-input" id="s-email-new" type="email" autocomplete="email" inputmode="email">
+    <label class="im-form-label" for="s-email-pw">{{ _('CURRENT PASSWORD') }}</label>
+    <input class="im-input" id="s-email-pw" type="password" autocomplete="current-password">
+    <div id="s-email-status" style="margin-bottom:10px;font-size:15px;"></div>
+    <button class="im-btn-primary" onclick="imSaveEmail()">{{ _('UPDATE EMAIL') }}</button>
+  </div>
 </div>
 
 <script>
@@ -93,6 +105,32 @@ async function imSavePassword() {
     st.style.color = data.ok ? 'var(--im-teal-600)' : 'var(--im-red-600)';
     if (data.ok) { ['s-pw-current','s-pw-new','s-pw-confirm'].forEach(id => document.getElementById(id).value = ''); }
   } catch (e) { st.textContent = imT('Network error.'); st.style.color = 'var(--im-red-600)'; }
+}
+const IM_EMAIL_ERRORS = {
+  invalid_email: imT('That does not look like an email address.'),
+  same_email: imT('That is already your email.'),
+  email_taken: imT('That email is already in use.'),
+  other_vessel: imT('This account is also used at another school, so only Kotodama support can change its email.'),
+  wrong_password: imT('Current password is incorrect.'),
+  not_allowed: imT('This account’s email is set by Kotodama support.'),
+};
+async function imSaveEmail() {
+  const nw = document.getElementById('s-email-new').value.trim();
+  const pw = document.getElementById('s-email-pw').value;
+  const st = document.getElementById('s-email-status');
+  const fail = function (msg) { st.textContent = msg; st.style.color = 'var(--im-red-600)'; };
+  if (!nw || !pw) { fail(imT('Type the new email and your password.')); return; }
+  try {
+    const res = await fetch('/api/profile/change-email', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ new_email: nw, current_password: pw }),
+    });
+    const data = await res.json();
+    if (!data.ok) { fail(IM_EMAIL_ERRORS[data.code] || (data.error || imT('Could not change your email.'))); return; }
+    document.getElementById('s-email-current').textContent = data.email;
+    ['s-email-new', 's-email-pw'].forEach(id => document.getElementById(id).value = '');
+    st.textContent = imT('Email changed. Sign in with the new one from now on.'); st.style.color = 'var(--im-teal-600)';
+  } catch (e) { fail(imT('Network error.')); }
 }
 </script>
 {% endblock %}

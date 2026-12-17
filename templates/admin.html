@@ -97,7 +97,7 @@
       card.appendChild(line((ROLE[u.identity] || u.identity) + ' · ' + u.classes + ' ' + (u.classes === 1 ? imT('class') : imT('classes')) + ' · ' + (u.active ? imT('Active') : imT('Inactive')), 'im-ndt-sub'));
       const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;';
       const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'im-btn-primary'; edit.textContent = imT('EDIT');
-      edit.onclick = function () { openEditPerson({ dataset: { id: u.id, name: u.name, identity: u.identity, meetup: u.meetup, active: String(u.active) } }); };
+      edit.onclick = function () { openEditPerson({ dataset: { id: u.id, name: u.name, identity: u.identity, meetup: u.meetup, email: u.email || '', active: String(u.active) } }); };
       row.appendChild(edit);
       if (u.email) { const m = document.createElement('a'); m.className = 'im-btn-outline'; m.href = 'mailto:' + u.email; m.textContent = imT('Message'); m.style.cssText = 'text-decoration:none;display:inline-flex;align-items:center;'; row.appendChild(m); }
       card.appendChild(row);
@@ -129,7 +129,7 @@
         <td><span class="im-status-dot" style="background:{{ 'var(--im-teal-600,#2E7D6B)' if u.is_active else 'var(--im-ink-300)' }};"></span>{{ 'Active' if u.is_active else 'Inactive' }}</td>
         <td style="white-space:nowrap;">{% if u.email %}<a href="mailto:{{ u.email }}">{{ _('Message') }}</a>{% endif %}
           <button type="button" class="im-btn-outline" style="padding:4px 10px;font-size:14px;margin-left:8px;"
-                  data-id="{{ u.id }}" data-name="{{ u.name }}" data-identity="{{ u.identity or 'student' }}" data-meetup="{{ u.meetup_name or '' }}"
+                  data-id="{{ u.id }}" data-name="{{ u.name }}" data-identity="{{ u.identity or 'student' }}" data-meetup="{{ u.meetup_name or '' }}" data-email="{{ u.email or '' }}"
                   data-active="{{ 1 if u.is_active else 0 }}" onclick="openEditPerson(this)">{{ _('EDIT') }}</button></td>
       </tr>
       {% else %}
@@ -217,6 +217,9 @@
         <input type="hidden" id="edit-person-id">
         <div class="im-field"><label class="im-form-label" for="edit-person-name">{{ _('Name') }}</label>
           <input type="text" id="edit-person-name" class="im-input"></div>
+        <div class="im-field"><label class="im-form-label" for="edit-person-email">{{ _('Email') }}</label>
+          <input type="email" id="edit-person-email" class="im-input" autocomplete="off" inputmode="email">
+          <p style="margin:6px 0 0;font-size:14px;color:var(--im-ink-500);">{{ _('Their sign-in email. If you change it, we email the old and the new address.') }}</p></div>
         <div class="im-field"><span class="im-form-label">{{ _('Meetup') }}</span>
           <div id="edit-person-alias" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;"></div></div>
         <div class="im-field hidden" id="edit-person-free-field"><label class="im-form-label">{{ _('FREE SESSIONS') }}</label>
@@ -734,7 +737,7 @@
 
 </div>
   <script>
-    let _personActive = true, _personAlias = '';
+    let _personActive = true, _personAlias = '', _personEmail = '';
     function renderPersonAlias() {
       const box = document.getElementById('edit-person-alias'); box.textContent = '';
       if (_personAlias) {
@@ -759,6 +762,7 @@
     function openEditPerson(btn) {
       document.getElementById('edit-person-id').value = btn.dataset.id;
       document.getElementById('edit-person-name').value = btn.dataset.name;
+      _personEmail = btn.dataset.email || ''; document.getElementById('edit-person-email').value = _personEmail;
       document.getElementById('edit-person-role').value = btn.dataset.identity;
       _personAlias = btn.dataset.meetup || ''; renderPersonAlias();
       const _bal = window.imBalances && window.imBalances[btn.dataset.id], _ff = document.getElementById('edit-person-free-field');
@@ -768,12 +772,18 @@
       document.getElementById('edit-person-status').classList.add('hidden'); document.getElementById('edit-person-status').style.color = 'var(--im-red-600)';
       openModal('modal-edit-person');
     }
+    const IM_PERSON_ERRORS = {
+      invalid_email: imT('That does not look like an email address.'),
+      email_taken: imT('That email is already in use.'),
+      other_vessel: imT('This account is also used at another school, so only Kotodama support can change its email.'),
+      not_allowed: imT('You can change the email of performers and teachers only.'),
+    };
     async function _personPost(url, body) {
       const st = document.getElementById('edit-person-status');
       try {
         const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
         const data = await res.json();
-        if (!data.ok) { st.textContent = data.error || imT('Action failed.'); st.classList.remove('hidden'); return false; }
+        if (!data.ok) { st.textContent = IM_PERSON_ERRORS[data.code] || (data.error || imT('Action failed.')); st.classList.remove('hidden'); return false; }
         return true;
       } catch (e) { st.textContent = imT('Lost the signal. Try again in a moment.'); st.classList.remove('hidden'); return false; }
     }
@@ -782,6 +792,11 @@
       const name = document.getElementById('edit-person-name').value.trim();
       const st = document.getElementById('edit-person-status');
       if (!name) { st.textContent = imT('Give them a name first.'); st.classList.remove('hidden'); return; }
+      const email = document.getElementById('edit-person-email').value.trim().toLowerCase();
+      if (email && email !== _personEmail.toLowerCase()) {
+        if (!await imConfirm({ title: imT('Change their email?'), message: imT('They sign in with {email} from now on. Their password stays the same, and we email the old and the new address.').replace('{email}', email), okLabel: imT('Change email'), cancelLabel: imT('Never mind') })) return;
+        if (!await _personPost('/api/person/change-email', { person_id: id, email: email })) return;
+      }
       if (!await _personPost('/api/person/update-details', { person_id: id, name: name })) return;
       if (!await _personPost('/api/person/set-role', { person_id: id, identity: document.getElementById('edit-person-role').value })) return;
       location.reload();
